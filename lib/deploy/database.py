@@ -123,6 +123,7 @@ class Product(Upgradeable):
     # Optional parent/child links between related product rows
     parent_id: str | None = None
     child_ids: list[str] = field(default_factory=list)
+    also_available: list[str] = field(default_factory=list)
     version: int = TABLE_VERSION
 
     @classmethod
@@ -147,6 +148,7 @@ class Product(Upgradeable):
         status = value_dict["status"]
         parent_id = value_dict["parent_id"]
         child_ids = value_dict["child_ids"]
+        also_available = value_dict["also_available"]
         # Numbers come back from DynamoDB as Decimal, hence the extra allowed types (converted below).
         assert isinstance(name, str)
         assert isinstance(short_desc, str)
@@ -161,6 +163,7 @@ class Product(Upgradeable):
         assert isinstance(status, str)
         assert isinstance(parent_id, str | None)
         assert isinstance(child_ids, list)
+        assert isinstance(also_available, list)
         return cls(
             name,
             short_desc,
@@ -175,6 +178,7 @@ class Product(Upgradeable):
             ProductStatus(status),
             parent_id,
             child_ids,
+            also_available,
         )
 
     def to_client_dict(self) -> dict[str, Any]:
@@ -193,6 +197,7 @@ class Product(Upgradeable):
             "status": self.status.value,
             "parent_id": self.parent_id,
             "child_ids": self.child_ids,
+            "also_available": self.also_available,
         }
 
     def to_dict(self) -> dict[str, Any]:

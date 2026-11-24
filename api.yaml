@@ -55,6 +55,7 @@ components:
         - discount
         - order_id
         - timestamp
+        - notes
 
     product:
       type: object
@@ -101,6 +102,10 @@ components:
           type: array
           items:
             type: string
+        also_available:
+          type: array
+          items:
+            type: string
       additionalProperties: false
       required:
         - name
@@ -114,6 +119,7 @@ components:
         - status
         - parent_id
         - child_ids
+        - also_available
 
     product_list:
       type: object
@@ -402,6 +408,10 @@ paths:
                           type: array
                           items:
                             type: string
+                        also_available:
+                          type: array
+                          items:
+                            type: string
                       additionalProperties: false
                       required:
                         - products
@@ -411,6 +421,7 @@ paths:
                         - discount
                         - timestamp
                         - notes
+                        - also_available
                 additionalProperties: false
                 required:
                   - orders
