@@ -169,7 +169,7 @@ class ProductUI extends InertSection {
         } else {
             where = "Etsy";
         }
-        return `<li><a href="${url}" target="_blank" rel="noopener noreferrer" class="${where}">${where}</a></li>`;
+        return `<li><a href="${url}" target="_blank" rel="noopener noreferrer" class="${where}" title="${where}">${where}</a></li>`;
     }
 
     override async update() {

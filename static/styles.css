@@ -643,33 +643,48 @@ main > article img {
     list-style: none;
 }
 
-/* The link text stays in the DOM for screen readers but is pushed out of the box */
+/* Same pale yellow pill as the nav icons: the nav's translucent cream layered over the header gold.
+   font-size: 0 hides the link text visually but leaves it for screen readers. */
 #product-listing .external a {
+    display: inline-flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(56 45 37 / 15%);
+    border-radius: 999px;
+    background: #fde9bd;
+    font-size: 0;
+    text-decoration: none;
+    transition:
+        transform 140ms ease,
+        box-shadow 140ms ease;
+}
+
+#product-listing .external a::before {
     display: block;
     width: 1.75rem;
     height: 1.75rem;
-    overflow: hidden;
-    white-space: nowrap;
-    text-indent: 100%;
     background-image: url("/static/images/sprites.png");
     background-repeat: no-repeat;
     background-size: 900% 100%;
-    transition: transform 140ms ease;
+    content: "";
 }
 
 #product-listing .external a:hover {
     transform: translateY(-1px);
+    box-shadow: 0 0.25rem 0.7rem rgb(56 45 37 / 12%);
 }
 
-#product-listing .external a.Etsy {
+#product-listing .external a.Etsy::before {
     background-position: 25%;
 }
 
-#product-listing .external a.Amazon {
+#product-listing .external a.Amazon::before {
     background-position: 37.5%;
 }
 
-#product-listing .external a.Audible {
+#product-listing .external a.Audible::before {
     background-position: 50%;
 }
 
