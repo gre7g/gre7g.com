@@ -56,6 +56,12 @@ PRODUCTS = [
         ],
         media="paperback",
         parent_id=ProductId("kc1"),
+        in_this_series=[
+            ProductId("kc1-paperback"),
+            ProductId("kc2-paperback"),
+            ProductId("kc3-paperback"),
+            ProductId("kc3.5-paperback"),
+        ],
         also_available=[
             "https://www.etsy.com/listing/1499346761/paperback-kanti-cycle-1-skeleton-crew",
             "https://www.amazon.com/Skeleton-Crew-Gre7g-Luterman/dp/1500793663",
@@ -63,7 +69,7 @@ PRODUCTS = [
     ),
     Product(
         "Skeleton Crew − ebook",
-        "Kanti Cycle 1: Skeleton Crew (paperback, action/adventure sci-fi novel)",
+        "Kanti Cycle 1: Skeleton Crew (ebook, action/adventure sci-fi novel)",
         """
             <p>220 pages, Illustrated</p>
             <p>Download includes all three DRM-free versions:</p>
@@ -89,6 +95,12 @@ PRODUCTS = [
         },
         "ebook",
         parent_id=ProductId("kc1"),
+        in_this_series=[
+            ProductId("kc1-ebook"),
+            ProductId("kc2-ebook"),
+            ProductId("kc3-ebook"),
+            ProductId("kc3.5-ebook"),
+        ],
         also_available=[
             "https://www.etsy.com/listing/1499447133/e-book-kanti-cycle-1-skeleton-crew",
             "https://www.amazon.com/Skeleton-Crew-Kanti-Cycle-Book-ebook/dp/B086RB5ZFC",
@@ -96,7 +108,7 @@ PRODUCTS = [
     ),
     Product(
         "Skeleton Crew − audiobook",
-        "Kanti Cycle 1: Skeleton Crew (paperback, action/adventure sci-fi novel)",
+        "Kanti Cycle 1: Skeleton Crew (audiobook, action/adventure sci-fi novel)",
         """
             <p>6 hours, 52 minutes</p>
             <p>Voiced by the amazing Piers Ryman</p>
@@ -110,6 +122,12 @@ PRODUCTS = [
         {Filename("KC1SkeletonCrew.zip"): None},
         "audiobook",
         parent_id=ProductId("kc1"),
+        in_this_series=[
+            ProductId("kc1-audiobook"),
+            ProductId("kc2-audiobook"),
+            ProductId("kc3-audiobook"),
+            ProductId("kc3.5-audiobook"),
+        ],
         also_available=["https://www.amazon.com/dp/B099VLJLL6"],
     ),
     Product(
@@ -152,6 +170,12 @@ PRODUCTS = [
         ],
         media="paperback",
         parent_id=ProductId("kc2"),
+        in_this_series=[
+            ProductId("kc1-paperback"),
+            ProductId("kc2-paperback"),
+            ProductId("kc3-paperback"),
+            ProductId("kc3.5-paperback"),
+        ],
         also_available=[
             "https://www.etsy.com/listing/1485165362/paperback-kanti-cycle-2-small-world",
             "https://www.amazon.com/Small-World-Kanti-Cycle-Luterman/dp/B086PPKF2L",
@@ -185,6 +209,12 @@ PRODUCTS = [
         },
         "ebook",
         parent_id=ProductId("kc2"),
+        in_this_series=[
+            ProductId("kc1-ebook"),
+            ProductId("kc2-ebook"),
+            ProductId("kc3-ebook"),
+            ProductId("kc3.5-ebook"),
+        ],
         also_available=[
             "https://www.etsy.com/listing/1485267042/e-book-kanti-cycle-2-small-world",
             "https://www.amazon.com/Small-World-Kanti-Cycle-Book-ebook/dp/B086QBYTFC",
@@ -206,6 +236,12 @@ PRODUCTS = [
         {Filename("KC2SmallWorld.zip"): None},
         "audiobook",
         parent_id=ProductId("kc2"),
+        in_this_series=[
+            ProductId("kc1-audiobook"),
+            ProductId("kc2-audiobook"),
+            ProductId("kc3-audiobook"),
+            ProductId("kc3.5-audiobook"),
+        ],
         also_available=["https://www.amazon.com/dp/B09D41HKY2"],
     ),
     Product(
@@ -251,6 +287,12 @@ PRODUCTS = [
         ],
         media="paperback",
         parent_id=ProductId("kc3"),
+        in_this_series=[
+            ProductId("kc1-paperback"),
+            ProductId("kc2-paperback"),
+            ProductId("kc3-paperback"),
+            ProductId("kc3.5-paperback"),
+        ],
         also_available=[
             "https://www.etsy.com/listing/1499353507/paperback-kanti-cycle-3-fair-trade",
             "https://www.amazon.com/Trade-Kanti-Cycle-Gre7g-Luterman/dp/B086PVRB3Q",
@@ -284,6 +326,12 @@ PRODUCTS = [
         },
         "ebook",
         parent_id=ProductId("kc3"),
+        in_this_series=[
+            ProductId("kc1-ebook"),
+            ProductId("kc2-ebook"),
+            ProductId("kc3-ebook"),
+            ProductId("kc3.5-ebook"),
+        ],
         also_available=[
             "https://www.etsy.com/listing/1499454729/e-book-kanti-cycle-3-fair-trade",
             "https://www.amazon.com/Fair-Trade-Kanti-Cycle-Book-ebook/dp/B086QBR94R",
@@ -305,6 +353,12 @@ PRODUCTS = [
         {Filename("KC3FairTrade.zip"): None},
         "audiobook",
         parent_id=ProductId("kc3"),
+        in_this_series=[
+            ProductId("kc1-audiobook"),
+            ProductId("kc2-audiobook"),
+            ProductId("kc3-audiobook"),
+            ProductId("kc3.5-audiobook"),
+        ],
         also_available=["https://www.amazon.com/dp/B09N41L6XX"],
     ),
     Product(
@@ -350,6 +404,12 @@ PRODUCTS = [
         ],
         media="paperback",
         parent_id=ProductId("kc3.5"),
+        in_this_series=[
+            ProductId("kc1-paperback"),
+            ProductId("kc2-paperback"),
+            ProductId("kc3-paperback"),
+            ProductId("kc3.5-paperback"),
+        ],
         also_available=[
             "https://www.etsy.com/listing/4581978342/paperback-kanti-cycle-35-nobody-left",
             "https://www.amazon.com/Nobody-Left-Behind-Kanti-Cycle/dp/B0HNMCBQ3R",
@@ -383,6 +443,12 @@ PRODUCTS = [
         },
         "ebook",
         parent_id=ProductId("kc3.5"),
+        in_this_series=[
+            ProductId("kc1-ebook"),
+            ProductId("kc2-ebook"),
+            ProductId("kc3-ebook"),
+            ProductId("kc3.5-ebook"),
+        ],
         also_available=[
             "https://www.etsy.com/listing/4581962669/e-book-kanti-cycle-35-nobody-left-behind",
             "https://www.amazon.com/dp/B0HNM4P2VC",
@@ -404,6 +470,12 @@ PRODUCTS = [
         {Filename("KC3.5NobodyLeftBehind.zip"): None},
         "audiobook",
         parent_id=ProductId("kc3.5"),
+        in_this_series=[
+            ProductId("kc1-audiobook"),
+            ProductId("kc2-audiobook"),
+            ProductId("kc3-audiobook"),
+            ProductId("kc3.5-audiobook"),
+        ],
     ),
     Product(
         "Tori Mysteries 1: Reaper's Lottery",
@@ -450,6 +522,7 @@ PRODUCTS = [
         ],
         media="paperback",
         parent_id=ProductId("tm1"),
+        in_this_series=[ProductId("tm1-paperback"), ProductId("tm2-paperback")],
         also_available=[
             "https://www.etsy.com/listing/1485173582/paperback-tori-mysteries-1-reapers",
             "https://www.amazon.com/Reapers-Lottery-Mysteries-Gre7g-Luterman/dp/1721905227",
@@ -483,6 +556,7 @@ PRODUCTS = [
         },
         "ebook",
         parent_id=ProductId("tm1"),
+        in_this_series=[ProductId("tm1-ebook"), ProductId("tm2-ebook")],
         also_available=[
             "https://www.etsy.com/listing/1499441063/e-book-tori-mysteries-1-reapers-lottery",
             "https://www.amazon.com/dp/B07N6Z836W",
@@ -504,6 +578,7 @@ PRODUCTS = [
         {Filename("TM1ReapersLottery.zip"): None},
         "audiobook",
         parent_id=ProductId("tm1"),
+        in_this_series=[ProductId("tm1-audiobook"), ProductId("tm2-audiobook")],
         also_available=["https://www.amazon.com/dp/B0BT718N77"],
     ),
     Product(
@@ -550,6 +625,7 @@ PRODUCTS = [
         ],
         media="paperback",
         parent_id=ProductId("tm2"),
+        in_this_series=[ProductId("tm1-paperback"), ProductId("tm2-paperback")],
         also_available=[
             "https://www.etsy.com/listing/1793058095/paperback-tori-mysteries-2-executioners",
             "https://www.amazon.com/Executioners-Gambit-Mysteries-Gre7g-Luterman/dp/B0DJ5LTG4Z",
@@ -583,6 +659,7 @@ PRODUCTS = [
         },
         "ebook",
         parent_id=ProductId("tm2"),
+        in_this_series=[ProductId("tm1-ebook"), ProductId("tm2-ebook")],
         also_available=[
             "https://www.etsy.com/listing/1797442957/e-book-tori-mysteries-2-executioners",
             "https://www.amazon.com/dp/B0DJ1QQ1J4",
@@ -604,6 +681,7 @@ PRODUCTS = [
         {Filename("TM2ExecutionersGambit.zip"): None},
         "audiobook",
         parent_id=ProductId("tm2"),
+        in_this_series=[ProductId("tm1-audiobook"), ProductId("tm2-audiobook")],
         also_available=["https://www.amazon.com/dp/B0DK47BDCP"],
     ),
     Product(
@@ -743,6 +821,7 @@ PRODUCTS = [
         ],
         media="paperback",
         parent_id=ProductId("tohc1"),
+        in_this_series=[ProductId("tohc1-paperback"), ProductId("tohc2-paperback")],
         also_available=[
             "https://www.etsy.com/listing/4357294852/paperback-tales-of-hayven-celestia",
             "https://www.amazon.com/dp/B0BNZP1HFK",
@@ -776,6 +855,7 @@ PRODUCTS = [
         },
         "ebook",
         parent_id=ProductId("tohc1"),
+        in_this_series=[ProductId("tohc1-ebook"), ProductId("tohc2-ebook")],
         also_available=[
             "https://www.etsy.com/listing/1499457343/e-book-tales-of-hayven-celestia",
             "https://www.amazon.com/dp/B083H75PGX",
@@ -835,6 +915,7 @@ PRODUCTS = [
         ],
         media="paperback",
         parent_id=ProductId("tohc2"),
+        in_this_series=[ProductId("tohc1-paperback"), ProductId("tohc2-paperback")],
         also_available=[
             "https://www.etsy.com/listing/4562697324/tales-of-hayven-celestia-volume-2",
             "https://www.amazon.com/Tales-Hayven-Celestia-Rick-Griffin/dp/B0HJNQY9VX",
@@ -869,6 +950,7 @@ PRODUCTS = [
         },
         "ebook",
         parent_id=ProductId("tohc2"),
+        in_this_series=[ProductId("tohc1-ebook"), ProductId("tohc2-ebook")],
         also_available=[
             "https://www.etsy.com/listing/4562677037/e-book-tales-of-hayven-celestia-volume-2",
             "https://www.amazon.com/dp/B0HJN66VL5",

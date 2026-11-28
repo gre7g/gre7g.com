@@ -8,6 +8,9 @@ import { check_password, PasswordStatus } from "./password";
 import { Product } from "./products";
 import { DropDown } from "./drop_down";
 
+// Constants:
+const SERIES_PATTERN = /[\d.]+/
+
 /**
  * Format a number as US dollars and put it in an element.
  *
@@ -199,10 +202,11 @@ class ProductUI extends InertSection {
         this.section.find(".series").toggle(!!this.product?.in_this_series.length);
         let list = this.section.find(".series ul");
         list.empty();
-        for (const id of this.product?.in_this_series ?? []) {
-            const product = G_PRODUCTS.find_by_id(id);
+        for (const product_id of this.product?.in_this_series ?? []) {
+            const product = G_PRODUCTS.find_by_id(product_id);
             if (product) {
-                list.append(`<li><a href="${product.listing_path}">${product.name}</a></li>`)
+                const match = product_id.match(SERIES_PATTERN);
+                list.append(`<li>${match?.[0]} <a href="${product.listing_path}">${product.name}</a></li>`)
             }
         }
         list.find("a").on("click", G_PUBSUB.link);

@@ -676,6 +676,16 @@ main > article img {
     color: var(--ink-soft);
 }
 
+/* Drop below the floated #carousel rather than wrapping beside it. */
+#product-listing .series {
+    clear: left;
+}
+
+#product-listing .series ul {
+    margin-top: 0.1rem;
+    padding-left: 1.8rem;
+}
+
 #product-listing .external {
     display: flex;
     flex-wrap: wrap;
