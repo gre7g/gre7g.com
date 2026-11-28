@@ -196,13 +196,21 @@ class ProductUI extends InertSection {
         const span = media_element.find("span");
         span.html(media);
         span.find("a").on("click", G_PUBSUB.link);
-        this.section.find(".external").toggle(!!this.product?.also_available.length);
-        if (this.product?.also_available.length) {
-            const list = this.section.find(".external ul");
-            list.empty();
-            for (const link of this.product.also_available) {
-                list.append(this.also_available_html(link));
+        this.section.find(".series").toggle(!!this.product?.in_this_series.length);
+        let list = this.section.find(".series ul");
+        list.empty();
+        for (const id of this.product?.in_this_series ?? []) {
+            const product = G_PRODUCTS.find_by_id(id);
+            if (product) {
+                list.append(`<li><a href="${product.listing_path}">${product.name}</a></li>`)
             }
+        }
+        list.find("a").on("click", G_PUBSUB.link);
+        this.section.find(".external").toggle(!!this.product?.also_available.length);
+        list = this.section.find(".external ul");
+        list.empty();
+        for (const link of this.product?.also_available ?? []) {
+            list.append(this.also_available_html(link));
         }
     }
 }

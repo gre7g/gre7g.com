@@ -26,6 +26,9 @@ export interface Product {
     status: "available" | "sold_out" | "ordered" | "canceled" | "shipped" | "partial" | "downloaded" | "refunded";
     parent_id: string | null;
     child_ids: string[];
+    // List of product IDs in this series (empty if this product is not a series)
+    in_this_series: string[];
+    // List of external URLs
     also_available: string[];
 }
 
