@@ -827,6 +827,10 @@ PRODUCTS = [
         ],
         media="paperback",
         parent_id=ProductId("tohc2"),
+        also_available=[
+            "https://www.etsy.com/listing/4562697324/tales-of-hayven-celestia-volume-2",
+            "https://www.amazon.com/Tales-Hayven-Celestia-Rick-Griffin/dp/B0HJNQY9VX",
+        ],
     ),
     Product(
         "Tales of Hayven Celestia 2 − ebook",
@@ -857,6 +861,10 @@ PRODUCTS = [
         },
         "ebook",
         parent_id=ProductId("tohc2"),
+        also_available=[
+            "https://www.etsy.com/listing/4562677037/e-book-tales-of-hayven-celestia-volume-2",
+            "https://www.amazon.com/dp/B0HJN66VL5",
+        ],
     ),
     Product(
         "Sparkly HC Lapel Pin",

@@ -112,6 +112,7 @@ class TestConfirmOrder(BaseTestCase):
                         "order_id": "123-456",
                         "products": [
                             {
+                                "also_available": [],
                                 "child_ids": [],
                                 "cost_per": 15.99,
                                 "description": "cc",
@@ -127,6 +128,7 @@ class TestConfirmOrder(BaseTestCase):
                                 "status": "available",
                             },
                             {
+                                "also_available": [],
                                 "child_ids": [],
                                 "cost_per": 18.49,
                                 "description": "dd",
@@ -212,6 +214,7 @@ class TestConfirmOrder(BaseTestCase):
                     "order_id": "123-456",
                     "products": [
                         {
+                            "also_available": [],
                             "child_ids": [],
                             "cost_per": Decimal("15.99"),
                             "description": "cc",
@@ -228,6 +231,7 @@ class TestConfirmOrder(BaseTestCase):
                             "version": 1,
                         },
                         {
+                            "also_available": [],
                             "child_ids": [],
                             "cost_per": Decimal("18.49"),
                             "description": "dd",
