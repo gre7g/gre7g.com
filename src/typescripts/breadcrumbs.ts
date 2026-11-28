@@ -24,6 +24,11 @@ export class Breadcrumbs {
         "/articles/ai": { name: "AI Policy", path: "/articles/ai", parent: "/articles/sitemap" },
         "/articles/privacy": { name: "Privacy Policy", path: "/articles/privacy", parent: "/articles/sitemap" },
         "/articles/sitemap": { name: "Sitemap", path: "/articles/sitemap", parent: "/" },
+        "/articles/skeleton-crew": {
+            name: "Skeleton Crew (sample)",
+            path: "/articles/skeleton-crew",
+            parent: "/shop/books/skeleton-crew",
+        },
         "/gre7g/about": { name: "About Gre7g Luterman", path: "/gre7g/about", parent: "/" },
         "/gre7g/appearances": { name: "Upcoming Appearances", path: "/gre7g/appearances", parent: "/gre7g/about" },
         "/gre7g/contact": { name: "Contact Me", path: "/gre7g/contact", parent: "/gre7g/about" },

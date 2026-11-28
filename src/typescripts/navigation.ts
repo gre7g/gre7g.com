@@ -64,6 +64,9 @@ export class Navigator {
             case "/articles/privacy":
                 G_PUBSUB.publish("ui.show_section", { section: "privacy" });
                 break;
+            case "/articles/skeleton-crew":
+                G_PUBSUB.publish("ui.show_section", { section: "skeleton_crew" });
+                break;
             case "/articles/sitemap":
                 G_PUBSUB.publish("ui.show_section", { section: "sitemap" });
                 break;

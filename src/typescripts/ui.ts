@@ -649,6 +649,22 @@ class Sitemap extends InertSection {
     }
 }
 
+class SubFile extends InertSection {
+    path: string;
+
+    constructor(section: JQuery<HTMLElement>, path: string) {
+        super(section);
+        this.path = path;
+    }
+
+    override async update(): Promise<void> {
+        const response = await fetch(this.path);
+        const html = await response.text();
+        this.section.html(html);
+        await super.update();
+    }
+}
+
 /**
  * All the page sections and the header controls.
  *
@@ -684,6 +700,7 @@ export class UI {
         products: new ProductsUI($("#products")),
         shop: new ShopUI($("#shop")),
         sitemap: new Sitemap($("#sitemap"), this.breadcrumbs),
+        skeleton_crew: new SubFile($("#look-inside"), "/static/html/skeleton-crew.html"),
         thank_you: new ThankYou($("#thank-you"), $("#thank-you .downloads")),
     };
 

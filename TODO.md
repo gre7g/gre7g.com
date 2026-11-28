@@ -6,6 +6,7 @@ for tracking tasks, subtasks, and anything else that's more project-oriented.
 
 High Urgency
 ------------
+- [ ] Connect to domain name
 
 Moderate Urgency
 ----------------
@@ -16,6 +17,8 @@ Moderate Urgency
 - [ ] Organize products instead of arbitrary
 - [ ] What happens if the user pays in another currency? Can that happen?
 - [ ] When the user adds an order, do we reload? Is the list resorted?
+- [ ] The JWT signing keys are fetched again on every request.
+- [ ] would be nice if test_requirements also errored if we provide an unneeded resource to a function
 
 Basic Features
 --------------
@@ -36,9 +39,7 @@ Low Urgency
 - [ ] Try out that script experiment in notes/suggested_console.py
 - [ ] Clean out old carts 
   - [X] Add timestamp
-- [ ] The JWT signing keys are fetched again on every request.
 - [ ] get_orders and get_products read only one page of DynamoDB results.
-- [ ] would be nice if test_requirements also errored if we provide an unneeded resource to a function
 
 Old and Completed
 -----------------
