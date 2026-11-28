@@ -1,4 +1,8 @@
 // A subscriber may be synchronous or asynchronous.
+import { $ } from "jquery";
+import { G_PUBSUB } from "./main";
+import ClickEvent = JQuery.ClickEvent;
+
 type EventCallback<T = any> = (payload: T) => void | Promise<void>;
 
 /**
@@ -79,5 +83,18 @@ export class PubSub<EventMap extends Record<string, any>> {
                 console.error(`Async error in listener for "${String(event)}":`, result.reason);
             }
         });
+    }
+
+    /**
+     * A convenience method for handling click events on links.
+     *
+     * @param event     Click event
+     */
+    link(event: ClickEvent) {
+        event.preventDefault();
+        const href = $(event.target).closest("a").attr("href");
+        if (href) {
+            G_PUBSUB.publish("navigate.go", { path: href, save: true });
+        }
     }
 }

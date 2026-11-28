@@ -1,5 +1,6 @@
-import { G_PRODUCTS } from "./main";
+import { G_PRODUCTS, G_PUBSUB } from "./main";
 import { Product } from "./products";
+import { $ } from "jquery";
 
 interface Crumb {
     name: string;
@@ -12,6 +13,12 @@ interface Crumb {
  * This class tracks all the navigation paths, shows the breadcrumbs, and displays a sitemap.
  */
 export class Breadcrumbs {
+    section: JQuery<HTMLElement>;
+
+    constructor(section: JQuery<HTMLElement>) {
+        this.section = section;
+    }
+
     crumbs: Record<string, Crumb> = {
         "/": { name: "", path: "/", parent: "" },
         "/articles/ai": { name: "AI Policy", path: "/articles/ai", parent: "/articles/sitemap" },
@@ -27,6 +34,13 @@ export class Breadcrumbs {
     };
 
     init() {
+        G_PUBSUB.subscribe("navigate.go", (params) => {
+            this.show_breadcrumbs(params.path);
+        });
+        G_PUBSUB.subscribe("navigate.bury_url", (params) => {
+            this.show_breadcrumbs(params.path);
+        });
+
         // Add products to sitemap
         const add_product = (product: Product) => {
             const parent = G_PRODUCTS.find_by_id(product.parent_id ?? "");
@@ -81,5 +95,23 @@ export class Breadcrumbs {
                 this.show_sitemap(sublist, this.crumbs[child_path]);
             }
         }
+        list.find("a").on("click", G_PUBSUB.link);
+    }
+
+    /**
+     * Show a breadcrumb trail for the current path.
+     *
+     * @param path      Current path.
+     */
+    show_breadcrumbs(path: string) {
+        this.section.empty();
+        while (path) {
+            const crumb = this.crumbs[path];
+            const name = crumb.name ? crumb.name : "Gre7g&rsquo;s Bookshop";
+            const html = `<li><a href="${crumb.path}">${name}</a></li>`;
+            this.section.prepend(html);
+            path = crumb.parent;
+        }
+        this.section.find("a").on("click", G_PUBSUB.link);
     }
 }

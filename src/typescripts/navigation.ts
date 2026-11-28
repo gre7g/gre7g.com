@@ -27,6 +27,8 @@ export class Navigator {
      * @param event   Navigation API event
      */
     async navigate(event: NavigateEvent) {
+        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+
         // `this` isn't the Navigator inside handler(), so keep a reference
         const navigator = this;
         if (event.canIntercept && !event.downloadRequest && !event.formData && event.userInitiated) {
@@ -50,6 +52,8 @@ export class Navigator {
      * @param save    If true, push the path onto the browser history
      */
     async go(path: string, save?: boolean): Promise<void> {
+        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+
         if (save) {
             history.pushState(null, "", path);
         }

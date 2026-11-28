@@ -9,7 +9,6 @@ High Urgency
 
 Moderate Urgency
 ----------------
-- [ ] Links for other places an item is available
 - [ ] Some updates should be done last or async so that the screen updates immediately without waiting for AJAX
 - [ ] Ensure all errors thrown by lambda are legible
 - [ ] Update goodreads profile
@@ -17,11 +16,11 @@ Moderate Urgency
 - [ ] "books in this series" link
 - [ ] What happens if the user pays in another currency? Can that happen?
 - [ ] When the user adds an order, do we reload? Is the list resorted?
+- [ ] Look inside
 
 Basic Features
 --------------
 - [ ] Is everything logged on purchase completion (like fees)?
-- [ ] Check dynamically added HTML for links. They need to be intercepted and handled via TS navigation.
 - [ ] Test narrow and on phone
 
 Low Urgency
@@ -35,8 +34,6 @@ Low Urgency
       re-execute a deploy command because we weren't logged in, then I still treat the "No changes to deploy." status as
       an error.
 - [ ] Add code coverage for TypeScript
-- [ ] Breadcrumbs -- see breadcrumbs-feature branch for visual component, but let's work on adding the data as we go
-- [ ] Show a sitemap
 - [ ] Try out that script experiment in notes/suggested_console.py
 - [ ] Clean out old carts (they may need timestamps)
 - [ ] The JWT signing keys are fetched again on every request.
@@ -45,6 +42,10 @@ Low Urgency
 
 Old and Completed
 -----------------
+- [X] Links for other places an item is available
+- [X] Check dynamically added HTML for links. They need to be intercepted and handled via TS navigation.
+- [X] Breadcrumbs -- see breadcrumbs-feature branch for visual component, but let's work on adding the data as we go
+- [X] Show a sitemap
 - [X] Client controls shipping and the login rule: in place_order.py (and calculate_shipping.py), shipping and the
       "guests must log in to buy downloads" rule depend on the media values in the cart, which the client can set 
       freely. A changed value could skip the shipping charge or let a guest buy digital goods.

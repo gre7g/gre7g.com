@@ -128,13 +128,7 @@ export class Main {
             G_PUBSUB.publish("navigate.go", { path: window.location.pathname });
         });
         // Links marked .internal are handled in-page rather than reloading the site
-        $(".internal").on("click", (event) => {
-            event.preventDefault();
-            const href = $(event.target).closest("a").attr("href");
-            if (href) {
-                G_PUBSUB.publish("navigate.go", { path: href, save: true });
-            }
-        });
+        $(".internal").on("click", G_PUBSUB.link);
         $("a.login").on("click", () => {
             G_PUBSUB.publish("user.login", undefined);
         });

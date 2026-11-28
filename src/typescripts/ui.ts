@@ -72,6 +72,7 @@ class ProductsUI extends ListSection {
             }
         };
         Object.values(G_PRODUCTS.product_list).forEach(populate_item);
+        this.unordered_list.find("a").on("click", G_PUBSUB.link);
     }
 }
 
@@ -192,15 +193,16 @@ class ProductUI extends InertSection {
         $("#add-to-cart").toggle(media == "");
         const media_element = this.section.find(".media");
         media_element.toggle(media != "");
-        media_element.find("span").html(media);
+        const span = media_element.find("span");
+        span.html(media);
+        span.find("a").on("click", G_PUBSUB.link);
+        this.section.find(".external").toggle(!!this.product?.also_available.length);
         if (this.product?.also_available.length) {
             const list = this.section.find(".external ul");
             list.empty();
             for (const link of this.product.also_available) {
                 list.append(this.also_available_html(link));
             }
-        } else {
-            this.section.find(".external").hide();
         }
     }
 }
@@ -642,7 +644,7 @@ export class UI {
     // Key into sections of the section being shown
     current_section = "products";
     books_menu: DropDown = new DropDown($("#books"));
-    breadcrumbs = new Breadcrumbs();
+    breadcrumbs = new Breadcrumbs($("#breadcrumbs"));
     profile_menu: DropDown = new DropDown($("#profile"));
 
     // Keys here are the section names used by "ui.show_section"
