@@ -9,7 +9,6 @@ High Urgency
 
 Moderate Urgency
 ----------------
-- [ ] "books in this series" link
 - [ ] Look inside
 - [ ] Some updates should be done last or async so that the screen updates immediately without waiting for AJAX
 - [ ] Ensure all errors thrown by lambda are legible
@@ -43,6 +42,7 @@ Low Urgency
 
 Old and Completed
 -----------------
+- [X] "books in this series" link
 - [X] Links for other places an item is available
 - [X] Check dynamically added HTML for links. They need to be intercepted and handled via TS navigation.
 - [X] Breadcrumbs -- see breadcrumbs-feature branch for visual component, but let's work on adding the data as we go
