@@ -37,6 +37,7 @@ PRODUCTS = [
         images=["/static/images/products/skeleton-crew-1.jpg"],
         media="paperback, ebook, audiobook",
         child_ids=[ProductId("kc1-paperback"), ProductId("kc1-ebook"), ProductId("kc1-audiobook")],
+        in_this_series=[ProductId("kc1"), ProductId("kc2"), ProductId("kc3"), ProductId("kc3.5")],
     ),
     Product(
         "Skeleton Crew − paperback",
@@ -132,6 +133,7 @@ PRODUCTS = [
         images=["/static/images/products/small-world-1.jpg"],
         media="paperback, ebook, audiobook",
         child_ids=[ProductId("kc2-paperback"), ProductId("kc2-ebook"), ProductId("kc2-audiobook")],
+        in_this_series=[ProductId("kc1"), ProductId("kc2"), ProductId("kc3"), ProductId("kc3.5")],
     ),
     Product(
         "Small World − paperback",
@@ -230,6 +232,7 @@ PRODUCTS = [
         images=["/static/images/products/fair-trade-1.jpg"],
         media="paperback, ebook, audiobook",
         child_ids=[ProductId("kc3-paperback"), ProductId("kc3-ebook"), ProductId("kc3-audiobook")],
+        in_this_series=[ProductId("kc1"), ProductId("kc2"), ProductId("kc3"), ProductId("kc3.5")],
     ),
     Product(
         "Fair Trade − paperback",
@@ -330,6 +333,7 @@ PRODUCTS = [
         images=["/static/images/products/nobody-left-behind-4.jpg"],
         media="paperback, ebook, audiobook",
         child_ids=[ProductId("kc3.5-paperback"), ProductId("kc3.5-ebook"), ProductId("kc3.5-audiobook")],
+        in_this_series=[ProductId("kc1"), ProductId("kc2"), ProductId("kc3"), ProductId("kc3.5")],
     ),
     Product(
         "Nobody Left Behind − paperback",
@@ -427,6 +431,7 @@ PRODUCTS = [
         images=["/static/images/products/reapers-lottery-1.jpg"],
         media="paperback, ebook, audiobook",
         child_ids=[ProductId("tm1-paperback"), ProductId("tm1-ebook"), ProductId("tm1-audiobook")],
+        in_this_series=[ProductId("tm1"), ProductId("tm2")],
     ),
     Product(
         "Reaper's Lottery − paperback",
@@ -526,6 +531,7 @@ PRODUCTS = [
         images=["/static/images/products/executioners-gambit-1.jpg"],
         media="paperback, ebook, audiobook",
         child_ids=[ProductId("tm2-paperback"), ProductId("tm2-ebook"), ProductId("tm2-audiobook")],
+        in_this_series=[ProductId("tm1"), ProductId("tm2")],
     ),
     Product(
         "Executioner's Gambit − paperback",
@@ -719,6 +725,7 @@ PRODUCTS = [
         images=["/static/images/products/tales-of-hayven-celestia-1-1.jpg"],
         media="paperback, ebook, audiobook",
         child_ids=[ProductId("tohc1-paperback"), ProductId("tohc1-ebook"), ProductId("tohc1-audiobook")],
+        in_this_series=[ProductId("tohc1"), ProductId("tohc2")],
     ),
     Product(
         "Tales of Hayven Celestia 1 − paperback",
@@ -810,6 +817,7 @@ PRODUCTS = [
         images=["/static/images/products/tales-of-hayven-celestia-2-1.jpg"],
         media="paperback, ebook",
         child_ids=[ProductId("tohc2-paperback"), ProductId("tohc2-ebook")],
+        in_this_series=[ProductId("tohc1"), ProductId("tohc2")],
     ),
     Product(
         "Tales of Hayven Celestia 2 − paperback",

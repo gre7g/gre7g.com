@@ -102,6 +102,10 @@ components:
           type: array
           items:
             type: string
+        in_this_series:
+          type: array
+          items:
+            type: string
         also_available:
           type: array
           items:
@@ -119,6 +123,7 @@ components:
         - status
         - parent_id
         - child_ids
+        - in_this_series
         - also_available
 
     product_list:
