@@ -106,6 +106,8 @@ components:
           type: array
           items:
             type: string
+        look_inside:
+          type: string
         also_available:
           type: array
           items:
@@ -124,6 +126,7 @@ components:
         - parent_id
         - child_ids
         - in_this_series
+        - look_inside
         - also_available
 
     product_list:

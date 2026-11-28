@@ -38,6 +38,7 @@ PRODUCTS = [
         media="paperback, ebook, audiobook",
         child_ids=[ProductId("kc1-paperback"), ProductId("kc1-ebook"), ProductId("kc1-audiobook")],
         in_this_series=[ProductId("kc1"), ProductId("kc2"), ProductId("kc3"), ProductId("kc3.5")],
+        look_inside="/articles/skeleton-crew",
     ),
     Product(
         "Skeleton Crew − paperback",
@@ -62,6 +63,7 @@ PRODUCTS = [
             ProductId("kc3-paperback"),
             ProductId("kc3.5-paperback"),
         ],
+        look_inside="/articles/skeleton-crew",
         also_available=[
             "https://www.etsy.com/listing/1499346761/paperback-kanti-cycle-1-skeleton-crew",
             "https://www.amazon.com/Skeleton-Crew-Gre7g-Luterman/dp/1500793663",
@@ -101,6 +103,7 @@ PRODUCTS = [
             ProductId("kc3-ebook"),
             ProductId("kc3.5-ebook"),
         ],
+        look_inside="/articles/skeleton-crew",
         also_available=[
             "https://www.etsy.com/listing/1499447133/e-book-kanti-cycle-1-skeleton-crew",
             "https://www.amazon.com/Skeleton-Crew-Kanti-Cycle-Book-ebook/dp/B086RB5ZFC",

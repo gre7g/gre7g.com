@@ -105,7 +105,7 @@ class ProductUI extends InertSection {
      */
     override init() {
         this.carousel.init();
-        this.section.find("button").on("click", () => {
+        this.section.find(".add-to-cart").on("click", () => {
             this.add_to_cart();
         });
     }
@@ -180,7 +180,7 @@ class ProductUI extends InertSection {
     override async update() {
         this.carousel.images = this.product?.images ?? [];
         this.carousel.update();
-        const button = this.section.find("button");
+        let button = this.section.find(".add-to-cart");
         button.toggle(this.product?.child_ids.length == 0);
         button.text(this.product?.quantity ? "Add to Cart" : "Out of Stock");
         button.prop("disabled", !this.product?.quantity);
@@ -219,6 +219,11 @@ class ProductUI extends InertSection {
         for (const link of this.product?.also_available ?? []) {
             list.append(this.also_available_html(link));
         }
+        button = this.section.find(".look-inside");
+        button.toggle(!!this.product?.look_inside);
+        button.off("click").on("click", () => {
+            G_PUBSUB.publish("navigate.go", { path: this.product?.look_inside ?? "/", save: true });
+        });
     }
 }
 

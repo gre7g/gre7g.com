@@ -50,8 +50,9 @@ class BaseTestCase(integration_base.BaseTestCase):
         "status": "available",
         "parent_id": None,
         "child_ids": [],
-        "also_available": [],
         "in_this_series": [],
+        "look_inside": "",
+        "also_available": [],
     }
     PRODUCT2 = Product("Long Way Home", "--", "bb", "books/long-way-home", ProductId("p2"), 1, 18.49, media="paperback")
     P_DICT2 = {
@@ -68,8 +69,9 @@ class BaseTestCase(integration_base.BaseTestCase):
         "status": "available",
         "parent_id": None,
         "child_ids": [],
-        "also_available": [],
         "in_this_series": [],
+        "look_inside": "",
+        "also_available": [],
     }
     # Digital item: the download value starts as None and is replaced with a signed URL when an order is fetched
     PRODUCT3 = Product(
@@ -97,8 +99,9 @@ class BaseTestCase(integration_base.BaseTestCase):
         "status": "available",
         "parent_id": None,
         "child_ids": [],
-        "also_available": [],
         "in_this_series": [],
+        "look_inside": "",
+        "also_available": [],
     }
     # Same product ID as PRODUCT2 but a different description and quantity, so merging a cart holding PRODUCT4 into one
     # holding PRODUCT2 shows which version wins
@@ -117,8 +120,9 @@ class BaseTestCase(integration_base.BaseTestCase):
         "status": "available",
         "parent_id": None,
         "child_ids": [],
-        "also_available": [],
         "in_this_series": [],
+        "look_inside": "",
+        "also_available": [],
     }
 
     def cart_data(self):

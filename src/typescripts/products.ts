@@ -28,6 +28,8 @@ export interface Product {
     child_ids: string[];
     // List of product IDs in this series (empty if this product is not a series)
     in_this_series: string[];
+    // URL path of the product's look inside page, e.g. "/static/html/skeleton-crew.html"
+    look_inside: string;
     // List of external URLs
     also_available: string[];
 }

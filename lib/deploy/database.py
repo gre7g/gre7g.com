@@ -124,6 +124,7 @@ class Product(Upgradeable):
     parent_id: str | None = None
     child_ids: list[str] = field(default_factory=list)
     in_this_series: list[str] = field(default_factory=list)
+    look_inside: str = ""
     also_available: list[str] = field(default_factory=list)
     version: int = TABLE_VERSION
 
@@ -150,6 +151,7 @@ class Product(Upgradeable):
         parent_id = value_dict["parent_id"]
         child_ids = value_dict["child_ids"]
         in_this_series = value_dict["in_this_series"]
+        look_inside = value_dict["look_inside"]
         also_available = value_dict["also_available"]
         # Numbers come back from DynamoDB as Decimal, hence the extra allowed types (converted below).
         assert isinstance(name, str)
@@ -166,6 +168,7 @@ class Product(Upgradeable):
         assert isinstance(parent_id, str | None)
         assert isinstance(child_ids, list)
         assert isinstance(in_this_series, list)
+        assert isinstance(look_inside, str)
         assert isinstance(also_available, list)
         return cls(
             name,
@@ -182,6 +185,7 @@ class Product(Upgradeable):
             parent_id,
             child_ids,
             in_this_series,
+            look_inside,
             also_available,
         )
 
@@ -202,6 +206,7 @@ class Product(Upgradeable):
             "parent_id": self.parent_id,
             "child_ids": self.child_ids,
             "in_this_series": self.in_this_series,
+            "look_inside": self.look_inside,
             "also_available": self.also_available,
         }
 
