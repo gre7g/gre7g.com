@@ -1,5 +1,6 @@
 import { $ } from "jquery";
 
+import { Breadcrumbs } from "./breadcrumbs";
 import { Carousel } from "./carousel";
 import { G_API, G_CART, G_PRODUCTS, G_PUBSUB, G_UI } from "./main";
 import { Order, has_physical } from "./orders";
@@ -612,6 +613,26 @@ class Password extends InertSection {
 }
 
 /**
+ * Show the sitemap.
+ */
+class Sitemap extends InertSection {
+    breadcrumbs: Breadcrumbs;
+    first_time: boolean = true;
+
+    constructor(section: JQuery<HTMLElement>, breadcrumbs: Breadcrumbs) {
+        super(section);
+        this.breadcrumbs = breadcrumbs;
+    }
+
+    override async update(): Promise<void> {
+        if (this.first_time) {
+            this.first_time = false;
+            this.breadcrumbs.show_sitemap(this.section.find("ul"), this.breadcrumbs.crumbs["/"]);
+        }
+    }
+}
+
+/**
  * All the page sections and the header controls.
  *
  * Only one section is shown at a time; showing one calls its update() to render it. Subscribes to
@@ -620,6 +641,10 @@ class Password extends InertSection {
 export class UI {
     // Key into sections of the section being shown
     current_section = "products";
+    books_menu: DropDown = new DropDown($("#books"));
+    breadcrumbs = new Breadcrumbs();
+    profile_menu: DropDown = new DropDown($("#profile"));
+
     // Keys here are the section names used by "ui.show_section"
     sections = {
         about: new InertSection($("#about")),
@@ -641,17 +666,16 @@ export class UI {
         product: new ProductUI($("#product-listing"), $("#example"), $("#views")),
         products: new ProductsUI($("#products")),
         shop: new ShopUI($("#shop")),
-        sitemap: new InertSection($("#sitemap")),
+        sitemap: new Sitemap($("#sitemap"), this.breadcrumbs),
         thank_you: new ThankYou($("#thank-you"), $("#thank-you .downloads")),
     };
-    books_menu: DropDown = new DropDown($("#books"));
-    profile_menu: DropDown = new DropDown($("#profile"));
 
     /**
      * Set up the menus and every section, and subscribe to the UI events.
      */
     init() {
         this.books_menu.init();
+        this.breadcrumbs.init();
         this.profile_menu.init();
 
         G_PUBSUB.subscribe("navigate.bury_url", async (params) => {
