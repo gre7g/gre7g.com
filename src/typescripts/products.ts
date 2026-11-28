@@ -26,6 +26,7 @@ export interface Product {
     status: "available" | "sold_out" | "ordered" | "canceled" | "shipped" | "partial" | "downloaded" | "refunded";
     parent_id: string | null;
     child_ids: string[];
+    also_available: string[];
 }
 
 /**

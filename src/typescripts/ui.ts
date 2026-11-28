@@ -154,6 +154,24 @@ class ProductUI extends InertSection {
         return formatter.format(links);
     }
 
+    /**
+     * Build links to other places where the product is available.
+     *
+     * @param url   URL of "another place" to find the product
+     * @private
+     */
+    private also_available_html(url: string): string {
+        let where;
+        if (this.product?.media == "audiobook") {
+            where = "Audible";
+        } else if (url.includes("amazon")) {
+            where = "Amazon";
+        } else {
+            where = "Etsy";
+        }
+        return `<li><a href="${url}" target="_blank" rel="noopener noreferrer" class="${where}">${where}</a></li>`;
+    }
+
     override async update() {
         this.carousel.images = this.product?.images ?? [];
         this.carousel.update();
@@ -174,6 +192,15 @@ class ProductUI extends InertSection {
         const media_element = this.section.find(".media");
         media_element.toggle(media != "");
         media_element.find("span").html(media);
+        if (this.product?.also_available.length) {
+            const list = this.section.find(".external ul");
+            list.empty();
+            for (const link of this.product.also_available) {
+                list.append(this.also_available_html(link));
+            }
+        } else {
+            this.section.find(".external").hide();
+        }
     }
 }
 
