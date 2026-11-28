@@ -29,7 +29,9 @@ class TestCartUpdate(BaseTestCase):
         )
         assert response.status_code == HTTPStatus.OK
         try:
-            assert Cart.get(self.carts_table, UserId("guest1_id")) == cart
+            db_cart = Cart.get(self.carts_table, UserId("guest1_id"))
+            cart.timestamp = db_cart.timestamp
+            assert db_cart == cart
         finally:
             self.carts_table.delete_item(Key={"user_id": "guest1_id"})
 
@@ -46,6 +48,8 @@ class TestCartUpdate(BaseTestCase):
         # The cart should be stored under the authenticated user, not "some-guest-id"; clean it up ourselves afterward
         user_id = UserId(self.regular_user.user_id)  # noqa
         try:
-            assert Cart.get(self.carts_table, user_id) == cart
+            db_cart = Cart.get(self.carts_table, user_id)
+            cart.timestamp = db_cart.timestamp
+            assert db_cart == cart
         finally:
             self.carts_table.delete_item(Key={"user_id": user_id})

@@ -228,6 +228,7 @@ class Cart(Upgradeable):
 
     user_id: UserId
     products: list[Product] = field(default_factory=list)
+    timestamp: Timestamp = field(default_factory=lambda: Timestamp(datetime.now(UTC).isoformat()))
     version: int = TABLE_VERSION
 
     @classmethod

@@ -9,14 +9,14 @@ High Urgency
 
 Moderate Urgency
 ----------------
+- [ ] "books in this series" link
+- [ ] Look inside
 - [ ] Some updates should be done last or async so that the screen updates immediately without waiting for AJAX
 - [ ] Ensure all errors thrown by lambda are legible
 - [ ] Update goodreads profile
 - [ ] Organize products instead of arbitrary
-- [ ] "books in this series" link
 - [ ] What happens if the user pays in another currency? Can that happen?
 - [ ] When the user adds an order, do we reload? Is the list resorted?
-- [ ] Look inside
 
 Basic Features
 --------------
@@ -35,7 +35,8 @@ Low Urgency
       an error.
 - [ ] Add code coverage for TypeScript
 - [ ] Try out that script experiment in notes/suggested_console.py
-- [ ] Clean out old carts (they may need timestamps)
+- [ ] Clean out old carts 
+  - [X] Add timestamp
 - [ ] The JWT signing keys are fetched again on every request.
 - [ ] get_orders and get_products read only one page of DynamoDB results.
 - [ ] would be nice if test_requirements also errored if we provide an unneeded resource to a function
