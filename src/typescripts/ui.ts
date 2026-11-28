@@ -9,7 +9,7 @@ import { Product } from "./products";
 import { DropDown } from "./drop_down";
 
 // Constants:
-const SERIES_PATTERN = /[\d.]+/
+const SERIES_PATTERN = /[\d.]+/;
 
 /**
  * Format a number as US dollars and put it in an element.
@@ -206,7 +206,10 @@ class ProductUI extends InertSection {
             const product = G_PRODUCTS.find_by_id(product_id);
             if (product) {
                 const match = product_id.match(SERIES_PATTERN);
-                list.append(`<li>${match?.[0]} <a href="${product.listing_path}">${product.name}</a></li>`)
+                const number = product.name.includes(match?.[0] ?? "XXX") ? "" : match?.[0];
+                list.append(
+                    `<li><span class="number">${number}</span> <a href="${product.listing_path}">${product.name}</a></li>`,
+                );
             }
         }
         list.find("a").on("click", G_PUBSUB.link);

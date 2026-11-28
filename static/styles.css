@@ -681,9 +681,24 @@ main > article img {
     clear: left;
 }
 
+/* Two-column grid so item numbers share one right-aligned column. */
 #product-listing .series ul {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.5rem;
     margin-top: 0.1rem;
     padding-left: 1.8rem;
+    list-style: none;
+}
+
+#product-listing .series li {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+}
+
+#product-listing .series .number {
+    text-align: right;
 }
 
 #product-listing .external {
