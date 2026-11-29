@@ -275,6 +275,7 @@ PRODUCTS = [
         media="paperback, ebook, audiobook",
         child_ids=[ProductId("kc3-paperback"), ProductId("kc3-ebook"), ProductId("kc3-audiobook")],
         in_this_series=[ProductId("kc1"), ProductId("kc2"), ProductId("kc3"), ProductId("kc3.5")],
+        look_inside="/articles/fair-trade",
     ),
     Product(
         "Fair Trade − paperback",
@@ -299,6 +300,7 @@ PRODUCTS = [
             ProductId("kc3-paperback"),
             ProductId("kc3.5-paperback"),
         ],
+        look_inside="/articles/fair-trade",
         also_available=[
             "https://www.etsy.com/listing/1499353507/paperback-kanti-cycle-3-fair-trade",
             "https://www.amazon.com/Trade-Kanti-Cycle-Gre7g-Luterman/dp/B086PVRB3Q",
@@ -338,6 +340,7 @@ PRODUCTS = [
             ProductId("kc3-ebook"),
             ProductId("kc3.5-ebook"),
         ],
+        look_inside="/articles/fair-trade",
         also_available=[
             "https://www.etsy.com/listing/1499454729/e-book-kanti-cycle-3-fair-trade",
             "https://www.amazon.com/Fair-Trade-Kanti-Cycle-Book-ebook/dp/B086QBR94R",

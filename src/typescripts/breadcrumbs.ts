@@ -27,6 +27,11 @@ export class Breadcrumbs {
             path: "/articles/executioners-gambit",
             parent: "/shop/books/executioners-gambit",
         },
+        "/articles/fair-trade": {
+            name: "Fair Trade",
+            path: "/articles/fair-trade",
+            parent: "/shop/books/fair-trade",
+        },
         "/articles/long-way-home": {
             name: "Long Way Home (sample)",
             path: "/articles/long-way-home",

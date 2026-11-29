@@ -65,6 +65,10 @@ export class Navigator {
                 G_UI.sections.look_inside.path = "/static/html/executioners-gambit.html";
                 G_PUBSUB.publish("ui.show_section", { section: "look_inside" });
                 break;
+            case "/articles/fair-trade":
+                G_UI.sections.look_inside.path = "/static/html/fair-trade.html";
+                G_PUBSUB.publish("ui.show_section", { section: "look_inside" });
+                break;
             case "/articles/long-way-home":
                 G_UI.sections.look_inside.path = "/static/html/long-way-home.html";
                 G_PUBSUB.publish("ui.show_section", { section: "look_inside" });
