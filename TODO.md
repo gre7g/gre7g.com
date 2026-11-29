@@ -10,6 +10,8 @@ High Urgency
   - [X] Order transfer
   - [ ] Configure domain
   - [ ] Modify deployment to handle production
+- [ ] Streaming audio samples
+- [ ] Digital purchases page which connects to streaming control
 
 Moderate Urgency
 ----------------
