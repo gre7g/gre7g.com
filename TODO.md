@@ -17,7 +17,7 @@ Moderate Urgency
   - [ ] Nobody Left Behind
   - [X] Long Way Home
   - [X] Reaper's Lottery
-  - [ ] Executioner's Gambit
+  - [X] Executioner's Gambit
   - [X] Tales of Hayven Celestia 1
   - [X] Tales of Hayven Celestia 2
 - [ ] Some updates should be done last or async so that the screen updates immediately without waiting for AJAX

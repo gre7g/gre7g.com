@@ -613,6 +613,7 @@ PRODUCTS = [
         media="paperback, ebook, audiobook",
         child_ids=[ProductId("tm2-paperback"), ProductId("tm2-ebook"), ProductId("tm2-audiobook")],
         in_this_series=[ProductId("tm1"), ProductId("tm2")],
+        look_inside="/articles/executioners-gambit",
     ),
     Product(
         "Executioner's Gambit − paperback",
@@ -632,6 +633,7 @@ PRODUCTS = [
         media="paperback",
         parent_id=ProductId("tm2"),
         in_this_series=[ProductId("tm1-paperback"), ProductId("tm2-paperback")],
+        look_inside="/articles/executioners-gambit",
         also_available=[
             "https://www.etsy.com/listing/1793058095/paperback-tori-mysteries-2-executioners",
             "https://www.amazon.com/Executioners-Gambit-Mysteries-Gre7g-Luterman/dp/B0DJ5LTG4Z",
@@ -666,6 +668,7 @@ PRODUCTS = [
         "ebook",
         parent_id=ProductId("tm2"),
         in_this_series=[ProductId("tm1-ebook"), ProductId("tm2-ebook")],
+        look_inside="/articles/executioners-gambit",
         also_available=[
             "https://www.etsy.com/listing/1797442957/e-book-tori-mysteries-2-executioners",
             "https://www.amazon.com/dp/B0DJ1QQ1J4",

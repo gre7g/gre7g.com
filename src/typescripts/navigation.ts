@@ -61,6 +61,10 @@ export class Navigator {
             case "/articles/ai":
                 G_PUBSUB.publish("ui.show_section", { section: "ai" });
                 break;
+            case "/articles/executioners-gambit":
+                G_UI.sections.look_inside.path = "/static/html/executioners-gambit.html";
+                G_PUBSUB.publish("ui.show_section", { section: "look_inside" });
+                break;
             case "/articles/long-way-home":
                 G_UI.sections.look_inside.path = "/static/html/long-way-home.html";
                 G_PUBSUB.publish("ui.show_section", { section: "look_inside" });

@@ -22,6 +22,11 @@ export class Breadcrumbs {
     crumbs: Record<string, Crumb> = {
         "/": { name: "", path: "/", parent: "" },
         "/articles/ai": { name: "AI Policy", path: "/articles/ai", parent: "/articles/sitemap" },
+        "/articles/executioners-gambit": {
+            name: "Executioner's Gambit",
+            path: "/articles/executioners-gambit",
+            parent: "/shop/books/executioners-gambit",
+        },
         "/articles/long-way-home": {
             name: "Long Way Home (sample)",
             path: "/articles/long-way-home",
