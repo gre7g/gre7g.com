@@ -140,5 +140,10 @@ export class Main {
         if (G_SAM_OUTPUTS.vacation) {
             G_PUBSUB.publish("ui.show_warning", { message: G_SAM_OUTPUTS.vacation });
         }
+
+        $("#player audio").attr(
+            "src",
+            "http://localhost:8080/cold-storage/Nobody%20Left%20Behind%20-%20Audio%20Sample%20v2.mp3?auth_id=1234567890",
+        );
     }
 }

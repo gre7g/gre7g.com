@@ -160,7 +160,7 @@ class HttpRequestHandler(SimpleHTTPRequestHandler):
 class QuietThreadingHTTPServer(ThreadingHTTPServer):
     def handle_error(self, request, client_address):
         exc_type, exc_value, _ = sys.exc_info()
-        if isinstance(exc_value, (ConnectionResetError, BrokenPipeError)):
+        if isinstance(exc_value, (ConnectionResetError, BrokenPipeError, ConnectionAbortedError)):
             return
         super().handle_error(request, client_address)
 

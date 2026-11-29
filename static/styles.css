@@ -1176,6 +1176,114 @@ footer nav {
     margin-right: auto;
 }
 
+/* Space reserved at the bottom of the page so the floating player never covers content. */
+main > #extra-space {
+    height: var(--player-clearance, 11rem);
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+}
+
+#player {
+    position: fixed;
+    z-index: 900;
+    bottom: calc(4.75rem + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    gap: 0.45rem 0.6rem;
+    width: min(100% - 2rem, 44rem);
+    padding: 0.75rem 1rem 0.75rem 0.75rem;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--gold);
+    border-radius: 1.25rem;
+    background: var(--paper);
+    box-shadow: 0 1rem 2.5rem rgb(63 45 26 / 22%);
+    text-align: left;
+}
+
+#player > * {
+    min-width: 0;
+}
+
+#player > img {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 7.25rem;
+    height: 7.25rem;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 0.4rem;
+    box-shadow: 0 0.3rem 0.8rem rgb(56 45 37 / 25%);
+}
+
+#player > h1 {
+    grid-column: 2 / -1;
+    grid-row: 1;
+    margin: 0;
+    padding: 0 0 0.3rem;
+    border-bottom: 2px solid var(--gold);
+    font-size: 1.2rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#player > button {
+    grid-row: 2;
+    min-height: 2.1rem;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.85rem;
+}
+
+#player > #previous-track {
+    grid-column: 2;
+}
+
+#player > h2 {
+    grid-column: 3;
+    grid-row: 2;
+    margin: 0;
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 400;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#player > #next-track {
+    grid-column: 4;
+}
+
+#player > #chapter-index {
+    grid-column: 5;
+}
+
+#player > audio {
+    grid-column: 2 / -1;
+    grid-row: 3;
+    width: 100%;
+    height: 2.5rem;
+    border-radius: 999px;
+    background: #e8dcc6;
+    accent-color: var(--gold-deep);
+}
+
+#player > audio::-webkit-media-controls-panel {
+    background-color: #f3ead9;
+}
+
+#player > audio::-webkit-media-controls-enclosure {
+    background-color: #f3ead9;
+}
+
 @media (max-width: 52rem) {
     header {
         grid-template-columns: minmax(7rem, 12rem) minmax(0, 1fr);
@@ -1323,6 +1431,46 @@ footer nav {
         flex-basis: 100%;
         margin-right: 0;
         text-align: center;
+    }
+
+    main > #extra-space {
+        --player-clearance: 13rem;
+    }
+
+    #player {
+        bottom: calc(6.5rem + env(safe-area-inset-bottom));
+        grid-template-columns: auto auto minmax(0, 1fr) auto;
+        width: calc(100% - 1rem);
+        padding: 0.6rem;
+        border-radius: 0.9rem;
+    }
+
+    #player > img {
+        width: 3.75rem;
+        height: 3.75rem;
+        aspect-ratio: 1 / 1;
+    }
+
+    #player > h1 {
+        grid-column: 2 / 4;
+        font-size: 1.05rem;
+    }
+
+    #player > button {
+        padding-inline: 0.6rem;
+        font-size: 0.8rem;
+    }
+
+    /* Out of room on row 2: tuck Chapters up beside the title. */
+    #player > #chapter-index {
+        grid-column: 4;
+        grid-row: 1;
+        min-height: 1.8rem;
+        padding-block: 0.15rem;
+    }
+
+    #player > h2 {
+        font-size: 0.8rem;
     }
 }
 
