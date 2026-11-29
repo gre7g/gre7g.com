@@ -444,13 +444,15 @@ main > form {
 }
 
 #ai,
-#about {
+#about,
+#look-inside {
     overflow: auto;
 }
 
 #ai > img,
 #about > img,
-#appearances article img {
+#appearances article img,
+#look-inside .small {
     float: left;
     width: min(45%, 218px);
     height: auto;
