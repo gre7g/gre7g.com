@@ -910,6 +910,7 @@ PRODUCTS = [
         media="paperback, ebook",
         child_ids=[ProductId("tohc2-paperback"), ProductId("tohc2-ebook")],
         in_this_series=[ProductId("tohc1"), ProductId("tohc2")],
+        look_inside="/articles/tales-of-hayven-celestia-2",
     ),
     Product(
         "Tales of Hayven Celestia 2 − paperback",
@@ -928,6 +929,7 @@ PRODUCTS = [
         media="paperback",
         parent_id=ProductId("tohc2"),
         in_this_series=[ProductId("tohc1-paperback"), ProductId("tohc2-paperback")],
+        look_inside="/articles/tales-of-hayven-celestia-2",
         also_available=[
             "https://www.etsy.com/listing/4562697324/tales-of-hayven-celestia-volume-2",
             "https://www.amazon.com/Tales-Hayven-Celestia-Rick-Griffin/dp/B0HJNQY9VX",
@@ -963,6 +965,7 @@ PRODUCTS = [
         "ebook",
         parent_id=ProductId("tohc2"),
         in_this_series=[ProductId("tohc1-ebook"), ProductId("tohc2-ebook")],
+        look_inside="/articles/tales-of-hayven-celestia-2",
         also_available=[
             "https://www.etsy.com/listing/4562677037/e-book-tales-of-hayven-celestia-volume-2",
             "https://www.amazon.com/dp/B0HJN66VL5",

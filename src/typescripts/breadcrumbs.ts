@@ -44,6 +44,11 @@ export class Breadcrumbs {
             path: "/articles/tales-of-hayven-celestia-1",
             parent: "/shop/books/tales-of-hayven-celestia-1",
         },
+        "/articles/tales-of-hayven-celestia-2": {
+            name: "Tales of Hayven Celestia II (sample)",
+            path: "/articles/tales-of-hayven-celestia-2",
+            parent: "/shop/books/tales-of-hayven-celestia-2",
+        },
         "/gre7g/about": { name: "About Gre7g Luterman", path: "/gre7g/about", parent: "/" },
         "/gre7g/appearances": { name: "Upcoming Appearances", path: "/gre7g/appearances", parent: "/gre7g/about" },
         "/gre7g/contact": { name: "Contact Me", path: "/gre7g/contact", parent: "/gre7g/about" },

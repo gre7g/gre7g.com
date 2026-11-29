@@ -83,6 +83,10 @@ export class Navigator {
                 G_UI.sections.look_inside.path = "/static/html/tales-of-hayven-celestia-1.html";
                 G_PUBSUB.publish("ui.show_section", { section: "look_inside" });
                 break;
+            case "/articles/tales-of-hayven-celestia-2":
+                G_UI.sections.look_inside.path = "/static/html/tales-of-hayven-celestia-2.html";
+                G_PUBSUB.publish("ui.show_section", { section: "look_inside" });
+                break;
             case "/gre7g/about":
                 G_PUBSUB.publish("ui.show_section", { section: "about" });
                 break;
