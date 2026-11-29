@@ -1,7 +1,7 @@
 """Various utilities for audit logging
 
 Audit events are written as individual JSON objects to the S3 bucket named by the "AUDIT_LOG_STORAGE" environment
-variable, under "custom/YYYY-MM/<uuid>.json". Writes happen in a background thread so the lambda can keep working while
+variable, under "monthly/YYYY-MM/<uuid>.json". Writes happen in a background thread so the lambda can keep working while
 the S3 request is in flight.
 """
 
@@ -58,7 +58,7 @@ def audit_log(event: AuditLogEvent, **kwargs: Any) -> Thread:
             "Bucket": os.environ["AUDIT_LOG_STORAGE"],
             # Partition by month for easy browsing/lifecycle rules; a UUID filename keeps concurrent writes from
             # colliding.
-            "Key": f"custom/{now.strftime('%Y-%m')}/{str(uuid1())}.json",
+            "Key": f"monthly/{now.strftime('%Y-%m')}/{str(uuid1())}.json",
             "Body": json.dumps(data | kwargs),
         },
     )

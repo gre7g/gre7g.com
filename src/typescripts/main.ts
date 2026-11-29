@@ -141,9 +141,16 @@ export class Main {
             G_PUBSUB.publish("ui.show_warning", { message: G_SAM_OUTPUTS.vacation });
         }
 
-        $("#player audio").attr(
-            "src",
-            "http://localhost:8080/cold-storage/Nobody%20Left%20Behind%20-%20Audio%20Sample%20v2.mp3?auth_id=1234567890",
-        );
+        // TODO: TEMPORARY
+        const result = await G_API.get("/api/v1/download/nobody-left-behind-sample/0");
+        $("#extra-space").show();
+        $("#player").show();
+        $("#player img").attr("src", result.image);
+        $("#player h1").text("Nobody Left Behind (sample)");
+        $("#player h2").text(result.filenames[0]);
+        $("#previous-track").prop("disabled", true);
+        $("#next-track").prop("disabled", true);
+        $("#chapter-index").prop("disabled", result.filenames.length == 1);
+        $("#player audio").attr("src", result.track);
     }
 }

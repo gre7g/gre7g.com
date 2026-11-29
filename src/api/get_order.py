@@ -37,7 +37,8 @@ class GetOrder(LambdaBase):
         # The table key includes user_id, so a user can only ever fetch their own orders
         order = Order.get(self.orders_table, self.user_id, self.path_parameters["order_id"])
         # Signed URLs expire, so they are regenerated on every fetch rather than stored
-        self.sign_downloads(order)
+        for product in order.products:
+            self.sign_downloads(product.downloads)
 
         return {"order": order.to_client_dict()}
 

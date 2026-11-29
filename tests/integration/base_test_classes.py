@@ -212,15 +212,15 @@ class BaseTestCase(integration_base.BaseTestCase):
 
     def get_all_audit_objects(self) -> dict[str, AuditObj]:
         """
-        Fetch every custom audit log object written this month, keyed by S3 key
+        Fetch every audit log object written this month, keyed by S3 key
 
-        Audit objects are stored under custom/YYYY-MM..., so only the current month's prefix is listed.
+        Audit objects are stored under monthly/YYYY-MM..., so only the current month's prefix is listed.
         """
         now = datetime.now(UTC)
         s3 = boto3.client("s3")
 
         # Get a list of keys (a single list call; assumes fewer than 1000 objects so no pagination is needed)
-        response = s3.list_objects_v2(Bucket=self.audit_log, Prefix=f"custom/{now.strftime('%Y-%m')}")
+        response = s3.list_objects_v2(Bucket=self.audit_log, Prefix=f"monthly/{now.strftime('%Y-%m')}")
         keys = [item["Key"] for item in response["Contents"]]
 
         # Get objects

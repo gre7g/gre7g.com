@@ -8,6 +8,7 @@ from http import HTTPStatus
 import jwt
 import logging
 import os
+from pathlib import Path
 import re
 from typing import NewType, ClassVar, Any
 from unittest.mock import Mock
@@ -34,6 +35,9 @@ ENV_VAR_CONSTS = {
     "GMAIL_APP_PASSWORD": "sooper sekcret gmail password for local testing only",
     "GMAIL_SERVER": "://localhost",
 }
+ROOT_PATH = Path(__file__).parents[2]
+STREAMING = "streaming"
+COLD_STORAGE = "cold-storage"
 
 
 def hack_jwt_decode(token, key, algorithms, issuer, options) -> dict[str, str] | None:
@@ -168,7 +172,20 @@ class HackBoto(Template):
 
     def list_objects_v2(self, Bucket: str, Prefix: str) -> dict[str, Any]:
         """List all objects under the prefix"""
-        keys = [{"Key": key} for key in self.s3_objects if key.startswith(Prefix)]
+        if Prefix.startswith(f"{STREAMING}/"):
+            keys = []
+            download_path = ROOT_PATH / COLD_STORAGE / Prefix[len(STREAMING) + 1:]
+            for path in download_path.glob("*"):
+                if path.is_file():
+                    parts = []
+                    while True:
+                        parts.insert(0, path.name)
+                        if path.name == COLD_STORAGE:
+                            break
+                        path = path.parent
+                    keys.append({"Key": "/" + "/".join(parts)})
+        else:
+            keys = [{"Key": key} for key in self.s3_objects if key.startswith(Prefix)]
         return {"Contents": keys}
 
     def get_object(self, Bucket: str, Key: str):
@@ -184,7 +201,7 @@ class HackBoto(Template):
 
     def generate_presigned_url(self, ClientMethod: str, Params: dict[str, Any], ExpiresIn: int) -> str:
         """Generate a mock presigned URL for downloading a mock file"""
-        return f"http://localhost:8080/cold-storage/{Params['Key']}?auth_id=1234567890"
+        return f"{Params['Key']}?auth_id=1234567890"
 
     def batch_get_item(self, RequestItems: dict) -> dict:
         """Execute a batch of item fetches"""

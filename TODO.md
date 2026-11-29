@@ -12,6 +12,7 @@ High Urgency
   - [ ] Modify deployment to handle production
 - [ ] Streaming audio samples
 - [ ] Digital purchases page which connects to streaming control
+- [ ] Add access control to download
 
 Moderate Urgency
 ----------------

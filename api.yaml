@@ -329,6 +329,44 @@ paths:
         "500":
           $ref: "#/components/responses/500-internal-server-error"
 
+  /api/v1/download/{download_id}/{track_num}:
+    get:
+      summary: Download an audio track
+      parameters:
+        - name: download_id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: track_num
+          in: path
+          required: true
+          schema:
+            type: number
+      responses:
+        "200":
+          description: Successful fetch
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  filenames:
+                    type: array
+                    items:
+                      type: string
+                  image:
+                    type: string
+                  track:
+                    type: string
+                additionalProperties: false
+                required:
+                  - number_of_tracks
+                  - image
+                  - track
+        "500":
+          $ref: "#/components/responses/500-internal-server-error"
+
   /api/v1/guest:
     post:
       summary: Create a guest authorization

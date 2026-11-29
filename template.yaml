@@ -290,6 +290,28 @@ Resources:
             Method: post
             ApiId: !Ref Api
 
+  DownloadFunction:
+    Type: AWS::Serverless::Function
+    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
+    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-download
+      CodeUri: src/api
+      Handler: download.lambda_handler
+      Environment:
+        Variables:
+          JWKS_URI: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}/.well-known/jwks.json"
+          CSRF_SECRET_KEY: !Ref CsrfSecretKey
+      Layers:
+        - !Ref Lib
+      Events:
+        ApiEvent:
+          Type: HttpApi
+          Properties:
+            Path: /api/v1/download/{download_id}/{track_num}
+            Method: get
+            ApiId: !Ref Api
+
   AssignOrderIdFunction:
     Type: AWS::Serverless::Function
     DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]

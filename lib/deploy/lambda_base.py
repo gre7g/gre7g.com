@@ -35,7 +35,7 @@ from types_boto3_dynamodb.service_resource import Table as DynamoDBTable
 from typing import Any, Callable
 
 from audit_log import AuditLogEvent, audit_log
-from database import UserId, Cart, Order, Product
+from database import UserId, Product, PresignedUrl
 
 # Constants:
 # Use the Powertools structured logger when running inside Lambda, plain stdlib logging otherwise (tests, local runs).
@@ -401,20 +401,19 @@ class LambdaBase(ABC):
         return paypal.orders
 
     @staticmethod
-    def sign_downloads(order: Order) -> None:
+    def sign_downloads(downloads: dict[str, PresignedUrl | None]) -> None:
         """Attach signed URLs to an order
 
-        Replaces each product's download entry (keyed by S3 key) in place with a presigned GET URL valid for
-        "DOWNLOAD_WINDOW" seconds. Generating the URL is a local signing operation; no S3 request is made, and the
-        object's existence is not checked. The order should not be saved back to the table afterward!
+        Replaces each download entry (keyed by S3 key) in place with a presigned GET URL valid for "DOWNLOAD_WINDOW"
+        seconds. Generating the URL is a local signing operation; no S3 request is made, and the object's existence is
+        not checked. The order should not be saved back to the table afterward!
         """
-        for product in order.products:
-            for filename in product.downloads:
-                product.downloads[filename] = boto3.client("s3").generate_presigned_url(
-                    "get_object",
-                    Params={"Bucket": GLACIER_LAKE_BUCKET, "Key": filename},
-                    ExpiresIn=DOWNLOAD_WINDOW,
-                )
+        for filename in downloads:
+            downloads[filename] = boto3.client("s3").generate_presigned_url(
+                "get_object",
+                Params={"Bucket": GLACIER_LAKE_BUCKET, "Key": filename},
+                ExpiresIn=DOWNLOAD_WINDOW,
+            )
 
     def get_email_by_sub(self) -> str | None:
         """Look up the logged-in user's e-mail address in the Cognito user pool ("USER_POOL")
