@@ -713,6 +713,7 @@ PRODUCTS = [
         images=["/static/images/products/long-way-home-1.jpg"],
         media="paperback, ebook, audiobook",
         child_ids=[ProductId("lwh-paperback"), ProductId("lwh-ebook"), ProductId("lwh-audiobook")],
+        look_inside="/articles/long-way-home",
     ),
     Product(
         "Long Way Home − paperback",
@@ -731,6 +732,7 @@ PRODUCTS = [
         ],
         media="paperback",
         parent_id=ProductId("lwh"),
+        look_inside="/articles/long-way-home",
         also_available=["https://www.etsy.com/listing/1485185144/paperback-long-way-home"],
     ),
     Product(
@@ -757,6 +759,7 @@ PRODUCTS = [
         {Filename("LongWayHome.epub"): None, Filename("LongWayHome.mobi"): None, Filename("LongWayHome.pdf"): None},
         "ebook",
         parent_id=ProductId("lwh"),
+        look_inside="/articles/long-way-home",
         also_available=["https://www.etsy.com/listing/1485243418/e-book-long-way-home"],
     ),
     Product(
@@ -810,6 +813,7 @@ PRODUCTS = [
         media="paperback, ebook, audiobook",
         child_ids=[ProductId("tohc1-paperback"), ProductId("tohc1-ebook"), ProductId("tohc1-audiobook")],
         in_this_series=[ProductId("tohc1"), ProductId("tohc2")],
+        look_inside="/articles/tales-of-hayven-celestia-1",
     ),
     Product(
         "Tales of Hayven Celestia 1 − paperback",
@@ -828,6 +832,7 @@ PRODUCTS = [
         media="paperback",
         parent_id=ProductId("tohc1"),
         in_this_series=[ProductId("tohc1-paperback"), ProductId("tohc2-paperback")],
+        look_inside="/articles/tales-of-hayven-celestia-1",
         also_available=[
             "https://www.etsy.com/listing/4357294852/paperback-tales-of-hayven-celestia",
             "https://www.amazon.com/dp/B0BNZP1HFK",
@@ -862,6 +867,7 @@ PRODUCTS = [
         "ebook",
         parent_id=ProductId("tohc1"),
         in_this_series=[ProductId("tohc1-ebook"), ProductId("tohc2-ebook")],
+        look_inside="/articles/tales-of-hayven-celestia-1",
         also_available=[
             "https://www.etsy.com/listing/1499457343/e-book-tales-of-hayven-celestia",
             "https://www.amazon.com/dp/B083H75PGX",

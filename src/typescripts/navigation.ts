@@ -61,6 +61,10 @@ export class Navigator {
             case "/articles/ai":
                 G_PUBSUB.publish("ui.show_section", { section: "ai" });
                 break;
+            case "/articles/long-way-home":
+                G_UI.sections.look_inside.path = "/static/html/long-way-home.html";
+                G_PUBSUB.publish("ui.show_section", { section: "look_inside" });
+                break;
             case "/articles/privacy":
                 G_PUBSUB.publish("ui.show_section", { section: "privacy" });
                 break;
@@ -74,6 +78,10 @@ export class Navigator {
                 break;
             case "/articles/sitemap":
                 G_PUBSUB.publish("ui.show_section", { section: "sitemap" });
+                break;
+            case "/articles/tales-of-hayven-celestia-1":
+                G_UI.sections.look_inside.path = "/static/html/tales-of-hayven-celestia-1.html";
+                G_PUBSUB.publish("ui.show_section", { section: "look_inside" });
                 break;
             case "/gre7g/about":
                 G_PUBSUB.publish("ui.show_section", { section: "about" });

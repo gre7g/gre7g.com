@@ -22,6 +22,11 @@ export class Breadcrumbs {
     crumbs: Record<string, Crumb> = {
         "/": { name: "", path: "/", parent: "" },
         "/articles/ai": { name: "AI Policy", path: "/articles/ai", parent: "/articles/sitemap" },
+        "/articles/long-way-home": {
+            name: "Long Way Home (sample)",
+            path: "/articles/long-way-home",
+            parent: "/shop/books/long-way-home",
+        },
         "/articles/privacy": { name: "Privacy Policy", path: "/articles/privacy", parent: "/articles/sitemap" },
         "/articles/reapers-lottery": {
             name: "Reaper's Lottery (sample)",
@@ -33,6 +38,11 @@ export class Breadcrumbs {
             name: "Skeleton Crew (sample)",
             path: "/articles/skeleton-crew",
             parent: "/shop/books/skeleton-crew",
+        },
+        "/articles/tales-of-hayven-celestia-1": {
+            name: "Tales of Hayven Celestia I (sample)",
+            path: "/articles/tales-of-hayven-celestia-1",
+            parent: "/shop/books/tales-of-hayven-celestia-1",
         },
         "/gre7g/about": { name: "About Gre7g Luterman", path: "/gre7g/about", parent: "/" },
         "/gre7g/appearances": { name: "Upcoming Appearances", path: "/gre7g/appearances", parent: "/gre7g/about" },
