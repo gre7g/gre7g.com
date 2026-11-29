@@ -7,6 +7,9 @@ for tracking tasks, subtasks, and anything else that's more project-oriented.
 High Urgency
 ------------
 - [ ] Connect to domain name
+  - [X] Order transfer
+  - [ ] Configure domain
+  - [ ] Modify deployment to handle production
 
 Moderate Urgency
 ----------------
@@ -14,7 +17,7 @@ Moderate Urgency
   - [X] Skeleton Crew
   - [ ] Small World
   - [ ] Fair Trade
-  - [ ] Nobody Left Behind
+  - [X] Nobody Left Behind
   - [X] Long Way Home
   - [X] Reaper's Lottery
   - [X] Executioner's Gambit

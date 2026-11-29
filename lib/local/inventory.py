@@ -391,6 +391,7 @@ PRODUCTS = [
         media="paperback, ebook, audiobook",
         child_ids=[ProductId("kc3.5-paperback"), ProductId("kc3.5-ebook"), ProductId("kc3.5-audiobook")],
         in_this_series=[ProductId("kc1"), ProductId("kc2"), ProductId("kc3"), ProductId("kc3.5")],
+        look_inside="/articles/nobody-left-behind",
     ),
     Product(
         "Nobody Left Behind − paperback",
@@ -413,6 +414,7 @@ PRODUCTS = [
             ProductId("kc3-paperback"),
             ProductId("kc3.5-paperback"),
         ],
+        look_inside="/articles/nobody-left-behind",
         also_available=[
             "https://www.etsy.com/listing/4581978342/paperback-kanti-cycle-35-nobody-left",
             "https://www.amazon.com/Nobody-Left-Behind-Kanti-Cycle/dp/B0HNMCBQ3R",
@@ -452,6 +454,7 @@ PRODUCTS = [
             ProductId("kc3-ebook"),
             ProductId("kc3.5-ebook"),
         ],
+        look_inside="/articles/nobody-left-behind",
         also_available=[
             "https://www.etsy.com/listing/4581962669/e-book-kanti-cycle-35-nobody-left-behind",
             "https://www.amazon.com/dp/B0HNM4P2VC",

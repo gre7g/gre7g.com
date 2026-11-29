@@ -69,6 +69,10 @@ export class Navigator {
                 G_UI.sections.look_inside.path = "/static/html/long-way-home.html";
                 G_PUBSUB.publish("ui.show_section", { section: "look_inside" });
                 break;
+            case "/articles/nobody-left-behind":
+                G_UI.sections.look_inside.path = "/static/html/nobody-left-behind.html";
+                G_PUBSUB.publish("ui.show_section", { section: "look_inside" });
+                break;
             case "/articles/privacy":
                 G_PUBSUB.publish("ui.show_section", { section: "privacy" });
                 break;

@@ -32,6 +32,11 @@ export class Breadcrumbs {
             path: "/articles/long-way-home",
             parent: "/shop/books/long-way-home",
         },
+        "/articles/nobody-left-behind": {
+            name: "Nobody Left Behind (sample)",
+            path: "/articles/nobody-left-behind",
+            parent: "/shop/books/nobody-left-behind",
+        },
         "/articles/privacy": { name: "Privacy Policy", path: "/articles/privacy", parent: "/articles/sitemap" },
         "/articles/reapers-lottery": {
             name: "Reaper's Lottery (sample)",
