@@ -1,13 +1,15 @@
 import boto3
 from dataclasses import dataclass
 from http import HTTPStatus
-from http.server import HTTPServer, SimpleHTTPRequestHandler
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 import json
 import logging
 from mimetypes import guess_type
 import os
 from pathlib import Path
+import re
 from subprocess import check_call
+import sys
 from threading import Thread
 from time import sleep
 from urllib.parse import urlsplit
@@ -78,7 +80,9 @@ class HttpRequestHandler(SimpleHTTPRequestHandler):
                     self.wfile.write(file_obj.read())
             else:
                 self.send_response(HTTPStatus.NOT_FOUND, "Not found")
-        elif self.path.startswith("/static/") or self.path.startswith("/api/"):
+        elif (
+            self.path.startswith("/static/") or self.path.startswith("/api/") or self.path.startswith("/cold-storage/")
+        ):
             self.call_func("get")
         else:
             self.send_response(HTTPStatus.OK, "Success")
@@ -96,6 +100,70 @@ class HttpRequestHandler(SimpleHTTPRequestHandler):
     def do_PUT(self) -> None:
         self.call_func("put")
 
+    def send_head(self):
+        """Handle streaming files (header portion)"""
+        # Try to open the file
+        path = self.translate_path(self.path)
+        if os.path.isdir(path) or ("Range" not in self.headers):
+            return super().send_head()
+
+        try:
+            file_obj = open(path, "rb")
+        except OSError:
+            self.send_error(HTTPStatus.NOT_FOUND, "File not found")
+            return None
+
+        # Validate the range
+        fs = os.fstat(file_obj.fileno())
+        size = fs.st_size
+        match = re.match(r"bytes=(\d+)-(\d*)", self.headers["Range"])
+        if not match:
+            file_obj.close()
+            return super().send_head()
+
+        start = int(match.group(1))
+        end = int(match.group(2)) if match.group(2) else size - 1
+        if start >= size or end >= size or start > end:
+            file_obj.close()
+            self.send_error(HTTPStatus.RANGE_NOT_SATISFIABLE, "Requested Range Not Satisfiable")
+            return None
+
+        # Send the headers
+        self.send_response(HTTPStatus.PARTIAL_CONTENT)
+        self.send_header("Content-type", self.guess_type(path))
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        self.send_header("Content-Length", str(end - start + 1))
+        self.end_headers()
+        file_obj.seek(start)
+        self.range = (start, end)
+
+        # Return the file object
+        return file_obj
+
+    def copyfile(self, source, outputfile):
+        """Handle streaming files (data portion)"""
+        if hasattr(self, "range"):
+            start, end = self.range
+            remaining = end - start + 1
+            while remaining > 0:
+                chunk = source.read(min(65536, remaining))
+                if not chunk:
+                    break
+                outputfile.write(chunk)
+                remaining -= len(chunk)
+            del self.range
+        else:
+            super().copyfile(source, outputfile)
+
+
+class QuietThreadingHTTPServer(ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        exc_type, exc_value, _ = sys.exc_info()
+        if isinstance(exc_value, (ConnectionResetError, BrokenPipeError)):
+            return
+        super().handle_error(request, client_address)
+
 
 @dataclass
 class WebBrowser:
@@ -107,10 +175,10 @@ class WebBrowser:
             check_call([CHROME, f"http://localhost:{self.port}/?auth={user_id}"])
 
         # Launch webserver. It's okay if the browser starts a little early... probably.
-        HTTPServer(("", self.port), HttpRequestHandler).serve_forever()
+        QuietThreadingHTTPServer(("", self.port), HttpRequestHandler).serve_forever()
 
     def launch_daemon(self) -> None:
-        httpd = HTTPServer(("", self.port), HttpRequestHandler)
+        httpd = QuietThreadingHTTPServer(("", self.port), HttpRequestHandler)
         thread = Thread(target=httpd.serve_forever, daemon=True)
         thread.start()
         sleep(DELAY_SERVER_START)

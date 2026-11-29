@@ -5,19 +5,15 @@ from botocore.exceptions import ClientError
 from dataclasses import dataclass, field
 from decimal import Decimal
 from http import HTTPStatus
-from http.server import HTTPServer
 import jwt
 import logging
 import os
 import re
-from time import sleep
-from threading import Thread
 from typing import NewType, ClassVar, Any
 from unittest.mock import Mock
 from urllib.parse import urlencode
 
 from lib.local.template import Template, ResourceName, Function
-from lib.local.web_server import HttpRequestHandler
 
 # Types:
 UserId = NewType("UserId", str)
@@ -188,7 +184,7 @@ class HackBoto(Template):
 
     def generate_presigned_url(self, ClientMethod: str, Params: dict[str, Any], ExpiresIn: int) -> str:
         """Generate a mock presigned URL for downloading a mock file"""
-        return f"https://example.com/{Params['Key']}?auth_id=1234567890"
+        return f"http://localhost:8080/cold-storage/{Params['Key']}?auth_id=1234567890"
 
     def batch_get_item(self, RequestItems: dict) -> dict:
         """Execute a batch of item fetches"""
@@ -249,14 +245,6 @@ class HackBoto(Template):
                     return function(event, {})
 
         return {"statusCode": HTTPStatus.NOT_FOUND, "headers": {"content-type": "application/json"}}
-
-    @staticmethod
-    def launch_server(port: int) -> None:
-        """Run the web server as a daemon"""
-        httpd = HTTPServer(("", port), HttpRequestHandler)  # noqa
-        thread = Thread(target=httpd.serve_forever, daemon=True)
-        thread.start()
-        sleep(DELAY_SERVER_START)
 
     def admin_get_user(self, UserPoolId, Username):
         """Get a mock user"""
