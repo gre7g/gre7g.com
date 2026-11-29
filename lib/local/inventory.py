@@ -507,6 +507,7 @@ PRODUCTS = [
         media="paperback, ebook, audiobook",
         child_ids=[ProductId("tm1-paperback"), ProductId("tm1-ebook"), ProductId("tm1-audiobook")],
         in_this_series=[ProductId("tm1"), ProductId("tm2")],
+        look_inside="/articles/reapers-lottery",
     ),
     Product(
         "Reaper's Lottery − paperback",
@@ -526,6 +527,7 @@ PRODUCTS = [
         media="paperback",
         parent_id=ProductId("tm1"),
         in_this_series=[ProductId("tm1-paperback"), ProductId("tm2-paperback")],
+        look_inside="/articles/reapers-lottery",
         also_available=[
             "https://www.etsy.com/listing/1485173582/paperback-tori-mysteries-1-reapers",
             "https://www.amazon.com/Reapers-Lottery-Mysteries-Gre7g-Luterman/dp/1721905227",
@@ -560,6 +562,7 @@ PRODUCTS = [
         "ebook",
         parent_id=ProductId("tm1"),
         in_this_series=[ProductId("tm1-ebook"), ProductId("tm2-ebook")],
+        look_inside="/articles/reapers-lottery",
         also_available=[
             "https://www.etsy.com/listing/1499441063/e-book-tori-mysteries-1-reapers-lottery",
             "https://www.amazon.com/dp/B07N6Z836W",

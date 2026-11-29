@@ -23,6 +23,11 @@ export class Breadcrumbs {
         "/": { name: "", path: "/", parent: "" },
         "/articles/ai": { name: "AI Policy", path: "/articles/ai", parent: "/articles/sitemap" },
         "/articles/privacy": { name: "Privacy Policy", path: "/articles/privacy", parent: "/articles/sitemap" },
+        "/articles/reapers-lottery": {
+            name: "Reaper's Lottery (sample)",
+            path: "/articles/reapers-lottery",
+            parent: "/shop/books/reapers-lottery",
+        },
         "/articles/sitemap": { name: "Sitemap", path: "/articles/sitemap", parent: "/" },
         "/articles/skeleton-crew": {
             name: "Skeleton Crew (sample)",

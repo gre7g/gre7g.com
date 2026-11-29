@@ -654,13 +654,11 @@ class Sitemap extends InertSection {
     }
 }
 
+/**
+ * Show a subfile.
+ */
 class SubFile extends InertSection {
-    path: string;
-
-    constructor(section: JQuery<HTMLElement>, path: string) {
-        super(section);
-        this.path = path;
-    }
+    path: string = "";
 
     override async update(): Promise<void> {
         const response = await fetch(this.path);
@@ -691,6 +689,7 @@ export class UI {
         cart: new CartUI($("#cart")),
         checkout: new CheckoutUI($("#checkout")),
         contact: new InertSection($("#contact")),
+        look_inside: new SubFile($("#look-inside")),
         order: new OrderUI($("#order"), $("#order .downloads")),
         orders: new OrdersUI($("#orders"), $("#orders .products")),
         password: new Password(
@@ -705,7 +704,6 @@ export class UI {
         products: new ProductsUI($("#products")),
         shop: new ShopUI($("#shop")),
         sitemap: new Sitemap($("#sitemap"), this.breadcrumbs),
-        skeleton_crew: new SubFile($("#look-inside"), "/static/html/skeleton-crew.html"),
         thank_you: new ThankYou($("#thank-you"), $("#thank-you .downloads")),
     };
 

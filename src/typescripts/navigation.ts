@@ -64,8 +64,13 @@ export class Navigator {
             case "/articles/privacy":
                 G_PUBSUB.publish("ui.show_section", { section: "privacy" });
                 break;
+            case "/articles/reapers-lottery":
+                G_UI.sections.look_inside.path = "/static/html/reapers-lottery.html";
+                G_PUBSUB.publish("ui.show_section", { section: "look_inside" });
+                break;
             case "/articles/skeleton-crew":
-                G_PUBSUB.publish("ui.show_section", { section: "skeleton_crew" });
+                G_UI.sections.look_inside.path = "/static/html/skeleton-crew.html";
+                G_PUBSUB.publish("ui.show_section", { section: "look_inside" });
                 break;
             case "/articles/sitemap":
                 G_PUBSUB.publish("ui.show_section", { section: "sitemap" });
