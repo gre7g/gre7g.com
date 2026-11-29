@@ -1,12 +1,12 @@
 import { G_PRODUCTS, G_PUBSUB } from "./main";
 import { Product } from "./products";
-import { $ } from "jquery";
 
 interface Crumb {
     name: string;
     path: string;
     parent: string;
     children?: string[];
+    title?: string;
 }
 
 /**
@@ -61,18 +61,25 @@ export class Breadcrumbs {
             this.show_breadcrumbs(params.path);
         });
 
+        // Set titles
+        for (const crumb of Object.values(this.crumbs)) {
+            crumb.title = crumb.name;
+        }
+
         // Add products to sitemap
         const add_product = (product: Product) => {
             const parent = G_PRODUCTS.find_by_id(product.parent_id ?? "");
             if (parent) {
                 this.crumbs[product.listing_path] = {
                     name: product.media,
+                    title: product.name,
                     path: product.listing_path,
                     parent: parent.listing_path,
                 };
             } else {
                 this.crumbs[product.listing_path] = {
                     name: product.name,
+                    title: product.name,
                     path: product.listing_path,
                     parent: "/shop/products",
                 };
@@ -124,13 +131,15 @@ export class Breadcrumbs {
      * @param path      Current path.
      */
     show_breadcrumbs(path: string) {
+        let crumb = this.crumbs[path];
+        document.title = "Gre7g's Bookshop" + (crumb.title ? ` − ${crumb.title}` : "");
         this.section.empty();
         while (path) {
-            const crumb = this.crumbs[path];
             const name = crumb.name ? crumb.name : "Gre7g&rsquo;s Bookshop";
             const html = `<li><a href="${crumb.path}">${name}</a></li>`;
             this.section.prepend(html);
             path = crumb.parent;
+            crumb = this.crumbs[path];
         }
         this.section.find("a").on("click", G_PUBSUB.link);
     }

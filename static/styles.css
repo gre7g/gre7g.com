@@ -459,6 +459,37 @@ main > form {
     margin: 0 1.25rem 1rem 0;
 }
 
+#look-inside div:has(> .number) {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+    margin-block: 0.35rem;
+}
+
+#look-inside div:has(> .number)::after {
+    content: "";
+    flex: 1;
+    order: 1;
+    min-width: 1.5em;
+    border-bottom: 2px dotted var(--ink-soft);
+}
+
+#look-inside div > .number {
+    order: 2;
+    font-variant-numeric: tabular-nums;
+}
+
+#look-inside .interstitial {
+    clear: both;
+    margin-block: 2rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--gold);
+    border-radius: 0.5rem;
+    background: var(--cream);
+    font-style: italic;
+}
+
 #about > img {
     border: 0;
     border-radius: 0;

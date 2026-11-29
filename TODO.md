@@ -11,6 +11,16 @@ High Urgency
 Moderate Urgency
 ----------------
 - [ ] Look inside
+  - [X] Skeleton Crew
+  - [ ] Small World
+  - [ ] Fair Trade
+  - [ ] Nobody Left Behind
+  - [X] Long Way Home
+  - [X] Reaper's Lottery
+  - [ ] Executioner's Gambit
+  - [X] Tales of Hayven Celestia 1
+  - [ ] Tales of Hayven Celestia 2
+- [X] Update title
 - [ ] Some updates should be done last or async so that the screen updates immediately without waiting for AJAX
 - [ ] Ensure all errors thrown by lambda are legible
 - [ ] Update goodreads profile
