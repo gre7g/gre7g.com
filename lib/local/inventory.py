@@ -488,6 +488,7 @@ PRODUCTS = [
             ProductId("kc3-audiobook"),
             ProductId("kc3.5-audiobook"),
         ],
+        look_inside="nobody-left-behind-sample",
     ),
     Product(
         "Tori Mysteries 1: Reaper's Lottery",

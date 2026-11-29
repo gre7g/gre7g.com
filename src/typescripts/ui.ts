@@ -220,9 +220,16 @@ class ProductUI extends InertSection {
             list.append(this.also_available_html(link));
         }
         button = this.section.find(".look-inside");
-        button.toggle(!!this.product?.look_inside);
+        let visible = this.product?.media != "audiobook" && !!this.product?.look_inside;
+        button.toggle(visible);
         button.off("click").on("click", () => {
             G_PUBSUB.publish("navigate.go", { path: this.product?.look_inside ?? "/", save: true });
+        });
+        button = this.section.find(".play-sample");
+        visible = this.product?.media == "audiobook" && !!this.product?.look_inside;
+        button.toggle(visible);
+        button.off("click").on("click", () => {
+            G_PUBSUB.publish("player.play", { book: this.product?.name ?? "", path: this.product?.look_inside ?? "/" });
         });
     }
 }

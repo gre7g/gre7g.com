@@ -5,6 +5,7 @@ import { Cart } from "./cart";
 import { Contact } from "./contact";
 import { Navigator } from "./navigation";
 import { load_paypal } from "./paypal";
+import { Player } from "./player";
 import { Product, Products } from "./products";
 import { PubSub } from "./pubsub";
 import { Status } from "./status";
@@ -40,6 +41,8 @@ interface SamOutputs {
  * published with `undefined`.
  */
 interface Events {
+    // Play a book
+    "player.play": { book: string; path: string };
     // Clear the cart (e.g. after an order is placed)
     "cart.empty": void;
     // Add one of a product to the cart
@@ -93,6 +96,7 @@ export class Main {
     contact = new Contact($("#contact"));
     navigator = new Navigator();
     status = new Status($("#status"));
+    player = new Player();
 
     /**
      * Create the global singletons, load configuration and data, wire up event handlers, and route to the URL.
@@ -118,6 +122,7 @@ export class Main {
         await G_CART.load();
         this.navigator.init();
         this.status.init();
+        this.player.init();
         G_API.init();
         G_UI.init();
         G_PUBSUB.publish("navigate.go", { path: window.location.pathname });
@@ -140,17 +145,5 @@ export class Main {
         if (G_SAM_OUTPUTS.vacation) {
             G_PUBSUB.publish("ui.show_warning", { message: G_SAM_OUTPUTS.vacation });
         }
-
-        // TODO: TEMPORARY
-        const result = await G_API.get("/api/v1/download/nobody-left-behind-sample/0");
-        $("#extra-space").show();
-        $("#player").show();
-        $("#player img").attr("src", result.image);
-        $("#player h1").text("Nobody Left Behind (sample)");
-        $("#player h2").text(result.filenames[0]);
-        $("#previous-track").prop("disabled", true);
-        $("#next-track").prop("disabled", true);
-        $("#chapter-index").prop("disabled", result.filenames.length == 1);
-        $("#player audio").attr("src", result.track);
     }
 }
