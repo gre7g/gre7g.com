@@ -15,7 +15,7 @@ Moderate Urgency
 ----------------
 - [ ] Look inside
   - [X] Skeleton Crew
-  - [ ] Small World
+  - [X] Small World
   - [ ] Fair Trade
   - [X] Nobody Left Behind
   - [X] Long Way Home

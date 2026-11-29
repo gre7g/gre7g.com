@@ -155,6 +155,7 @@ PRODUCTS = [
         media="paperback, ebook, audiobook",
         child_ids=[ProductId("kc2-paperback"), ProductId("kc2-ebook"), ProductId("kc2-audiobook")],
         in_this_series=[ProductId("kc1"), ProductId("kc2"), ProductId("kc3"), ProductId("kc3.5")],
+        look_inside="/articles/small-world",
     ),
     Product(
         "Small World − paperback",
@@ -179,6 +180,7 @@ PRODUCTS = [
             ProductId("kc3-paperback"),
             ProductId("kc3.5-paperback"),
         ],
+        look_inside="/articles/small-world",
         also_available=[
             "https://www.etsy.com/listing/1485165362/paperback-kanti-cycle-2-small-world",
             "https://www.amazon.com/Small-World-Kanti-Cycle-Luterman/dp/B086PPKF2L",
@@ -218,6 +220,7 @@ PRODUCTS = [
             ProductId("kc3-ebook"),
             ProductId("kc3.5-ebook"),
         ],
+        look_inside="/articles/small-world",
         also_available=[
             "https://www.etsy.com/listing/1485267042/e-book-kanti-cycle-2-small-world",
             "https://www.amazon.com/Small-World-Kanti-Cycle-Book-ebook/dp/B086QBYTFC",

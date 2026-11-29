@@ -49,6 +49,11 @@ export class Breadcrumbs {
             path: "/articles/skeleton-crew",
             parent: "/shop/books/skeleton-crew",
         },
+        "/articles/small-world": {
+            name: "Small World (sample)",
+            path: "/articles/small-world",
+            parent: "/shop/books/small-world",
+        },
         "/articles/tales-of-hayven-celestia-1": {
             name: "Tales of Hayven Celestia I (sample)",
             path: "/articles/tales-of-hayven-celestia-1",

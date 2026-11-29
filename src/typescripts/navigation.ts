@@ -87,6 +87,10 @@ export class Navigator {
             case "/articles/sitemap":
                 G_PUBSUB.publish("ui.show_section", { section: "sitemap" });
                 break;
+            case "/articles/small-world":
+                G_UI.sections.look_inside.path = "/static/html/small-world.html";
+                G_PUBSUB.publish("ui.show_section", { section: "look_inside" });
+                break;
             case "/articles/tales-of-hayven-celestia-1":
                 G_UI.sections.look_inside.path = "/static/html/tales-of-hayven-celestia-1.html";
                 G_PUBSUB.publish("ui.show_section", { section: "look_inside" });
