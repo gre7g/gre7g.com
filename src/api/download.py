@@ -3,7 +3,7 @@ Get download
 
 GET /api/v1/download/{download_id}/{track_num}. Returns a signed URL for an audio track.
 
-REQUIRES: none
+REQUIRES: DownloadsRead
 """
 
 from aws_lambda_powertools import Logger
@@ -50,7 +50,7 @@ class GetDownload(LambdaBase):
             key = obj["Key"]
             if key.endswith(".jpg") or key.endswith(".png"):
                 image = key
-            else:
+            elif not key.endswith("/"):
                 keys.append(key)
         assert image
 

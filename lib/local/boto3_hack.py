@@ -178,10 +178,8 @@ class HackBoto(Template):
             for path in download_path.glob("*"):
                 if path.is_file():
                     parts = []
-                    while True:
+                    while path.name != COLD_STORAGE:
                         parts.insert(0, path.name)
-                        if path.name == COLD_STORAGE:
-                            break
                         path = path.parent
                     keys.append({"Key": "/" + "/".join(parts)})
         else:
@@ -201,7 +199,7 @@ class HackBoto(Template):
 
     def generate_presigned_url(self, ClientMethod: str, Params: dict[str, Any], ExpiresIn: int) -> str:
         """Generate a mock presigned URL for downloading a mock file"""
-        return f"/cold-storage/{Params['Key']}?auth_id=1234567890"
+        return f"/cold-storage/{Params['Key'].replace(' ', '%20')}?auth_id=1234567890"
 
     def batch_get_item(self, RequestItems: dict) -> dict:
         """Execute a batch of item fetches"""

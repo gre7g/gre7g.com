@@ -81,5 +81,7 @@ class TestTemplate(TestCase):
                     case "GetUser":
                         function.check_env_var("USER_POOL")
                         function.check_policy("cognito-idp:AdminGetUser", "UserPool.Arn")
+                    case "DownloadsRead":
+                        function.check_policy("S3ReadPolicy", "gre7g-com-downloads")
                     case _:
                         raise ValueError(f"Unknown REQUIRES: {requirement}")

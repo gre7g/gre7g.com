@@ -298,6 +298,9 @@ Resources:
       FunctionName: !Sub ${AWS::StackName}-download
       CodeUri: src/api
       Handler: download.lambda_handler
+      Policies:
+        - S3CrudPolicy:
+            BucketName: gre7g-com-downloads
       Environment:
         Variables:
           JWKS_URI: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}/.well-known/jwks.json"

@@ -10,9 +10,12 @@ High Urgency
   - [X] Order transfer
   - [ ] Configure domain
   - [ ] Modify deployment to handle production
-- [ ] Streaming audio samples
+- [ ] Player needs a close button
+- [ ] Save digital purchases to a database table for easy access
 - [ ] Digital purchases page which connects to streaming control
 - [ ] Add access control to download
+- [ ] Track control
+- [ ] Saving where we left off on streaming
 
 Moderate Urgency
 ----------------
@@ -48,6 +51,7 @@ Low Urgency
 
 Old and Completed
 -----------------
+- [X] Streaming audio samples
 - [X] Look inside
   - [X] Skeleton Crew
   - [X] Small World
