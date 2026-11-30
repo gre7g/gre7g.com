@@ -38,7 +38,9 @@ class GetOrder(LambdaBase):
         order = Order.get(self.orders_table, self.user_id, self.path_parameters["order_id"])
         # Signed URLs expire, so they are regenerated on every fetch rather than stored
         for product in order.products:
-            self.sign_downloads(product.downloads)
+            downloads = {key: value for key, value in product.downloads.items() if not key.startswith("streaming/")}
+            self.sign_downloads(downloads)
+            product.downloads = downloads
 
         return {"order": order.to_client_dict()}
 

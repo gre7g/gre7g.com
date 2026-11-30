@@ -174,7 +174,9 @@ class ConfirmOrder(LambdaBase):
 
         order = self.process_purchase_units(user_id, transaction_id, result.get("purchase_units", []))
         for product in order.products:
-            self.sign_downloads(product.downloads)
+            downloads = {key: value for key, value in product.downloads.items() if not key.startswith("streaming/")}
+            self.sign_downloads(downloads)
+            product.downloads = downloads
 
         # Clear the shopping cart
         self.carts_table.delete_item(Key={"user_id": user_id})
