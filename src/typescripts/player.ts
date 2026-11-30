@@ -2,6 +2,9 @@ import { G_API, G_PUBSUB } from "./main";
 
 export class Player {
     init() {
+        $("#play-close").on("click", () => {
+            this.close();
+        })
         G_PUBSUB.subscribe("player.play", async (params) => {
             await this.play(params.book, params.path);
         });
@@ -18,5 +21,9 @@ export class Player {
         $("#next-track").prop("disabled", true);
         $("#chapter-index").prop("disabled", result.filenames.length == 1);
         $("#player audio").attr("src", result.track);
+    }
+
+    close() {
+        $("#player,#extra-space").hide();
     }
 }

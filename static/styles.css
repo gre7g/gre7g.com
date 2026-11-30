@@ -1225,7 +1225,7 @@ main > #extra-space {
     grid-column: 2 / -1;
     grid-row: 1;
     margin: 0;
-    padding: 0 0 0.3rem;
+    padding: 0 1.5rem 0.3rem 0; /* right padding clears #play-close */
     border-bottom: 2px solid var(--gold);
     font-size: 1.2rem;
     white-space: nowrap;
@@ -1238,6 +1238,31 @@ main > #extra-space {
     min-height: 2.1rem;
     padding: 0.3rem 0.85rem;
     font-size: 0.85rem;
+}
+
+/* Overlaps the title's last grid cell, pinned to its top-right corner. */
+#player > #play-close {
+    grid-column: -2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: start;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    min-height: 0;
+    padding: 0;
+    border-color: transparent;
+    color: var(--ink-soft);
+    background: transparent;
+    font-size: 0.75rem;
+    line-height: 1;
+}
+
+#player > #play-close:hover {
+    transform: none;
+    color: var(--cream);
+    background: var(--ink);
 }
 
 #player > #previous-track {
@@ -1454,6 +1479,11 @@ main > #extra-space {
     #player > h1 {
         grid-column: 2 / 4;
         font-size: 1.05rem;
+    }
+
+    /* The title ends at column 3 here (Chapters takes column 4). */
+    #player > #play-close {
+        grid-column: 3;
     }
 
     #player > button {
