@@ -10,12 +10,10 @@ High Urgency
   - [X] Order transfer
   - [ ] Configure domain
   - [ ] Modify deployment to handle production
-- [ ] Save digital purchases to a database table for easy access
 - [ ] Digital purchases page which connects to streaming control
 - [ ] Add access control to download
 - [ ] Track control
 - [ ] Saving where we left off on streaming
-- [X] Closing player should stop play
 
 Moderate Urgency
 ----------------
@@ -51,6 +49,8 @@ Low Urgency
 
 Old and Completed
 -----------------
+- [X] Save digital purchases to a database table for easy access
+- [X] Closing player should stop play
 - [X] Player needs a close button
 - [X] Streaming audio samples
 - [X] Look inside
