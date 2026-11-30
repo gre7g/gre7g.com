@@ -4,7 +4,7 @@ export class Player {
     init() {
         $("#play-close").on("click", () => {
             this.close();
-        })
+        });
         G_PUBSUB.subscribe("player.play", async (params) => {
             await this.play(params.book, params.path);
         });

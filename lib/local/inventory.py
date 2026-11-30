@@ -131,6 +131,7 @@ PRODUCTS = [
             ProductId("kc3-audiobook"),
             ProductId("kc3.5-audiobook"),
         ],
+        look_inside="skeleton-crew-sample",
         also_available=["https://www.amazon.com/dp/B099VLJLL6"],
     ),
     Product(
@@ -248,6 +249,7 @@ PRODUCTS = [
             ProductId("kc3-audiobook"),
             ProductId("kc3.5-audiobook"),
         ],
+        look_inside="small-world-sample",
         also_available=["https://www.amazon.com/dp/B09D41HKY2"],
     ),
     Product(
@@ -595,6 +597,7 @@ PRODUCTS = [
         "audiobook",
         parent_id=ProductId("tm1"),
         in_this_series=[ProductId("tm1-audiobook"), ProductId("tm2-audiobook")],
+        look_inside="reapers-lottery-sample",
         also_available=["https://www.amazon.com/dp/B0BT718N77"],
     ),
     Product(
@@ -701,6 +704,7 @@ PRODUCTS = [
         "audiobook",
         parent_id=ProductId("tm2"),
         in_this_series=[ProductId("tm1-audiobook"), ProductId("tm2-audiobook")],
+        look_inside="executioners-gambit-sample",
         also_available=["https://www.amazon.com/dp/B0DK47BDCP"],
     ),
     Product(
@@ -791,6 +795,7 @@ PRODUCTS = [
         {Filename("LongWayHome.zip"): None},
         "audiobook",
         parent_id=ProductId("lwh"),
+        look_inside="long-way-home-sample",
         also_available=["https://www.amazon.com/Audible-Long-Way-Home/dp/B09QCSSFCN"],
     ),
     Product(
@@ -902,6 +907,7 @@ PRODUCTS = [
         {Filename("TalesOfHayvenCelestia1.zip"): None},
         "audiobook",
         parent_id=ProductId("tohc1"),
+        look_inside="tales-of-hayven-celestia-1-sample",
         also_available=["https://www.amazon.com/dp/B0BNZP1HFK"],
     ),
     Product(
