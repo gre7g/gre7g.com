@@ -15,6 +15,7 @@ High Urgency
 - [ ] Add access control to download
 - [ ] Track control
 - [ ] Saving where we left off on streaming
+- [X] Closing player should stop play
 
 Moderate Urgency
 ----------------

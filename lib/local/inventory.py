@@ -370,6 +370,7 @@ PRODUCTS = [
             ProductId("kc3-audiobook"),
             ProductId("kc3.5-audiobook"),
         ],
+        look_inside="fair-trade-sample",
         also_available=["https://www.amazon.com/dp/B09N41L6XX"],
     ),
     Product(

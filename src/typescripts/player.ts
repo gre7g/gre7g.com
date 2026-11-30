@@ -24,6 +24,8 @@ export class Player {
     }
 
     close() {
+        const player = $("#player audio")[0] as HTMLAudioElement;
+        player.pause();
         $("#player,#extra-space").hide();
     }
 }
