@@ -13,7 +13,7 @@ import logging
 import os
 from typing import Any
 
-from database import PresignedUrl
+from database import PresignedUrl, Filename
 from lambda_base import LambdaBase, GLACIER_LAKE_BUCKET
 
 # Constants:
@@ -41,11 +41,10 @@ class GetDownload(LambdaBase):
         # TODO: TEST IF THE USER HAS PERMISSION TO LISTEN TO THIS TRACK
         # Get a list of keys (a single list call; assumes fewer than 1000 objects so no pagination is needed)
         prefix = f"streaming/{download_id}"
-        prefix_len = 15 + len(download_id)  # Include the cold-storage and slashes
         response = boto3.client("s3").list_objects_v2(Bucket=GLACIER_LAKE_BUCKET, Prefix=prefix)
 
         # Extract the image and track keys
-        image: str | None = None
+        image: Filename | None = None
         keys = []
         for obj in response["Contents"]:
             key = obj["Key"]
@@ -60,11 +59,11 @@ class GetDownload(LambdaBase):
 
         # Sign the image and requested track
         track = keys[track_num]
-        signed: dict[str, PresignedUrl | None] = {image: None, track: None}
+        signed: dict[Filename, PresignedUrl | None] = {image: None, track: None}
         self.sign_downloads(signed)
 
         # Convert the keys into filenames
-        filenames = [key[prefix_len:] for key in keys]
+        filenames = [key.split("/")[-1] for key in keys]
 
         return {"filenames": filenames, "image": signed[image], "track": signed[track]}
 

@@ -361,7 +361,7 @@ paths:
                     type: string
                 additionalProperties: false
                 required:
-                  - number_of_tracks
+                  - filenames
                   - image
                   - track
         "500":

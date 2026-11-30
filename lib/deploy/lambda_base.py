@@ -35,7 +35,7 @@ from types_boto3_dynamodb.service_resource import Table as DynamoDBTable
 from typing import Any, Callable
 
 from audit_log import AuditLogEvent, audit_log
-from database import UserId, Product, PresignedUrl
+from database import UserId, Product, PresignedUrl, Filename
 
 # Constants:
 # Use the Powertools structured logger when running inside Lambda, plain stdlib logging otherwise (tests, local runs).
@@ -401,7 +401,7 @@ class LambdaBase(ABC):
         return paypal.orders
 
     @staticmethod
-    def sign_downloads(downloads: dict[str, PresignedUrl | None]) -> None:
+    def sign_downloads(downloads: dict[Filename, PresignedUrl | None]) -> None:
         """Attach signed URLs to an order
 
         Replaces each download entry (keyed by S3 key) in place with a presigned GET URL valid for "DOWNLOAD_WINDOW"

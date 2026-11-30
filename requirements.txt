@@ -1,5 +1,5 @@
 aws_lambda_powertools==3.41.0
-boto3==1.44.9
+boto3==1.44.13
 cryptography==50.0.2
 paypal-server-sdk==2.4.0
 PyJWT==2.15.1

@@ -61,7 +61,9 @@ class TestRequirements(TestCase):
         for filename, requirements in file_dict.items():
             for package, versions in requirements.items():
                 assert package in pip_requirements, f"cannot find {package} listed in {filename}"
-                assert pip_requirements[package] == versions
+                assert (
+                    pip_requirements[package] == versions
+                ), f"version {versions} not installed for {package} in {filename}"
 
         # Root, source, and lib requirements should be the same (src/api and lib/deploy are packaged separately
         # for Lambda, so their pins must stay in lockstep with the root file)

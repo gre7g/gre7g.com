@@ -174,7 +174,7 @@ class HackBoto(Template):
         """List all objects under the prefix"""
         if Prefix.startswith(f"{STREAMING}/"):
             keys = []
-            download_path = ROOT_PATH / COLD_STORAGE / Prefix[len(STREAMING) + 1:]
+            download_path = ROOT_PATH / COLD_STORAGE / Prefix
             for path in download_path.glob("*"):
                 if path.is_file():
                     parts = []
@@ -201,7 +201,7 @@ class HackBoto(Template):
 
     def generate_presigned_url(self, ClientMethod: str, Params: dict[str, Any], ExpiresIn: int) -> str:
         """Generate a mock presigned URL for downloading a mock file"""
-        return f"{Params['Key']}?auth_id=1234567890"
+        return f"/cold-storage/{Params['Key']}?auth_id=1234567890"
 
     def batch_get_item(self, RequestItems: dict) -> dict:
         """Execute a batch of item fetches"""

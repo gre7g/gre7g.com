@@ -1,9 +1,9 @@
 awscrt==0.38.2
 aws_lambda_powertools==3.41.0
 black==26.10.1
-boto3==1.44.9
+boto3==1.44.13
 botocore-stubs==1.43.126
-coverage==7.17.5
+coverage==7.18.0
 cryptography==50.0.2
 freezegun==1.5.5
 mypy==2.4.1
