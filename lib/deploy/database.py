@@ -396,3 +396,89 @@ class Order(Upgradeable):
         response = order_table.get_item(Key={"user_id": user_id, "order_id": order_id})
         value_dict = response["Item"]
         return cls.from_dict(value_dict)
+
+
+@dataclass
+class DigitalPurchase:
+    """A single digital product purchased by a user"""
+
+    product_name: str
+    product_image: str
+    timestamp: str
+    order_id: OrderId
+    downloads: list[str]
+
+    @classmethod
+    def from_dict(cls, value_dict: dict[str, Any]) -> Self:
+        """Generate an object from a dict (as read from DynamoDB)
+
+        Raises:
+            KeyError: If a field is missing.
+            AssertionError: If a field has an unexpected type.
+        """
+        product_name = value_dict["product_name"]
+        product_image = value_dict["product_image"]
+        timestamp = value_dict["timestamp"]
+        order_id = value_dict["order_id"]
+        downloads = value_dict["downloads"]
+        assert isinstance(product_name, str)
+        assert isinstance(product_image, str)
+        assert isinstance(timestamp, str)
+        assert isinstance(order_id, str)
+        assert isinstance(downloads, list)
+        return cls(product_name, product_image, Timestamp(timestamp), OrderId(order_id), downloads)
+
+    def to_client_dict(self) -> dict[str, Any]:
+        """Convert the object to a client version's dict"""
+        return {
+            "product_name": self.product_name,
+            "product_image": self.product_image,
+            "timestamp": self.timestamp,
+            "order_id": self.order_id,
+            "downloads": self.downloads,
+        }
+
+    to_dict = to_client_dict
+
+
+@dataclass
+class User(Upgradeable):
+    """A user and all of their purchased downloads"""
+
+    user_id: UserId
+    digital_purchases: list[DigitalPurchase] = field(default_factory=list)
+    version: int = TABLE_VERSION
+
+    @classmethod
+    def from_dict(cls, value_dict: dict[str, Any]) -> Self:
+        """Generate an object from a dict (as read from DynamoDB)
+
+        Raises:
+            KeyError: If a field is missing.
+            AssertionError: If a field has an unexpected type.
+        """
+        user_id = value_dict["user_id"]
+        digital_purchases = value_dict["digital_purchases"]
+        assert isinstance(user_id, str)
+        assert isinstance(digital_purchases, list)
+        purchases = [DigitalPurchase.from_dict(purchase) for purchase in digital_purchases]
+        return cls(UserId(user_id), purchases)
+
+    def to_client_dict(self) -> dict[str, Any]:
+        """Convert the object to a client version's dict ("user_id" is omitted; the client already knows who it is)"""
+        return {"digital_purchases": [purchase.to_client_dict() for purchase in self.digital_purchases]}
+
+    def to_dict(self) -> dict[str, Any]:
+        """Convert the object to a dict"""
+        return self.to_client_dict() | {"user_id": self.user_id}
+
+    def to_key(self) -> dict[str, Any]:
+        """Return the table key as a dict"""
+        return {"user_id": self.user_id}
+
+    @classmethod
+    def get(cls, user_table: DynamoDBTable, user_id: UserId) -> Self:
+        """Get object from table"""
+        assert user_table
+        response = user_table.get_item(Key={"user_id": user_id})
+        return cls.from_dict(response["Item"]) if "Item" in response else cls(user_id)

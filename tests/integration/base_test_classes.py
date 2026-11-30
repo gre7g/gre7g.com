@@ -11,7 +11,7 @@ import json
 import os
 from typing import Any
 
-from database import Cart, UserId, Product, ProductId, Order, OrderId, Timestamp, Filename
+from database import Cart, UserId, Product, ProductId, Order, OrderId, Timestamp, Filename, User
 from lib.local import integration_base
 
 # Types:
@@ -82,8 +82,9 @@ class BaseTestCase(integration_base.BaseTestCase):
         ProductId("p3"),
         1,
         15.99,
-        downloads={Filename("test.zip"): None},
-        media="audiobook",
+        ["test.jpg"],
+        {Filename("test.zip"): None},
+        "audiobook",
     )
     P_DICT3 = {
         "name": "Small World",
@@ -93,7 +94,7 @@ class BaseTestCase(integration_base.BaseTestCase):
         "cost_per": 15.99,
         "listing_path": "books/small-world",
         "product_id": "p3",
-        "images": [],
+        "images": ["test.jpg"],
         "downloads": {"test.zip": None},
         "media": "audiobook",
         "status": "available",
@@ -209,6 +210,11 @@ class BaseTestCase(integration_base.BaseTestCase):
             ]
         }
         return [order1, order2], order_dict
+
+    def blank_user(self):
+        user = User(UserId(self.regular_user.user_id))
+        user_dict = {"user_id": self.regular_user.user_id, "digital_purchases": []}
+        return user, user_dict
 
     def get_all_audit_objects(self) -> dict[str, AuditObj]:
         """

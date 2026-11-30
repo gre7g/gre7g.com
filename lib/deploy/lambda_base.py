@@ -100,6 +100,7 @@ class LambdaBase(ABC):
     products_table: DynamoDBTable | None = None
     carts_table: DynamoDBTable | None = None
     orders_table: DynamoDBTable | None = None
+    users_table: DynamoDBTable | None = None
     secret_key: bytes = b""  # HMAC key for signing CSRF tokens
 
     # Per-request state, populated by __call__ before handler() runs
@@ -315,9 +316,10 @@ class LambdaBase(ABC):
             products_table = cls.get_table("PRODUCTS_TABLE")
             carts_table = cls.get_table("CARTS_TABLE")
             orders_table = cls.get_table("ORDERS_TABLE")
+            users_table = cls.get_table("USERS_TABLE")
             env_secret = os.getenv("CSRF_SECRET_KEY")
             secret_key = env_secret.encode("ascii") if env_secret else b""
-            return cls(products_table, carts_table, orders_table, secret_key)
+            return cls(products_table, carts_table, orders_table, users_table, secret_key)
         except:  # pragma: no cover
             LOG.exception("loading object failed")
             return None

@@ -70,6 +70,7 @@ class BaseTestCase(TestCase):
     products_table_name: ClassVar[str]
     user_pool: ClassVar[str]
     user_pool_client: ClassVar[str]
+    users_table_name: ClassVar[str]
     web_distribution: ClassVar[str]
     web_file_storage: ClassVar[str]
     website_url: ClassVar[str]
@@ -79,6 +80,7 @@ class BaseTestCase(TestCase):
     carts_table: ClassVar[Any]
     orders_table: ClassVar[Any]
     products_table: ClassVar[Any]
+    users_table: ClassVar[Any]
 
     # Users
     regular_user: ClassVar[CognitoUser]
@@ -194,6 +196,7 @@ class BaseTestCase(TestCase):
                 BaseTestCase.carts_table_name = "CartsTable"
                 BaseTestCase.products_table_name = "ProductsTable"
                 BaseTestCase.orders_table_name = "OrdersTable"
+                BaseTestCase.users_table_name = "UsersTable"
             else:
                 self.copy_outputs_to_members(STACK_NAME)
                 # BaseTestCase.regular_user, BaseTestCase.admin_user = CognitoUser.create_users(
@@ -204,6 +207,7 @@ class BaseTestCase(TestCase):
             BaseTestCase.carts_table = dynamodb.Table(self.carts_table_name)
             BaseTestCase.orders_table = dynamodb.Table(self.orders_table_name)
             BaseTestCase.products_table = dynamodb.Table(self.products_table_name)
+            BaseTestCase.users_table = dynamodb.Table(self.users_table_name)
 
     @staticmethod
     @contextmanager

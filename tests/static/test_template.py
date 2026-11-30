@@ -74,6 +74,12 @@ class TestTemplate(TestCase):
                     case "ProductsRW":
                         function.check_env_var("PRODUCTS_TABLE")
                         function.check_policy("DynamoDBCrudPolicy", "ProductsTable")
+                    case "UsersRead":
+                        function.check_env_var("USERS_TABLE")
+                        function.check_policy("DynamoDBReadPolicy", "UsersTable")
+                    case "UsersRW":
+                        function.check_env_var("USERS_TABLE")
+                        function.check_policy("DynamoDBCrudPolicy", "UsersTable")
                     case "Gmail":
                         function.check_env_var("GMAIL_APP_PASSWORD")
                         function.check_env_var("GMAIL_SERVER")

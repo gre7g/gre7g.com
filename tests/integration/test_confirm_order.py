@@ -94,8 +94,14 @@ class TestConfirmOrder(BaseTestCase):
         }
 
         cart, cart_dict = self.digital_cart_data()
+        user, user_dict = self.blank_user()
         with self.create_records(
-            [(self.carts_table, cart), (self.products_table, product3), (self.products_table, self.OUT_OF_STOCK4)]
+            [
+                (self.carts_table, cart),
+                (self.products_table, product3),
+                (self.products_table, self.OUT_OF_STOCK4),
+                (self.users_table, user),
+            ]
         ):
             response = self.put(
                 "/api/v1/order/abc",
@@ -117,7 +123,7 @@ class TestConfirmOrder(BaseTestCase):
                                 "cost_per": 15.99,
                                 "description": "cc",
                                 "downloads": {"test.zip": "/cold-storage/test.zip?auth_id=1234567890"},
-                                "images": [],
+                                "images": ["test.jpg"],
                                 "in_this_series": [],
                                 "listing_path": "books/small-world",
                                 "look_inside": "",
@@ -223,7 +229,7 @@ class TestConfirmOrder(BaseTestCase):
                             "cost_per": Decimal("15.99"),
                             "description": "cc",
                             "downloads": {"test.zip": None},
-                            "images": [],
+                            "images": ["test.jpg"],
                             "in_this_series": [],
                             "listing_path": "books/small-world",
                             "look_inside": "",
@@ -263,6 +269,21 @@ class TestConfirmOrder(BaseTestCase):
                     "transaction_id": "abc",
                     "user_id": "f65b7878-a973-11f1-874a-64d69adcd141",
                     "version": 1,
+                }
+
+                # Verify digital purchase was added to the user entry
+                result = self.users_table.get_item(Key={"user_id": self.regular_user.user_id})
+                assert result["Item"] == {
+                    "digital_purchases": [
+                        {
+                            "downloads": ["test.zip"],
+                            "order_id": "123-456",
+                            "product_image": "test.jpg",
+                            "product_name": "Small World",
+                            "timestamp": "2026-11-13T12:47:52.959734+00:00",
+                        }
+                    ],
+                    "user_id": "f65b7878-a973-11f1-874a-64d69adcd141",
                 }
             finally:
                 # Clean up

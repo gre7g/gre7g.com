@@ -194,6 +194,20 @@ Resources:
           KeyType: RANGE
       BillingMode: PAY_PER_REQUEST
 
+  UsersTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: !If [ DeletionProtectionEnabled, Retain, Delete ]
+    UpdateReplacePolicy: !If [ DeletionProtectionEnabled, Retain, Delete ]
+    Properties:
+      TableName: !Sub ${AWS::StackName}-users
+      AttributeDefinitions:
+        - AttributeName: user_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: user_id
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+
   Lib:
     Type: AWS::Serverless::LayerVersion
     Properties:
@@ -548,6 +562,8 @@ Resources:
             TableName: !Ref OrdersTable
         - DynamoDBCrudPolicy:
             TableName: !Ref ProductsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref UsersTable
         - S3CrudPolicy:
             BucketName: !Ref AuditLogStorage
       Environment:
@@ -557,6 +573,7 @@ Resources:
           CARTS_TABLE: !Ref CartsTable
           ORDERS_TABLE: !Ref OrdersTable
           PRODUCTS_TABLE: !Ref ProductsTable
+          USERS_TABLE: !Ref UsersTable
           CSRF_SECRET_KEY: !Ref CsrfSecretKey
           PAYPAL_SANDBOX: !Ref PaypalSandbox
           PAYPAL_CLIENT_ID: !Ref PaypalClientId
@@ -700,6 +717,10 @@ Outputs:
   UserPoolClient:
     Description: Used by integration tests
     Value: !Ref UserPoolClient
+
+  UsersTableName:
+    Description: Used by integration tests
+    Value: !Ref UserTable
 
   WebDistribution:
     Description: Used by dispatch script

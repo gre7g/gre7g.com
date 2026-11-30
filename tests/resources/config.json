@@ -8,6 +8,7 @@
     "products_table_name": "ProductsTable",
     "user_pool": "gre7g-com-user-pool",
     "user_pool_client": "gre7g-com-user-pool-client",
+    "users_table_name": "UsersTable",
     "web_distribution": "gre7g-com-web-distribution",
     "web_file_storage": "gre7g-com-web",
     "website_url": "http://localhost:8888"

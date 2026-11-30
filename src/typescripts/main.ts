@@ -27,6 +27,7 @@ interface SamOutputs {
     products_table_name: string;
     user_pool: string;
     user_pool_client: string;
+    users_table_name: string;
     web_distribution: string;
     web_file_storage: string;
     website_url: string;

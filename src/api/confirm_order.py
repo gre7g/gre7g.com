@@ -6,7 +6,7 @@ the payment, capture it with PayPal, decrement inventory for physical goods, rec
 clear the cart. The order contents are taken from PayPal's capture response rather than our cart, so we record exactly
 what was paid for.
 
-REQUIRES: AuditRW, CartsRW, ProductsRW, OrdersRW, Gmail
+REQUIRES: AuditRW, CartsRW, ProductsRW, OrdersRW, UsersRW, Gmail
 """
 
 from aws_lambda_powertools import Logger
@@ -19,7 +19,7 @@ from paypalserversdk.models.item_category import ItemCategory
 from typing import Any
 from uuid import uuid1
 
-from database import Order, Product, UserId, OrderId
+from database import Order, Product, UserId, OrderId, User, DigitalPurchase
 from gmail import send_email_home
 from lambda_base import LambdaBase, AuthenticationRequired, AuditLogEvent, CURRENCY
 
@@ -161,6 +161,10 @@ class ConfirmOrder(LambdaBase):
         assert user_id
         assert transaction_id
         assert self.carts_table
+        assert self.users_table
+
+        # Load the user if available
+        user = User.get(self.users_table, self.user_id) if self.user_id else None
 
         # Capture the payment the shopper approved. "return=representation" asks PayPal to return the full order
         # (purchase units, items, amounts) so we don't need a separate lookup.
@@ -174,12 +178,27 @@ class ConfirmOrder(LambdaBase):
 
         order = self.process_purchase_units(user_id, transaction_id, result.get("purchase_units", []))
         for product in order.products:
-            downloads = {key: value for key, value in product.downloads.items() if not key.startswith("streaming/")}
-            self.sign_downloads(downloads)
-            product.downloads = downloads
+            if product.downloads:
+                # User should exist if the order contains any digital downloads, but check just in case.
+                if user:
+                    # Update the user's digital purchases
+                    user.digital_purchases.append(
+                        DigitalPurchase(
+                            product.name, product.images[0], order.timestamp, order.order_id, list(product.downloads)
+                        )
+                    )
+
+                # Sign the downloads
+                downloads = {key: value for key, value in product.downloads.items() if not key.startswith("streaming/")}
+                self.sign_downloads(downloads)
+                product.downloads = downloads
 
         # Clear the shopping cart
         self.carts_table.delete_item(Key={"user_id": user_id})
+
+        # Update the digital purchases
+        if user:
+            user.put(self.users_table)
 
         return {"order": order.to_client_dict()}
 
