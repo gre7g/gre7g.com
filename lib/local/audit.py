@@ -6,6 +6,8 @@ import logging
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
+from constants import CONSTANTS
+
 
 @dataclass
 class AuditPath:
@@ -16,20 +18,17 @@ class AuditPath:
 
 # Constants:
 AUDIT_LOG = logging.getLogger(__name__)
-ROOT_PATH = Path(__file__).parents[2]
-LOG_PATH = ROOT_PATH / "audit_log" / "audit.log"
 AUDIT_PATHS = [
-    AuditPath(ROOT_PATH / "index.html", None, False),
-    AuditPath(ROOT_PATH / "managed-login.json", None, False),
-    AuditPath(ROOT_PATH / "src/api"),
-    AuditPath(ROOT_PATH / "src/typescripts", "*.ts"),
-    AuditPath(ROOT_PATH / "scripts"),
-    AuditPath(ROOT_PATH / "lib"),
-    AuditPath(ROOT_PATH / "static", "*"),
-    AuditPath(ROOT_PATH / "api.yaml", None, False),
-    AuditPath(ROOT_PATH / "template.yaml", None, False),
+    AuditPath(CONSTANTS.PATHS.ROOT / "index.html", None, False),
+    AuditPath(CONSTANTS.PATHS.ROOT / "managed-login.json", None, False),
+    AuditPath(CONSTANTS.PATHS.ROOT / "src/api"),
+    AuditPath(CONSTANTS.PATHS.ROOT / "src/typescripts", "*.ts"),
+    AuditPath(CONSTANTS.PATHS.ROOT / "scripts"),
+    AuditPath(CONSTANTS.PATHS.ROOT / "lib"),
+    AuditPath(CONSTANTS.PATHS.ROOT / "static", "*"),
+    AuditPath(CONSTANTS.PATHS.ROOT / "api.yaml", None, False),
+    AuditPath(CONSTANTS.PATHS.ROOT / "template.yaml", None, False),
 ]
-DEPLOY_PATH = ROOT_PATH / "audit_log" / "deployments.p"
 
 
 class SourceHash:
@@ -39,7 +38,7 @@ class SourceHash:
     def _sortable_filename(path: Path) -> str:
         """Convert a source path into a sortable string"""
         strings: list[str] = []
-        while path != ROOT_PATH:
+        while path != CONSTANTS.PATHS.ROOT:
             strings.insert(0, path.name)
             path = path.parent
         return "/".join(strings)
@@ -82,6 +81,8 @@ def configure_audit_log(show_audit_log: bool) -> None:
     """Enable the audit log"""
     AUDIT_LOG.setLevel(logging.INFO)
     AUDIT_LOG.propagate = show_audit_log
-    handler = RotatingFileHandler(LOG_PATH, maxBytes=20000, backupCount=5)
+    handler = RotatingFileHandler(
+        CONSTANTS.PATHS.AUDIT_LOG, maxBytes=CONSTANTS.LOGGING.MAX_BYTES, backupCount=CONSTANTS.LOGGING.BACKUP_FILES
+    )
     handler.setFormatter(logging.Formatter("%(asctime)s | %(levelname)s | %(message)s", datefmt="%Y-%m-%d %H:%M:%S"))
     AUDIT_LOG.addHandler(handler)

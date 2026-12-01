@@ -6,6 +6,8 @@ from subprocess import check_call
 import sys
 from unittest import TestCase
 
+from constants import CONSTANTS
+
 
 class TestBlack(TestCase):
     """Check if all source files have been properly formatted"""
@@ -18,10 +20,5 @@ class TestBlack(TestCase):
         os.chdir(str(root_path))
 
         # check_call raises CalledProcessError (failing the test) if any file would be reformatted
-        for path in [
-            root_path / "scripts",
-            root_path / "src",
-            root_path / "tests",
-            root_path / "lib",
-        ]:
+        for path in [CONSTANTS.PATHS.SCRIPTS, CONSTANTS.PATHS.SOURCE, CONSTANTS.PATHS.TESTS, CONSTANTS.PATHS.LIB]:
             check_call([sys.executable, "-m", "black", "--check", str(path)])

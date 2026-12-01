@@ -1,11 +1,10 @@
 import boto3
 import logging
-import re
+
+from constants import CONSTANTS
 
 # Constants:
 LOG = logging.getLogger(__name__)
-CASE_CHANGE = re.compile(r"(.)([A-Z][a-z]+)")
-CASE_CHANGE_WITH_DIGITS = re.compile(r"([a-z0-9])([A-Z])")
 
 
 # For reasons that I do not comprehend, AWS Sam doesn't allow underscores in the output identifiers, so you can't put
@@ -15,7 +14,9 @@ def camel_to_snake(text: str) -> str:
     """Convert a camelCase string to snake_case"""
     # Match a lowercase letter/digit followed by an uppercase letter
     # Insert an underscore between them, then convert everything to lowercase
-    return CASE_CHANGE_WITH_DIGITS.sub(r"\1_\2", CASE_CHANGE.sub(r"\1_\2", text)).lower()
+    return CONSTANTS.REG_EX.CASE_CHANGE_WITH_DIGITS.sub(
+        r"\1_\2", CONSTANTS.REG_EX.CASE_CHANGE.sub(r"\1_\2", text)
+    ).lower()
 
 
 def get_outputs_dict(stack_name: str) -> dict[str, str]:

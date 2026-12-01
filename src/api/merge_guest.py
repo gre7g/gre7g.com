@@ -14,11 +14,12 @@ import os
 from typing import Any
 
 from audit_log import AuditLogEvent
+from constants import CONSTANTS
 from database import Cart
 from lambda_base import LambdaBase, AuthenticationRequired
 
 # Constants:
-LOG = Logger(__name__) if os.getenv("AWS_LAMBDA_FUNCTION_NAME") else logging.getLogger(__name__)
+LOG = Logger(__name__) if os.getenv(CONSTANTS.ENV_VAR_NAMES.AWS_FUNC) else logging.getLogger(__name__)
 
 
 class MergeGuest(LambdaBase):

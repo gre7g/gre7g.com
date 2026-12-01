@@ -5,6 +5,8 @@ from pathlib import Path
 from subprocess import check_call
 from unittest import TestCase
 
+from constants import CONSTANTS
+
 
 class TestMypy(TestCase):
     """Check static analysis on source code"""
@@ -17,4 +19,4 @@ class TestMypy(TestCase):
         os.chdir(str(root_path))
 
         # Only the deployed code is type-checked; tests and lib/local are not
-        check_call(["mypy", str(root_path / "src"), str(root_path / "lib" / "deploy")])
+        check_call(["mypy", str(CONSTANTS.PATHS.SOURCE), str(CONSTANTS.PATHS.DEPLOY)])

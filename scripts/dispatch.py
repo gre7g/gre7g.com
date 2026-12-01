@@ -63,8 +63,8 @@ paths = [str(LIB_PATH), str(ROOT_PATH)]
 sys.path.extend(paths)
 os.environ["PYTHONPATH"] = os.pathsep.join(paths)
 
+from constants import CONSTANTS
 from database import UserId
-from lambda_base import GLACIER_LAKE_BUCKET
 from lib.local.audit import configure_audit_log, SourceHash, AUDIT_LOG
 from lib.local.boto3_hack import HackBoto
 from lib.local.db_defaults import write_default_data_to_db
@@ -283,7 +283,7 @@ class Dispatch:
 
     def upload_managed_login(self, dest_dict: dict) -> None:
         filename = MANAGED_LOGIN_TEMPLATE % self.stack_name
-        self.check_call([self.aws_path, "s3", "cp", str(MANAGED_LOGIN), f"s3://{GLACIER_LAKE_BUCKET}/{filename}"])
+        self.check_call([self.aws_path, "s3", "cp", str(MANAGED_LOGIN), f"s3://{CONSTANTS.DOWNLOAD.BUCKET}/{filename}"])
 
     def deploy(self, dest_dict: dict, production: bool) -> None:
         """Deploy the stack, update the `dest_dict`"""
@@ -300,7 +300,7 @@ class Dispatch:
             "GmailAppPassword": os.getenv("GMAIL_APP_PASSWORD"),
             "GmailServer": "://gmail.com",
             "Vacation": self.vacation,
-            "ManagedLoginSettings": f"s3://{GLACIER_LAKE_BUCKET}/{managed_login}",
+            "ManagedLoginSettings": f"s3://{CONSTANTS.DOWNLOAD.BUCKET}/{managed_login}",
         }
         self.login_call(
             [

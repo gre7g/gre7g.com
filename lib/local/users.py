@@ -7,14 +7,16 @@ from secrets import choice, randbelow
 from string import ascii_uppercase, ascii_lowercase, digits
 from typing import Any, NewType
 
+from constants import UserId, GroupId
+
 # Constants:
 LOG = logging.getLogger(__name__)
-ADMIN_GROUP_NAME = "root"
+ADMIN_GROUP_NAME = GroupId("root")
 USER_EMAIL = "user@example.test"
 ADMIN_EMAIL = "admin@example.test"
 # Randomly chosen values:
-REG_USER_ID = "f65b7878-a973-11f1-874a-64d69adcd141"
-ADMIN_USER_ID = "0a0ae688-a974-11f1-a41f-64d69adcd141"
+REG_USER_ID = UserId("f65b7878-a973-11f1-874a-64d69adcd141")
+ADMIN_USER_ID = UserId("0a0ae688-a974-11f1-a41f-64d69adcd141")
 
 # Password constants:
 PASS_LENGTH = 32

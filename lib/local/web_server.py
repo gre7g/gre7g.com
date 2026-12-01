@@ -6,34 +6,32 @@ import json
 import logging
 from mimetypes import guess_type
 import os
-from pathlib import Path
-import re
 from subprocess import check_call
 import sys
 from threading import Thread
 from time import sleep
 from urllib.parse import urlsplit
 
+from constants import CONSTANTS
+
 # Constants:
 LOG = logging.getLogger(__name__)
-CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-ROOT_PATH = Path(__file__).parents[2]
-LOCAL_CONFIG_PATH = ROOT_PATH / "tests" / "resources" / "config.json"
-DIST_PATH = ROOT_PATH / "dist"
-ASSETS_PATH = DIST_PATH / "assets"
-INDEX_PATH = DIST_PATH / "index.html"
-TEST_PATH = ROOT_PATH / "tests" / "typescript" / "assets"
-DELAY_SERVER_START = 0.2
 
 
 class HttpRequestHandler(SimpleHTTPRequestHandler):
+    stream_range: tuple[int, int]
+
     def __init__(self, *args, **kwargs) -> None:  # type: ignore [no-untyped-def]
-        super().__init__(*args, directory=ROOT_PATH, **kwargs)  # noqa
+        super().__init__(*args, directory=CONSTANTS.PATHS.ROOT, **kwargs)  # noqa
 
     @staticmethod
     def get_config() -> str:
-        with LOCAL_CONFIG_PATH.open("rt") as file_obj:
-            config = json.load(file_obj) | {"vacation": os.getenv("VACATION")}
+        with CONSTANTS.PATHS.TEST_CONFIG.open("rt") as file_obj:
+            config = json.load(file_obj)
+        config.update(
+            vacation=os.getenv(CONSTANTS.ENV_VAR_NAMES.VACATION),
+            paypal_client_id=os.getenv(CONSTANTS.ENV_VAR_NAMES.SANDBOX_PAYPAL_CLIENT_ID),
+        )
         return json.dumps(config)
 
     def call_func(self, method: str) -> None:
@@ -59,7 +57,7 @@ class HttpRequestHandler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(self.get_config().encode())
         elif self.path.startswith("/test/"):
-            path = TEST_PATH / self.path[6:]
+            path = CONSTANTS.PATHS.TEST_ASSETS / self.path[6:]
             if path.exists():
                 self.send_response(HTTPStatus.OK, "Success")
                 self.send_header("Content-Type", "application/json")
@@ -69,7 +67,7 @@ class HttpRequestHandler(SimpleHTTPRequestHandler):
             else:
                 self.send_response(HTTPStatus.NOT_FOUND, "Not found")
         elif self.path.startswith("/assets/"):
-            path = ASSETS_PATH / self.path[8:]
+            path = CONSTANTS.PATHS.ASSETS / self.path[8:]
             if path.exists():
                 self.send_response(HTTPStatus.OK, "Success")
                 content_type, _ = guess_type(path)
@@ -80,15 +78,13 @@ class HttpRequestHandler(SimpleHTTPRequestHandler):
                     self.wfile.write(file_obj.read())
             else:
                 self.send_response(HTTPStatus.NOT_FOUND, "Not found")
-        elif (
-            self.path.startswith("/static/") or self.path.startswith("/api/") or self.path.startswith("/cold-storage/")
-        ):
+        elif self.path.startswith("/static/") or self.path.startswith("/api/") or self.path.startswith("/downloads/"):
             self.call_func("get")
         else:
             self.send_response(HTTPStatus.OK, "Success")
             self.send_header("Content-Type", "text/html")
             self.end_headers()
-            with INDEX_PATH.open("rb") as file_obj:
+            with CONSTANTS.PATHS.INDEX.open("rb") as file_obj:
                 self.wfile.write(file_obj.read())
 
     def do_POST(self) -> None:
@@ -116,7 +112,7 @@ class HttpRequestHandler(SimpleHTTPRequestHandler):
         # Validate the range
         fs = os.fstat(file_obj.fileno())
         size = fs.st_size
-        match = re.match(r"bytes=(\d+)-(\d*)", self.headers["Range"])
+        match = CONSTANTS.REG_EX.HEAD_RANGE.match(self.headers["Range"])
         if not match:
             file_obj.close()
             return super().send_head()
@@ -136,7 +132,7 @@ class HttpRequestHandler(SimpleHTTPRequestHandler):
         self.send_header("Content-Length", str(end - start + 1))
         self.end_headers()
         file_obj.seek(start)
-        self.range = (start, end)
+        self.stream_range = (start, end)
 
         # Return the file object
         return file_obj
@@ -144,15 +140,15 @@ class HttpRequestHandler(SimpleHTTPRequestHandler):
     def copyfile(self, source, outputfile):
         """Handle streaming files (data portion)"""
         if hasattr(self, "range"):
-            start, end = self.range
+            start, end = self.stream_range
             remaining = end - start + 1
             while remaining > 0:
-                chunk = source.read(min(65536, remaining))
+                chunk = source.read(min(CONSTANTS.TESTING.STREAM_CHUNKS, remaining))
                 if not chunk:
                     break
                 outputfile.write(chunk)
                 remaining -= len(chunk)
-            del self.range
+            del self.stream_range
         else:
             super().copyfile(source, outputfile)
 
@@ -172,7 +168,7 @@ class WebBrowser:
     def run_main_thread(self, user_id: str | None = None) -> None:
         if user_id:
             # Launch chrome as if logged in
-            check_call([CHROME, f"http://localhost:{self.port}/?auth={user_id}"])
+            check_call([CONSTANTS.PATHS.CHROME, f"http://localhost:{self.port}/?auth={user_id}"])
 
         # Launch webserver. It's okay if the browser starts a little early... probably.
         QuietThreadingHTTPServer(("", self.port), HttpRequestHandler).serve_forever()
@@ -181,4 +177,4 @@ class WebBrowser:
         httpd = QuietThreadingHTTPServer(("", self.port), HttpRequestHandler)
         thread = Thread(target=httpd.serve_forever, daemon=True)
         thread.start()
-        sleep(DELAY_SERVER_START)
+        sleep(CONSTANTS.TESTING.DELAY_SERVER_START)

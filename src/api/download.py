@@ -13,11 +13,12 @@ import logging
 import os
 from typing import Any
 
+from constants import CONSTANTS
 from database import PresignedUrl, Filename
-from lambda_base import LambdaBase, GLACIER_LAKE_BUCKET
+from lambda_base import LambdaBase
 
 # Constants:
-LOG = Logger(__name__) if os.getenv("AWS_LAMBDA_FUNCTION_NAME") else logging.getLogger(__name__)
+LOG = Logger(__name__) if os.getenv(CONSTANTS.ENV_VAR_NAMES.AWS_FUNC) else logging.getLogger(__name__)
 
 
 class GetDownload(LambdaBase):
@@ -40,8 +41,8 @@ class GetDownload(LambdaBase):
 
         # TODO: TEST IF THE USER HAS PERMISSION TO LISTEN TO THIS TRACK
         # Get a list of keys (a single list call; assumes fewer than 1000 objects so no pagination is needed)
-        prefix = f"streaming/{download_id}"
-        response = boto3.client("s3").list_objects_v2(Bucket=GLACIER_LAKE_BUCKET, Prefix=prefix)
+        prefix = f"{CONSTANTS.PATHS.STREAMING}/{download_id}"
+        response = boto3.client("s3").list_objects_v2(Bucket=CONSTANTS.DOWNLOAD.BUCKET, Prefix=prefix)
 
         # Extract the image and track keys
         image: Filename | None = None

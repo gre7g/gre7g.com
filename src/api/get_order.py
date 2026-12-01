@@ -12,11 +12,12 @@ import logging
 import os
 from typing import Any
 
+from constants import CONSTANTS
 from database import Order
 from lambda_base import LambdaBase, AuthenticationRequired
 
 # Constants:
-LOG = Logger(__name__) if os.getenv("AWS_LAMBDA_FUNCTION_NAME") else logging.getLogger(__name__)
+LOG = Logger(__name__) if os.getenv(CONSTANTS.ENV_VAR_NAMES.AWS_FUNC) else logging.getLogger(__name__)
 
 
 class GetOrder(LambdaBase):
@@ -38,7 +39,7 @@ class GetOrder(LambdaBase):
         order = Order.get(self.orders_table, self.user_id, self.path_parameters["order_id"])
         # Signed URLs expire, so they are regenerated on every fetch rather than stored
         for product in order.products:
-            downloads = {key: value for key, value in product.downloads.items() if not key.startswith("streaming/")}
+            downloads = {key: value for key, value in product.downloads.items() if not key.startswith(f"{CONSTANTS.PATHS.STREAMING}/")}
             self.sign_downloads(downloads)
             product.downloads = downloads
 

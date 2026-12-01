@@ -13,11 +13,12 @@ import logging
 import os
 from typing import Any
 
+from constants import CONSTANTS
 from database import Cart
-from lambda_base import LambdaBase, PHYSICAL_SHIPPING, ProductMix
+from lambda_base import LambdaBase, ProductMix
 
 # Constants:
-LOG = Logger(__name__) if os.getenv("AWS_LAMBDA_FUNCTION_NAME") else logging.getLogger(__name__)
+LOG = Logger(__name__) if os.getenv(CONSTANTS.ENV_VAR_NAMES.AWS_FUNC) else logging.getLogger(__name__)
 
 
 class CalculateShipping(LambdaBase):
@@ -48,7 +49,7 @@ class CalculateShipping(LambdaBase):
         # on data they cannot modify.
 
         # Shipping is a flat rate charged once if anything in the cart is a physical item; digital-only carts ship free
-        shipping_cost = PHYSICAL_SHIPPING if mix in [ProductMix.ALL_PHYSICAL, ProductMix.MIX_OF_TYPES] else 0.00
+        shipping_cost = CONSTANTS.PURCHASE.PHYSICAL_SHIPPING if mix in [ProductMix.ALL_PHYSICAL, ProductMix.MIX_OF_TYPES] else 0.00
         if self.user_id:
             user_status = "logged_in"
         else:

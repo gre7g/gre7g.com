@@ -19,12 +19,13 @@ from paypalserversdk.models.item_category import ItemCategory
 from typing import Any
 from uuid import uuid1
 
+from constants import CONSTANTS
 from database import Order, Product, UserId, OrderId, User, DigitalPurchase
 from gmail import send_email_home
-from lambda_base import LambdaBase, AuthenticationRequired, AuditLogEvent, CURRENCY
+from lambda_base import LambdaBase, AuthenticationRequired, AuditLogEvent
 
 # Constants:
-LOG = Logger(__name__) if os.getenv("AWS_LAMBDA_FUNCTION_NAME") else logging.getLogger(__name__)
+LOG = Logger(__name__) if os.getenv(CONSTANTS.ENV_VAR_NAMES.AWS_FUNC) else logging.getLogger(__name__)
 
 
 class ConfirmOrder(LambdaBase):
@@ -80,12 +81,12 @@ class ConfirmOrder(LambdaBase):
         for purchase_unit in purchase_units:
             total_money = purchase_unit["amount"]
             order_id = purchase_unit["reference_id"]
-            assert total_money["currency_code"] == CURRENCY
+            assert total_money["currency_code"] == CONSTANTS.PURCHASE.CURRENCY
             breakdown = total_money["breakdown"]
             subtotal_money = breakdown["item_total"]
-            assert subtotal_money["currency_code"] == CURRENCY
+            assert subtotal_money["currency_code"] == CONSTANTS.PURCHASE.CURRENCY
             shipping_money = breakdown["shipping"]
-            assert shipping_money["currency_code"] == CURRENCY
+            assert shipping_money["currency_code"] == CONSTANTS.PURCHASE.CURRENCY
             subtotal += float(subtotal_money["value"])
             shipping += float(shipping_money["value"])
             total += float(total_money["value"])
@@ -99,7 +100,7 @@ class ConfirmOrder(LambdaBase):
                 product_listing = Product.get(self.products_table, product_id)
                 quantity = int(item["quantity"])
                 unit_amount = item["unit_amount"]
-                assert unit_amount["currency_code"] == CURRENCY
+                assert unit_amount["currency_code"] == CONSTANTS.PURCHASE.CURRENCY
 
                 if item["category"] == ItemCategory.PHYSICAL_GOODS:
                     # Atomically decrement stock, but only if there is enough. The payment has already been captured at
@@ -189,7 +190,7 @@ class ConfirmOrder(LambdaBase):
                     )
 
                 # Sign the downloads
-                downloads = {key: value for key, value in product.downloads.items() if not key.startswith("streaming/")}
+                downloads = {key: value for key, value in product.downloads.items() if not key.startswith(f"{CONSTANTS.PATHS.STREAMING}/")}
                 self.sign_downloads(downloads)
                 product.downloads = downloads
 

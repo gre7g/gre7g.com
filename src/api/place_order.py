@@ -26,19 +26,12 @@ from typing import Any
 from uuid import uuid1
 
 from audit_log import AuditLogEvent
+from constants import CONSTANTS
 from database import Cart, Product
-from lambda_base import (
-    LambdaBase,
-    AuthenticationRequired,
-    ProductMix,
-    AuthException,
-    PHYSICAL_SHIPPING,
-    CURRENCY,
-    OutOfStockException,
-)
+from lambda_base import LambdaBase, AuthenticationRequired, ProductMix, AuthException, OutOfStockException
 
 # Constants:
-LOG = Logger(__name__) if os.getenv("AWS_LAMBDA_FUNCTION_NAME") else logging.getLogger(__name__)
+LOG = Logger(__name__) if os.getenv(CONSTANTS.ENV_VAR_NAMES.AWS_FUNC) else logging.getLogger(__name__)
 
 
 class PlaceOrder(LambdaBase):
@@ -83,7 +76,7 @@ class PlaceOrder(LambdaBase):
 
                 item = Item(
                     name=product_listing.name,
-                    unit_amount=Money(CURRENCY, "%0.2f" % product_listing.cost_per),
+                    unit_amount=Money(CONSTANTS.PURCHASE.CURRENCY, "%0.2f" % product_listing.cost_per),
                     quantity=str(product.quantity),
                     description=product_listing.short_desc,
                     sku=product_listing.product_id,
@@ -102,9 +95,9 @@ class PlaceOrder(LambdaBase):
             raise AuthException("User must login to purchase digital downloads")
 
         # Flat-rate shipping if anything physical is in the cart (same rule as calculate_shipping)
-        shipping_cost = PHYSICAL_SHIPPING if mix in [ProductMix.ALL_PHYSICAL, ProductMix.MIX_OF_TYPES] else 0.00
+        shipping_cost = CONSTANTS.PURCHASE.PHYSICAL_SHIPPING if mix in [ProductMix.ALL_PHYSICAL, ProductMix.MIX_OF_TYPES] else 0.00
         total_cost = subtotal_cost + shipping_cost
-        breakdown = AmountBreakdown(Money(CURRENCY, "%0.2f" % subtotal_cost), Money(CURRENCY, "%0.2f" % shipping_cost))
+        breakdown = AmountBreakdown(Money(CONSTANTS.PURCHASE.CURRENCY, "%0.2f" % subtotal_cost), Money(CONSTANTS.PURCHASE.CURRENCY, "%0.2f" % shipping_cost))
 
         # A single purchase unit. Its reference_id is a fresh UUID that becomes our order_id when confirm_order reads it
         # back from PayPal's capture response.
@@ -112,7 +105,7 @@ class PlaceOrder(LambdaBase):
             CheckoutPaymentIntent.CAPTURE,
             [
                 PurchaseUnitRequest(
-                    AmountWithBreakdown(CURRENCY, "%0.2f" % total_cost, breakdown), str(uuid1()), items=item_list
+                    AmountWithBreakdown(CONSTANTS.PURCHASE.CURRENCY, "%0.2f" % total_cost, breakdown), str(uuid1()), items=item_list
                 )
             ],
         )

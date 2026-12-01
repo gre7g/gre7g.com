@@ -14,7 +14,7 @@ from secrets import token_hex
 from time import time
 
 from .base_test_classes import BaseTestCase
-from lambda_base import CSRF_HEADER, PAGE_EXPIRED
+from constants import CONSTANTS
 from lib.local.integration_base import Validate, SKIP_LOCAL, NO_CLOUD
 
 # Constants:
@@ -68,23 +68,23 @@ class TestMisc(BaseTestCase):
             "/api/v1/cart",
             validate=Validate.CSRF_ONLY,
         )
-        assert response.status_code != PAGE_EXPIRED
+        assert response.status_code != CONSTANTS.ERROR.PAGE_EXPIRED
 
         # Token required for POST/PUT/DELETE
         response = self.post(
             "/api/v1/guest",
             validate=Validate.CSRF_ONLY,
         )
-        assert response.status_code == PAGE_EXPIRED
+        assert response.status_code == CONSTANTS.ERROR.PAGE_EXPIRED
 
         # Bad token: well-formed and unexpired, but the signature is garbage
         csrf_token = f"{int(time())+60}-123456-123456"
         response = self.post(
             "/api/v1/guest",
-            headers={"Content-Type": "application/json", CSRF_HEADER: csrf_token},
+            headers={"Content-Type": "application/json", CONSTANTS.SECURITY.CSRF_HEADER: csrf_token},
             validate=Validate.CSRF_ONLY,
         )
-        assert response.status_code == PAGE_EXPIRED
+        assert response.status_code == CONSTANTS.ERROR.PAGE_EXPIRED
 
     # Test locally, we're not coordinating clocks in the cloud.
     @NO_CLOUD
@@ -101,10 +101,10 @@ class TestMisc(BaseTestCase):
         csrf_token += hmac.new(secret_key.encode("ascii"), message, sha3_256).hexdigest()
         response = self.post(
             "/api/v1/guest",
-            headers={"Content-Type": "application/json", CSRF_HEADER: csrf_token},
+            headers={"Content-Type": "application/json", CONSTANTS.SECURITY.CSRF_HEADER: csrf_token},
             validate=Validate.CSRF_ONLY,
         )
-        assert response.status_code != PAGE_EXPIRED
+        assert response.status_code != CONSTANTS.ERROR.PAGE_EXPIRED
 
         # Expired 1s ago
         csrf_token = f"{int(time() - 1)}-{token_hex()}-"
@@ -112,10 +112,10 @@ class TestMisc(BaseTestCase):
         csrf_token += hmac.new(secret_key.encode("ascii"), message, sha3_256).hexdigest()
         response = self.post(
             "/api/v1/guest",
-            headers={"Content-Type": "application/json", CSRF_HEADER: csrf_token},
+            headers={"Content-Type": "application/json", CONSTANTS.SECURITY.CSRF_HEADER: csrf_token},
             validate=Validate.CSRF_ONLY,
         )
-        assert response.status_code == PAGE_EXPIRED
+        assert response.status_code == CONSTANTS.ERROR.PAGE_EXPIRED
 
     # Test locally, we're not dealing with real IP addresses.
     @NO_CLOUD
@@ -131,10 +131,10 @@ class TestMisc(BaseTestCase):
         csrf_token += hmac.new(secret_key.encode("ascii"), message, sha3_256).hexdigest()
         response = self.post(
             "/api/v1/guest",
-            headers={"Content-Type": "application/json", CSRF_HEADER: csrf_token},
+            headers={"Content-Type": "application/json", CONSTANTS.SECURITY.CSRF_HEADER: csrf_token},
             validate=Validate.CSRF_ONLY,
         )
-        assert response.status_code != PAGE_EXPIRED
+        assert response.status_code != CONSTANTS.ERROR.PAGE_EXPIRED
 
         # From another IP
         csrf_token = f"{int(time() + 60)}-{token_hex()}-"
@@ -142,7 +142,7 @@ class TestMisc(BaseTestCase):
         csrf_token += hmac.new(secret_key.encode("ascii"), message, sha3_256).hexdigest()
         response = self.post(
             "/api/v1/guest",
-            headers={"Content-Type": "application/json", CSRF_HEADER: csrf_token},
+            headers={"Content-Type": "application/json", CONSTANTS.SECURITY.CSRF_HEADER: csrf_token},
             validate=Validate.CSRF_ONLY,
         )
-        assert response.status_code == PAGE_EXPIRED
+        assert response.status_code == CONSTANTS.ERROR.PAGE_EXPIRED

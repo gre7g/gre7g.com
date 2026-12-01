@@ -14,10 +14,11 @@ import os
 from typing import Any
 from uuid import uuid1
 
+from constants import CONSTANTS
 from lambda_base import LambdaBase
 
 # Constants:
-LOG = Logger(__name__) if os.getenv("AWS_LAMBDA_FUNCTION_NAME") else logging.getLogger(__name__)
+LOG = Logger(__name__) if os.getenv(CONSTANTS.ENV_VAR_NAMES.AWS_FUNC) else logging.getLogger(__name__)
 
 
 class AssignOrderId(LambdaBase):

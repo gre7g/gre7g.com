@@ -9,13 +9,10 @@ import boto3
 from datetime import datetime, UTC
 import json
 import os
-from typing import Any
 
-from database import Cart, UserId, Product, ProductId, Order, OrderId, Timestamp, Filename, User
+from constants import UserId, ProductId, OrderId, Timestamp, Filename, AuditObj, CONSTANTS
+from database import Cart, Product, Order, User
 from lib.local import integration_base
-
-# Types:
-AuditObj = dict[str, Any]
 
 
 class BaseTestCase(integration_base.BaseTestCase):
@@ -128,6 +125,7 @@ class BaseTestCase(integration_base.BaseTestCase):
 
     def cart_data(self):
         """Return a logged-in user's all-physical cart (PRODUCT1, PRODUCT2) and its expected JSON"""
+        assert self.regular_user.user_id
         return (
             Cart(UserId(self.regular_user.user_id), [self.PRODUCT1, self.PRODUCT2]),
             {"products": [self.P_DICT1, self.P_DICT2]},
@@ -135,6 +133,7 @@ class BaseTestCase(integration_base.BaseTestCase):
 
     def digital_cart_data(self):
         """Return a logged-in user's mixed digital/physical cart (PRODUCT3, PRODUCT4) and its expected JSON"""
+        assert self.regular_user.user_id
         return (
             Cart(UserId(self.regular_user.user_id), [self.PRODUCT3, self.PRODUCT4]),
             {"products": [self.P_DICT3, self.P_DICT4]},
@@ -161,6 +160,7 @@ class BaseTestCase(integration_base.BaseTestCase):
         The second order includes a digital download and a discount. The cost fields are arbitrary values rather than
         sums of the product prices; the handlers echo them back without recalculating.
         """
+        assert self.regular_user.user_id
         order1 = Order(
             UserId(self.regular_user.user_id),
             [self.PRODUCT1],
@@ -212,6 +212,7 @@ class BaseTestCase(integration_base.BaseTestCase):
         return [order1, order2], order_dict
 
     def blank_user(self):
+        assert self.regular_user.user_id
         user = User(UserId(self.regular_user.user_id))
         user_dict = {"user_id": self.regular_user.user_id, "digital_purchases": []}
         return user, user_dict
@@ -251,7 +252,8 @@ class BaseTestCase(integration_base.BaseTestCase):
     def delete_audit_objects(self, objects: dict[str, AuditObj]) -> None:
         """Delete the given audit log objects so later tests start from a clean log"""
         # NEVER CLEAR THE PRODUCTION AUDIT LOG!
-        if os.getenv("STACK-NAME", "gre7g-com-PROD").endswith("-PROD"):
+        stack_name = os.getenv(CONSTANTS.ENV_VAR_NAMES.STACK_NAME, f"{CONSTANTS.DIST.GRE7G_COM}-{CONSTANTS.DIST.PRODUCTION}")
+        if stack_name.endswith(f"-{CONSTANTS.DIST.PRODUCTION}"):
             raise Exception("Cannot clear the production audit log")
 
         s3 = boto3.client("s3")

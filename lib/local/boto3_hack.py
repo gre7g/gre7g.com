@@ -8,36 +8,25 @@ from http import HTTPStatus
 import jwt
 import logging
 import os
-from pathlib import Path
-import re
-from typing import NewType, ClassVar, Any
+from typing import ClassVar, Any
 from unittest.mock import Mock
 from urllib.parse import urlencode
 
+from constants import CONSTANTS, UserId, GroupId
 from lib.local.template import Template, ResourceName, Function
-
-# Types:
-UserId = NewType("UserId", str)
-GroupId = NewType("GroupId", str)
 
 # Constants:
 LOG = logging.getLogger(__name__)
-SET_SEARCH = re.compile(r"SET (\w+) = (.+)")
-RW_POLICY = "DynamoDBCrudPolicy"
-RO_POLICY = "DynamoDBReadPolicy"
 DELAY_SERVER_START = 0.2
 ENV_VAR_CONSTS = {
     "AUDIT_LOG_STORAGE": "AUDIT_LOG",
     "CSRF_SECRET_KEY": "sooper sekret key for local testing only",
     "PAYPAL_SANDBOX": "True",
-    "PAYPAL_CLIENT_ID": os.getenv("SANDBOX_PAYPAL_CLIENT_ID", "unittest client ID"),
-    "PAYPAL_CLIENT_SECRET": os.getenv("SANDBOX_PAYPAL_CLIENT_SECRET", "unittest client secret"),
+    "PAYPAL_CLIENT_ID": os.getenv(CONSTANTS.ENV_VAR_NAMES.SANDBOX_PAYPAL_CLIENT_ID, "unittest client ID"),
+    "PAYPAL_CLIENT_SECRET": os.getenv(CONSTANTS.ENV_VAR_NAMES.SANDBOX_PAYPAL_CLIENT_SECRET, "unittest client secret"),
     "GMAIL_APP_PASSWORD": "sooper sekcret gmail password for local testing only",
     "GMAIL_SERVER": "://localhost",
 }
-ROOT_PATH = Path(__file__).parents[2]
-STREAMING = "streaming"
-COLD_STORAGE = "cold-storage"
 
 
 def hack_jwt_decode(token, key, algorithms, issuer, options) -> dict[str, str] | None:
@@ -51,7 +40,7 @@ class ConditionFailed(Exception):
 
 @dataclass
 class Table:
-    """A mocked out dynamodb table"""
+    """A mocked out DynamoDB table"""
 
     keys: list[str] = field(default_factory=list)
     records: dict = field(default_factory=dict)
@@ -74,14 +63,16 @@ class Table:
 
     def get_item(self, Key: dict) -> dict:
         """Get a table row"""
-        if (self.policy not in (RO_POLICY, RW_POLICY)) and not self.SECRET_OVERRIDE:
+        if (
+            self.policy not in (CONSTANTS.POLICIES.TABLE_READ, CONSTANTS.POLICIES.TABLE_RW)
+        ) and not self.SECRET_OVERRIDE:
             raise ClientError({"Error": {"Code": "AccessDeniedException", "Message": "Permission Denied"}}, "get_item")
         key = self._key(Key)
         return {"Item": self.records[key]} if key in self.records else {}
 
     def delete_item(self, Key: dict):
         """Delete a table row"""
-        if (self.policy != RW_POLICY) and not self.SECRET_OVERRIDE:
+        if (self.policy != CONSTANTS.POLICIES.TABLE_RW) and not self.SECRET_OVERRIDE:
             raise ClientError(
                 {"Error": {"Code": "AccessDeniedException", "Message": "Permission Denied"}}, "delete_item"
             )
@@ -91,7 +82,7 @@ class Table:
 
     def put_item(self, Item: dict) -> None:
         """Write a table row"""
-        if (self.policy != RW_POLICY) and not self.SECRET_OVERRIDE:
+        if (self.policy != CONSTANTS.POLICIES.TABLE_RW) and not self.SECRET_OVERRIDE:
             raise ClientError({"Error": {"Code": "AccessDeniedException", "Message": "Permission Denied"}}, "put_item")
         self.records[self._key(Item)] = Item
 
@@ -107,14 +98,14 @@ class Table:
     def update_item(
         self, Key: dict, UpdateExpression: str, ConditionExpression: str, ExpressionAttributeValues: dict
     ) -> None:
-        if (self.policy != RW_POLICY) and not self.SECRET_OVERRIDE:
+        if (self.policy != CONSTANTS.POLICIES.TABLE_RW) and not self.SECRET_OVERRIDE:
             raise ClientError({"Error": {"Code": "AccessDeniedException", "Message": "Permission Denied"}}, "get_item")
         key = self._key(Key)
         record = self.records[key]
         for old, value in ExpressionAttributeValues.items():
             UpdateExpression = UpdateExpression.replace(old, str(value))
             ConditionExpression = ConditionExpression.replace(old, str(value))
-        match = SET_SEARCH.search(UpdateExpression)
+        match = CONSTANTS.REG_EX.SET_SEARCH.search(UpdateExpression)
         assert match
         if eval(ConditionExpression, locals=record):
             record[match.group(1)] = eval(match.group(2), locals=record)
@@ -138,7 +129,7 @@ class HackBoto(Template):
         for key, value in self.template_dict["Resources"].items():
             properties = value.get("Properties", {})
             match value["Type"]:
-                case "AWS::DynamoDB::Table":
+                case CONSTANTS.TEMPLATE_TYPES.TABLE:
                     # Find the table keys
                     keys = [attribute["AttributeName"] for attribute in properties.get("KeySchema", [])]
 
@@ -157,12 +148,12 @@ class HackBoto(Template):
         jwt.PyJWKClient = Mock()
 
     def __call__(self, resource: str):
-        """Dynamodb and s3 are the only supported resources"""
+        """DynamoDB, s3, and cognito-idp are the only supported resources"""
         assert resource in ["dynamodb", "s3", "cognito-idp"]
         return self
 
     def Table(self, name: ResourceName) -> Table:
-        """Fetch a dynamodb table by name"""
+        """Fetch a DynamoDB table by name"""
         return self.tables[name]
 
     def put_object(self, Bucket: str, Key: str, Body: str) -> None:
@@ -172,13 +163,13 @@ class HackBoto(Template):
 
     def list_objects_v2(self, Bucket: str, Prefix: str) -> dict[str, Any]:
         """List all objects under the prefix"""
-        if Prefix.startswith(f"{STREAMING}/"):
+        if Prefix.startswith(f"{CONSTANTS.PATHS.STREAMING}/"):
             keys = []
-            download_path = ROOT_PATH / COLD_STORAGE / Prefix
+            download_path = CONSTANTS.PATHS.ROOT / CONSTANTS.PATHS.DOWNLOADS / Prefix
             for path in download_path.glob("*"):
                 if path.is_file():
                     parts = []
-                    while path.name != COLD_STORAGE:
+                    while path.name != CONSTANTS.PATHS.DOWNLOADS:
                         parts.insert(0, path.name)
                         path = path.parent
                     keys.append({"Key": "/" + "/".join(parts)})
@@ -197,9 +188,10 @@ class HackBoto(Template):
         for key_dict in Delete["Objects"]:
             del self.s3_objects[key_dict["Key"]]
 
-    def generate_presigned_url(self, ClientMethod: str, Params: dict[str, Any], ExpiresIn: int) -> str:
+    @staticmethod
+    def generate_presigned_url(ClientMethod: str, Params: dict[str, Any], ExpiresIn: int) -> str:
         """Generate a mock presigned URL for downloading a mock file"""
-        return f"/cold-storage/{Params['Key'].replace(' ', '%20')}?auth_id=1234567890"
+        return f"/{CONSTANTS.PATHS.DOWNLOADS}/{Params['Key'].replace(' ', '%20')}?auth_id=1234567890"
 
     def batch_get_item(self, RequestItems: dict) -> dict:
         """Execute a batch of item fetches"""
@@ -261,6 +253,7 @@ class HackBoto(Template):
 
         return {"statusCode": HTTPStatus.NOT_FOUND, "headers": {"content-type": "application/json"}}
 
-    def admin_get_user(self, UserPoolId, Username):
+    @staticmethod
+    def admin_get_user(UserPoolId, Username):
         """Get a mock user"""
         return {"UserAttributes": [{"Name": "email", "Value": "address@example.com"}]}

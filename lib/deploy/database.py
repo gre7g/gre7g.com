@@ -13,27 +13,18 @@ from aws_lambda_powertools import Logger
 from dataclasses import dataclass, field
 from datetime import datetime, UTC
 from decimal import Decimal
-from enum import auto, StrEnum
 import logging
 import os
 from types_boto3_dynamodb.service_resource import Table as DynamoDBTable
-from typing import Any, Self, NewType
+from typing import Any, Self
 from uuid import uuid1
 
-# Types:
-# NewType aliases are plain str at runtime; they exist so mypy catches mixed-up identifiers.
-UserId = NewType("UserId", str)
-OrderId = NewType("OrderId", str)
-ProductId = NewType("ProductId", str)
-Timestamp = NewType("Timestamp", str)
-Filename = NewType("Filename", str)
-PresignedUrl = NewType("PresignedUrl", str)
+from constants import CONSTANTS, ProductId, Filename, PresignedUrl, UserId, Timestamp, OrderId, ProductStatus
+
 
 # Constants:
 # Use the Powertools structured logger when running inside Lambda, plain stdlib logging otherwise (tests, local runs).
-LOG = Logger(__name__) if os.getenv("AWS_LAMBDA_FUNCTION_NAME") else logging.getLogger(__name__)
-TABLE_VERSION = 1  # Schema version written to every row; bump it and add an upgrade_N_to_N+1 method on schema changes
-MAX_ITEMS_PER_BATCH = 100  # DynamoDB's limit on keys per BatchGetItem request
+LOG = Logger(__name__) if os.getenv(CONSTANTS.ENV_VAR_NAMES.AWS_FUNC) else logging.getLogger(__name__)
 
 
 def currency(value: float) -> Decimal:
@@ -43,19 +34,6 @@ def currency(value: float) -> Decimal:
     representation error into the stored value, e.g. 5.99 becomes Decimal("5.99") rather than 5.9900000000000002131...
     """
     return Decimal("%0.2f" % value)
-
-
-class ProductStatus(StrEnum):
-    """Item statuses (stored as the lowercase member name)"""
-
-    AVAILABLE = auto()
-    SOLD_OUT = auto()
-    ORDERED = auto()
-    CANCELED = auto()
-    SHIPPED = auto()
-    PARTIAL = auto()
-    DOWNLOADED = auto()
-    REFUNDED = auto()
 
 
 @dataclass
@@ -80,10 +58,10 @@ class Upgradeable:
             AssertionError: If the row was written by a newer version of the code.
         """
         # Rows without a version are assumed current. int() is needed since DynamoDB returns numbers as Decimal.
-        version = int(value_dict.get("version", TABLE_VERSION))
-        assert version <= TABLE_VERSION, "Data is from a future version"
+        version = int(value_dict.get("version", CONSTANTS.DATABASE.TABLE_VERSION))
+        assert version <= CONSTANTS.DATABASE.TABLE_VERSION, "Data is from a future version"
         # Apply each upgrade step in sequence (1->2, 2->3, ...) until the row is current.
-        while version < TABLE_VERSION:
+        while version < CONSTANTS.DATABASE.TABLE_VERSION:
             upgrader = f"upgrade_{version}_to_{version + 1}"
             if hasattr(cls, upgrader):
                 value_dict = getattr(cls, upgrader)(value_dict)
@@ -126,7 +104,7 @@ class Product(Upgradeable):
     in_this_series: list[str] = field(default_factory=list)
     look_inside: str = ""
     also_available: list[str] = field(default_factory=list)
-    version: int = TABLE_VERSION
+    version: int = CONSTANTS.DATABASE.TABLE_VERSION
 
     @classmethod
     def from_dict(cls, value_dict: dict[str, Any]) -> Self:
@@ -213,7 +191,7 @@ class Product(Upgradeable):
     def to_dict(self) -> dict[str, Any]:
         """Convert the object to a dict in its DynamoDB storage form"""
         # Same as the client form, except the float price is replaced with a Decimal (boto3 rejects floats).
-        return self.to_client_dict() | {"cost_per": currency(self.cost_per), "version": TABLE_VERSION}
+        return self.to_client_dict() | {"cost_per": currency(self.cost_per), "version": CONSTANTS.DATABASE.TABLE_VERSION}
 
     def to_key(self) -> dict[str, Any]:
         """Return the table key as a dict"""
@@ -239,7 +217,7 @@ class Cart(Upgradeable):
     user_id: UserId
     products: list[Product] = field(default_factory=list)
     timestamp: Timestamp = field(default_factory=lambda: Timestamp(datetime.now(UTC).isoformat()))
-    version: int = TABLE_VERSION
+    version: int = CONSTANTS.DATABASE.TABLE_VERSION
 
     @classmethod
     def from_dict(cls, value_dict: dict[str, Any]) -> Self:
@@ -263,7 +241,7 @@ class Cart(Upgradeable):
         return {
             "user_id": self.user_id,
             "products": [product.to_dict() for product in self.products],
-            "version": TABLE_VERSION,
+            "version": CONSTANTS.DATABASE.TABLE_VERSION,
         }
 
     def to_key(self) -> dict[str, Any]:
@@ -302,7 +280,7 @@ class Order(Upgradeable):
     order_id: OrderId = field(default_factory=lambda: OrderId(str(uuid1())))
     timestamp: Timestamp = field(default_factory=lambda: Timestamp(datetime.now(UTC).isoformat()))
     notes: list[str] = field(default_factory=list)
-    version: int = TABLE_VERSION
+    version: int = CONSTANTS.DATABASE.TABLE_VERSION
 
     @classmethod
     def from_dict(cls, value_dict: dict[str, Any]) -> Self:
@@ -346,7 +324,7 @@ class Order(Upgradeable):
             OrderId(order_id),
             Timestamp(timestamp),
             notes,
-            TABLE_VERSION,
+            CONSTANTS.DATABASE.TABLE_VERSION,
         )
 
     def to_client_dict(self) -> dict[str, Any]:
@@ -376,7 +354,7 @@ class Order(Upgradeable):
             "order_id": self.order_id,
             "timestamp": self.timestamp,
             "notes": self.notes,
-            "version": TABLE_VERSION,
+            "version": CONSTANTS.DATABASE.TABLE_VERSION,
         }
 
     def to_key(self) -> dict[str, Any]:
@@ -447,7 +425,7 @@ class User(Upgradeable):
 
     user_id: UserId
     digital_purchases: list[DigitalPurchase] = field(default_factory=list)
-    version: int = TABLE_VERSION
+    version: int = CONSTANTS.DATABASE.TABLE_VERSION
 
     @classmethod
     def from_dict(cls, value_dict: dict[str, Any]) -> Self:

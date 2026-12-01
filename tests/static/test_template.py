@@ -6,22 +6,13 @@ function the environment variables, IAM policies, and timeouts those requirement
 """
 
 import logging
-import re
 from unittest import TestCase
 
-from lib.local.template import Template, ROOT_PATH, Function
+from constants import CONSTANTS
+from lib.local.template import Template
 
 # Constants:
 LOG = logging.getLogger(__name__)
-TEMPLATE_PATH = ROOT_PATH / "template.yaml"
-# Note: the requirements list could span multiple lines, so for the simplicity of parsing, keep REQUIRES at the end of
-# the docstring.
-SEARCH_REQUIREMENTS = re.compile(r"^REQUIRES:\s+([\w\s,]+)", re.M)
-# Splits the captured REQUIRES list into individual requirement names
-SEARCH_NAME = re.compile(r"\w+")
-# Minimum Lambda timeouts (seconds) for functions that talk to slow external services
-S3_TIMEOUT = 30
-EMAIL_TIMEOUT = 30
 
 
 class TestTemplate(TestCase):
@@ -29,13 +20,13 @@ class TestTemplate(TestCase):
 
     def setUp(self) -> None:
         """Load template.yaml and attach each function's declared REQUIRES set from its source file"""
-        self.template = Template(TEMPLATE_PATH)
+        self.template = Template(CONSTANTS.PATHS.TEMPLATE)
         for function in self.template.functions:
             with function.file_path.open("rt") as file_obj:
                 source = file_obj.read()
-            match = SEARCH_REQUIREMENTS.search(source)
+            match = CONSTANTS.REG_EX.REQUIREMENTS.search(source)
             assert match, f"{function.name} has no requirements"
-            requirements = SEARCH_NAME.findall(match.group(1))
+            requirements = CONSTANTS.REG_EX.NAME.findall(match.group(1))
             assert requirements, f"Found no requirements for {function.name}"
             # "REQUIRES: none" means the function needs no extra resources
             function.requirements = set([] if requirements == ["none"] else requirements)
@@ -44,8 +35,8 @@ class TestTemplate(TestCase):
         """Function requirements must be met in configuration template"""
         for function in self.template.functions:
             # Required for each function
-            function.check_env_var("JWKS_URI")
-            function.check_env_var("CSRF_SECRET_KEY")
+            function.check_env_var(CONSTANTS.ENV_VAR_NAMES.JWKS_URI)
+            function.check_env_var(CONSTANTS.ENV_VAR_NAMES.CSRF_SECRET_KEY)
 
             # Requirements as listed in docstring
             for requirement in function.requirements:
@@ -53,41 +44,41 @@ class TestTemplate(TestCase):
                 # silently ignored (there is no default case).
                 match requirement:
                     case "AuditRW":
-                        function.check_timeout(S3_TIMEOUT)
-                        function.check_env_var("AUDIT_LOG_STORAGE")
-                        function.check_policy("S3CrudPolicy", "AuditLogStorage")
+                        function.check_timeout(CONSTANTS.TESTING.S3_TIMEOUT)
+                        function.check_env_var(CONSTANTS.ENV_VAR_NAMES.AUDIT_LOG_STORAGE)
+                        function.check_policy(CONSTANTS.POLICIES.S3_RW, "AuditLogStorage")
                     case "CartsRead":
                         function.check_env_var("CARTS_TABLE")
-                        function.check_policy("DynamoDBReadPolicy", "CartsTable")
+                        function.check_policy(CONSTANTS.POLICIES.TABLE_READ, "CartsTable")
                     case "CartsRW":
                         function.check_env_var("CARTS_TABLE")
-                        function.check_policy("DynamoDBCrudPolicy", "CartsTable")
+                        function.check_policy(CONSTANTS.POLICIES.TABLE_RW, "CartsTable")
                     case "OrdersRead":
                         function.check_env_var("ORDERS_TABLE")
-                        function.check_policy("DynamoDBReadPolicy", "OrdersTable")
+                        function.check_policy(CONSTANTS.POLICIES.TABLE_READ, "OrdersTable")
                     case "OrdersRW":
                         function.check_env_var("ORDERS_TABLE")
-                        function.check_policy("DynamoDBCrudPolicy", "OrdersTable")
+                        function.check_policy(CONSTANTS.POLICIES.TABLE_RW, "OrdersTable")
                     case "ProductsRead":
                         function.check_env_var("PRODUCTS_TABLE")
-                        function.check_policy("DynamoDBReadPolicy", "ProductsTable")
+                        function.check_policy(CONSTANTS.POLICIES.TABLE_READ, "ProductsTable")
                     case "ProductsRW":
                         function.check_env_var("PRODUCTS_TABLE")
-                        function.check_policy("DynamoDBCrudPolicy", "ProductsTable")
+                        function.check_policy(CONSTANTS.POLICIES.TABLE_RW, "ProductsTable")
                     case "UsersRead":
                         function.check_env_var("USERS_TABLE")
-                        function.check_policy("DynamoDBReadPolicy", "UsersTable")
+                        function.check_policy(CONSTANTS.POLICIES.TABLE_READ, "UsersTable")
                     case "UsersRW":
                         function.check_env_var("USERS_TABLE")
-                        function.check_policy("DynamoDBCrudPolicy", "UsersTable")
+                        function.check_policy(CONSTANTS.POLICIES.TABLE_RW, "UsersTable")
                     case "Gmail":
-                        function.check_env_var("GMAIL_APP_PASSWORD")
-                        function.check_env_var("GMAIL_SERVER")
-                        function.check_timeout(EMAIL_TIMEOUT)
+                        function.check_env_var(CONSTANTS.ENV_VAR_NAMES.GMAIL_APP_PASSWORD)
+                        function.check_env_var(CONSTANTS.ENV_VAR_NAMES.GMAIL_SERVER)
+                        function.check_timeout(CONSTANTS.TESTING.EMAIL_TIMEOUT)
                     case "GetUser":
-                        function.check_env_var("USER_POOL")
+                        function.check_env_var(CONSTANTS.ENV_VAR_NAMES.USER_POOL)
                         function.check_policy("cognito-idp:AdminGetUser", "UserPool.Arn")
                     case "DownloadsRead":
-                        function.check_policy("S3ReadPolicy", "gre7g-com-downloads")
+                        function.check_policy(CONSTANTS.POLICIES.S3_READ, "gre7g-com-downloads")
                     case _:
                         raise ValueError(f"Unknown REQUIRES: {requirement}")

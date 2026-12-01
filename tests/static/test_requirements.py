@@ -7,14 +7,10 @@ from shutil import which
 from subprocess import check_output
 from unittest import TestCase
 
+from constants import CONSTANTS
+
 # Constants:
 LOG = logging.getLogger(__name__)
-ROOT_PATH = Path(__file__).parents[2]
-ROOT_REQUIREMENTS = ROOT_PATH / "requirements.txt"
-SRC_API_REQUIREMENTS = ROOT_PATH / "src" / "api" / "requirements.txt"
-LIB_REQUIREMENTS = ROOT_PATH / "lib" / "deploy" / "requirements.txt"
-TEST_REQUIREMENTS = ROOT_PATH / "tests" / "requirements.txt"
-DEV_REQUIREMENTS = ROOT_PATH / "dev-requirements.txt"
 
 
 class TestRequirements(TestCase):
@@ -43,18 +39,18 @@ class TestRequirements(TestCase):
         pip = which("pip")
         assert pip
         pip_requirements = self.requirement_obj(RequirementsFile.from_string(check_output([pip, "freeze"], text=True)))
-        root_requirements = self.requirement_path(ROOT_REQUIREMENTS)
-        src_api_requirements = self.requirement_path(SRC_API_REQUIREMENTS)
-        lib_requirements = self.requirement_path(LIB_REQUIREMENTS)
-        test_requirements = self.requirement_path(TEST_REQUIREMENTS)
-        dev_requirements = self.requirement_path(DEV_REQUIREMENTS)
+        root_requirements = self.requirement_path(CONSTANTS.PATHS.ROOT_REQUIREMENTS)
+        src_api_requirements = self.requirement_path(CONSTANTS.PATHS.SRC_API_REQUIREMENTS)
+        lib_requirements = self.requirement_path(CONSTANTS.PATHS.LIB_REQUIREMENTS)
+        test_requirements = self.requirement_path(CONSTANTS.PATHS.TEST_REQUIREMENTS)
+        dev_requirements = self.requirement_path(CONSTANTS.PATHS.DEV_REQUIREMENTS)
 
         # Files whose pins must all be installed (dev-requirements is only checked as a superset below)
         file_dict = {
-            str(ROOT_REQUIREMENTS): root_requirements,
-            str(SRC_API_REQUIREMENTS): src_api_requirements,
-            str(LIB_REQUIREMENTS): lib_requirements,
-            str(TEST_REQUIREMENTS): test_requirements,
+            str(CONSTANTS.PATHS.ROOT_REQUIREMENTS): root_requirements,
+            str(CONSTANTS.PATHS.SRC_API_REQUIREMENTS): src_api_requirements,
+            str(CONSTANTS.PATHS.LIB_REQUIREMENTS): lib_requirements,
+            str(CONSTANTS.PATHS.TEST_REQUIREMENTS): test_requirements,
         }
 
         # All requirements should be installed

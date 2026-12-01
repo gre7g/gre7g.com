@@ -1,6 +1,7 @@
 from types_boto3_dynamodb.service_resource import Table as DynamoDBTable
 
-from database import Product, ProductId, Filename
+from constants import ProductId, Filename, CONSTANTS
+from database import Product
 
 # Constants:
 SKELETON_CREW = 9
@@ -122,7 +123,7 @@ PRODUCTS = [
         -1,
         16.11,
         ["/static/images/products/skeleton-crew-1.jpg"],
-        {Filename("KC1SkeletonCrew.zip"): None, Filename("streaming/skeleton-crew"): None},
+        {Filename("KC1SkeletonCrew.zip"): None, Filename(f"{CONSTANTS.PATHS.STREAMING}/skeleton-crew"): None},
         "audiobook",
         parent_id=ProductId("kc1"),
         in_this_series=[
@@ -240,7 +241,7 @@ PRODUCTS = [
         -1,
         17.40,
         ["/static/images/products/small-world-1.jpg"],
-        {Filename("KC2SmallWorld.zip"): None, Filename("streaming/small-world"): None},
+        {Filename("KC2SmallWorld.zip"): None, Filename(f"{CONSTANTS.PATHS.STREAMING}/small-world"): None},
         "audiobook",
         parent_id=ProductId("kc2"),
         in_this_series=[
@@ -361,7 +362,7 @@ PRODUCTS = [
         -1,
         21.83,
         ["/static/images/products/fair-trade-1.jpg"],
-        {Filename("KC3FairTrade.zip"): None, Filename("streaming/fair-trade"): None},
+        {Filename("KC3FairTrade.zip"): None, Filename(f"{CONSTANTS.PATHS.STREAMING}/fair-trade"): None},
         "audiobook",
         parent_id=ProductId("kc3"),
         in_this_series=[
@@ -482,7 +483,7 @@ PRODUCTS = [
         -1,
         16.11,
         ["/static/images/products/nobody-left-behind-4.jpg"],
-        {Filename("KC3.5NobodyLeftBehind.zip"): None, Filename("streaming/nobody-left-behind"): None},
+        {Filename("KC3.5NobodyLeftBehind.zip"): None, Filename(f"{CONSTANTS.PATHS.STREAMING}/nobody-left-behind"): None},
         "audiobook",
         parent_id=ProductId("kc3.5"),
         in_this_series=[
@@ -594,7 +595,7 @@ PRODUCTS = [
         -1,
         20.62,
         ["/static/images/products/reapers-lottery-1.jpg"],
-        {Filename("TM1ReapersLottery.zip"): None, Filename("streaming/reapers-lottery"): None},
+        {Filename("TM1ReapersLottery.zip"): None, Filename(f"{CONSTANTS.PATHS.STREAMING}/reapers-lottery"): None},
         "audiobook",
         parent_id=ProductId("tm1"),
         in_this_series=[ProductId("tm1-audiobook"), ProductId("tm2-audiobook")],
@@ -701,7 +702,7 @@ PRODUCTS = [
         -1,
         23.39,
         ["/static/images/products/executioners-gambit-1.jpg"],
-        {Filename("TM2ExecutionersGambit.zip"): None, Filename("streaming/executioners-gambit"): None},
+        {Filename("TM2ExecutionersGambit.zip"): None, Filename(f"{CONSTANTS.PATHS.STREAMING}/executioners-gambit"): None},
         "audiobook",
         parent_id=ProductId("tm2"),
         in_this_series=[ProductId("tm1-audiobook"), ProductId("tm2-audiobook")],
@@ -793,7 +794,7 @@ PRODUCTS = [
         -1,
         18.83,
         ["/static/images/products/long-way-home-1.jpg"],
-        {Filename("LongWayHome.zip"): None, Filename("streaming/long-way-home"): None},
+        {Filename("LongWayHome.zip"): None, Filename(f"{CONSTANTS.PATHS.STREAMING}/long-way-home"): None},
         "audiobook",
         parent_id=ProductId("lwh"),
         look_inside="long-way-home-sample",
@@ -905,7 +906,7 @@ PRODUCTS = [
         -1,
         27.77,
         ["/static/images/products/tales-of-hayven-celestia-1-1.jpg"],
-        {Filename("TalesOfHayvenCelestia1.zip"): None, Filename("streaming/tales-of-hayven-celestia-1"): None},
+        {Filename("TalesOfHayvenCelestia1.zip"): None, Filename(f"{CONSTANTS.PATHS.STREAMING}/tales-of-hayven-celestia-1"): None},
         "audiobook",
         parent_id=ProductId("tohc1"),
         look_inside="tales-of-hayven-celestia-1-sample",

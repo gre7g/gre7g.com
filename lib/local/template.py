@@ -3,20 +3,13 @@ from importlib import import_module
 import logging
 from pathlib import Path
 import re
-from typing import Any, NewType
+from typing import Any
 import yaml
+
+from constants import CONSTANTS, Policies, EnvVar, ResourceName, PolicyName
 
 # Constants:
 LOG = logging.getLogger(__name__)
-SUB_REF = re.compile(r"!(Ref|Sub|GetAtt|If|Equals)\b")
-PARAMETERS = re.compile(r"\{(\w+)}")
-
-# Types:
-ROOT_PATH = Path(__file__).parents[2]
-EnvVar = NewType("EnvVar", str)
-ResourceName = NewType("ResourceName", str)
-PolicyName = NewType("PolicyName", str)
-Policies = list[tuple[PolicyName, ResourceName]]
 
 
 @dataclass
@@ -44,7 +37,7 @@ class Function:
     def file_path(self) -> Path:
         """Get the path to the source file"""
         parts = self.code_uri.split("/") + self.handler.split(".")
-        path = ROOT_PATH
+        path = CONSTANTS.PATHS.ROOT
         for part in parts[:-1]:
             path = path / part
         return path
@@ -73,7 +66,7 @@ class Template:
     @staticmethod
     def compile_path(path: str) -> re.Pattern[str]:
         """Generates a regular expression pattern for fetching parameters out of an URL path"""
-        pattern = PARAMETERS.sub(r"(?P<\1>[\\w-]+)", path)
+        pattern = CONSTANTS.REG_EX.PARAMETERS.sub(r"(?P<\1>[\\w-]+)", path)
         return re.compile(f"^{pattern}$")
 
     def load(self) -> None:
@@ -83,10 +76,10 @@ class Template:
 
         # The YAML library doesn't deal well with !Ref, !Sub, !GetAtt, !If, and !Equals, but that's okay. We don't need
         # them, so just strip them out.
-        self.template_dict = yaml.safe_load(SUB_REF.sub("", template_str))
+        self.template_dict = yaml.safe_load(CONSTANTS.REG_EX.SUB_REF.sub("", template_str))
 
         for key, value in self.template_dict["Resources"].items():
-            if value["Type"] == "AWS::Serverless::Function":
+            if value["Type"] == CONSTANTS.TEMPLATE_TYPES.FUNCTION:
                 properties = value.get("Properties", {})
 
                 # Find policies

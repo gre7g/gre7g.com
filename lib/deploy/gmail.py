@@ -7,11 +7,11 @@ import os
 import smtplib
 import ssl
 
+from constants import CONSTANTS
+
 # Constants:
 # Use the Powertools structured logger when running inside Lambda, plain stdlib logging otherwise (tests, local runs).
-LOG = Logger(__name__) if os.getenv("AWS_LAMBDA_FUNCTION_NAME") else logging.getLogger(__name__)
-GMAIL_ADDRESS = "gre7g.luterman@gmail.com"  # Used as sender, recipient, and SMTP login
-SMTP_PORT = 587  # SMTP submission port; the connection starts in plaintext and is upgraded with STARTTLS
+LOG = Logger(__name__) if os.getenv(CONSTANTS.ENV_VAR_NAMES.AWS_FUNC) else logging.getLogger(__name__)
 
 
 def send_email_home(subject: str, message: str) -> bool:  # pragma: no cover
@@ -32,18 +32,18 @@ def send_email_home(subject: str, message: str) -> bool:  # pragma: no cover
 
         msg = EmailMessage()
         msg["Subject"] = subject
-        msg["From"] = GMAIL_ADDRESS
-        msg["To"] = GMAIL_ADDRESS
+        msg["From"] = CONSTANTS.MAIL.GMAIL_ADDRESS
+        msg["To"] = CONSTANTS.MAIL.GMAIL_ADDRESS
         msg.set_content(message)
 
         context = ssl.create_default_context()
-        with smtplib.SMTP(os.environ["GMAIL_SERVER"], SMTP_PORT) as server:
+        with smtplib.SMTP(os.environ[CONSTANTS.ENV_VAR_NAMES.GMAIL_SERVER], CONSTANTS.MAIL.SMTP_PORT) as server:
             # EHLO must be repeated after STARTTLS: the server re-advertises its capabilities (including AUTH) only
             # over the encrypted channel.
             server.ehlo()
             server.starttls(context=context)
             server.ehlo()
-            server.login(GMAIL_ADDRESS, os.environ["GMAIL_APP_PASSWORD"])
+            server.login(CONSTANTS.MAIL.GMAIL_ADDRESS, os.environ[CONSTANTS.ENV_VAR_NAMES.GMAIL_APP_PASSWORD])
             server.send_message(msg)
 
         return True

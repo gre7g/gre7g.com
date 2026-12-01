@@ -11,7 +11,6 @@ from aws_lambda_powertools.utilities.typing import LambdaContext
 import boto3
 from botocore.exceptions import ClientError
 from dataclasses import dataclass, field
-from enum import auto, StrEnum
 from hashlib import sha3_256
 import hmac
 from http import HTTPStatus
@@ -35,57 +34,12 @@ from types_boto3_dynamodb.service_resource import Table as DynamoDBTable
 from typing import Any, Callable
 
 from audit_log import AuditLogEvent, audit_log
+from constants import CONSTANTS, AuthenticationRequired, CSRFException, AuthException, OutOfStockException, ProductMix
 from database import UserId, Product, PresignedUrl, Filename
 
 # Constants:
 # Use the Powertools structured logger when running inside Lambda, plain stdlib logging otherwise (tests, local runs).
-LOG = Logger(__name__) if os.getenv("AWS_LAMBDA_FUNCTION_NAME") else logging.getLogger(__name__)
-# Only asymmetric algorithms are accepted. Allowing HS* would let an attacker sign tokens using the public key as an
-# HMAC secret.
-SIGN_ALGORITHMS = ["RS256", "RS384", "RS512", "ES256", "ES384", "ES512"]
-CSRF_LIFETIME = 300  # 5 minutes
-CSRF_HEADER = "x-csrf-token"  # Lowercase because API Gateway HTTP APIs deliver header names lowercased
-PAGE_EXPIRED = 419  # Non-standard "Page Expired" status (popularized by Laravel); not in HTTPStatus
-PHYSICAL_SHIPPING = 5.99  # $5.99 for shipping paperbacks and jewelry in the US
-CURRENCY = "USD"
-DOWNLOAD_WINDOW = 3600  # 1 hour authentication to download the files
-GLACIER_LAKE_BUCKET = "gre7g-com-downloads"  # S3 bucket holding purchasable download files
-
-
-class AuthException(Exception):
-    """Authentication required (mapped to 401 Unauthorized; raised by handlers, not by the base class)"""
-
-
-class CSRFException(Exception):
-    """CSRF expired or could not be authenticated (mapped to the 419 PAGE_EXPIRED status)"""
-
-
-class OutOfStockException(Exception):
-    """Low stock error thrown with a comma-delimited list of product IDs"""
-
-
-class AuthenticationRequired(StrEnum):
-    """Authentication required at the lambda level
-
-    Set as the "AUTH_REQUIRED" class attribute on a "LambdaBase" subclass. A failed check raises
-    "PermissionError", which is returned as 403 Forbidden.
-    """
-
-    # Basic rights
-    NONE = auto()  # Anyone may call
-    GUEST = auto()  # Requires an x-guest-id header
-    USER = auto()  # Requires a valid Cognito bearer token
-    GUEST_OR_USER = auto()  # Requires either identity
-    GUEST_AND_USER = auto()  # Requires both, e.g. to merge a guest cart into a user's cart at login
-
-
-class ProductMix(StrEnum):
-    """Describes a mix of products (physical vs. digital), used to decide on shipping and login requirements"""
-
-    NONE = auto()
-    ALL_DIGITAL = auto()
-    ALL_PHYSICAL = auto()
-    MIX_OF_TYPES = auto()
+LOG = Logger(__name__) if os.getenv(CONSTANTS.ENV_VAR_NAMES.AWS_FUNC) else logging.getLogger(__name__)
 
 
 @dataclass
@@ -138,7 +92,7 @@ class LambdaBase(ABC):
             # "Bearer <token>" header would be silently ignored.
             if auth_header.startswith("bearer "):
                 token = auth_header[7:]
-                uri = os.environ.get("JWKS_URI")
+                uri = os.environ.get(CONSTANTS.ENV_VAR_NAMES.JWKS_URI)
                 assert uri
                 # Fetches the key set over HTTP and picks the key matching the token's "kid" header.
                 jwks_client = jwt.PyJWKClient(uri)
@@ -147,8 +101,8 @@ class LambdaBase(ABC):
                 claims = jwt.decode(
                     token,
                     signing_key.key,
-                    algorithms=SIGN_ALGORITHMS,
-                    issuer=os.environ.get("JWT_ISSUER"),
+                    algorithms=CONSTANTS.SECURITY.SIGN_ALGORITHMS,
+                    issuer=os.environ.get(CONSTANTS.ENV_VAR_NAMES.JWT_ISSUER),
                     options={"verify_aud": False},
                 )
                 self.user_id = UserId(claims["sub"])
@@ -210,10 +164,10 @@ class LambdaBase(ABC):
             # identity.
             self.guest_id = headers.get("x-guest-id")
             self.body = json.loads(event["body"]) if event.get("body") else {}
-            # GET requests are assumed side-effect free, so only state-changing methods need a CSRF token. This also
+            # GET requests are assumed side effect free, so only state-changing methods need a CSRF token. This also
             # lets the client fetch its first token with a GET.
             if http_dict["method"] != "GET":
-                self.validate_csrf(headers.get(CSRF_HEADER, ""), source_ip)
+                self.validate_csrf(headers.get(CONSTANTS.SECURITY.CSRF_HEADER, ""), source_ip)
 
             match self.AUTH_REQUIRED:
                 case AuthenticationRequired.NONE:
@@ -267,7 +221,7 @@ class LambdaBase(ABC):
 
         except CSRFException:
             LOG.error("CSRF error")
-            status = PAGE_EXPIRED  # type: ignore [assignment]
+            status = CONSTANTS.ERROR.PAGE_EXPIRED  # type: ignore [assignment]
             body = {"message": "CSRF error"}
 
         except OutOfStockException as error:
@@ -286,12 +240,12 @@ class LambdaBase(ABC):
         self.threads = []
 
         # Issue a fresh token (same format as checked in validate_csrf) for the client's next request.
-        csrf_token = f"{int(time() + CSRF_LIFETIME)}-{token_hex()}-"
+        csrf_token = f"{int(time() + CONSTANTS.SECURITY.CSRF_LIFETIME)}-{token_hex()}-"
         message = f"{csrf_token}{source_ip}".encode("ascii")
         csrf_token += hmac.new(self.secret_key, message, sha3_256).hexdigest()
         return {
             "statusCode": status,
-            "headers": {"content-type": "application/json", CSRF_HEADER: csrf_token},
+            "headers": {"content-type": "application/json", CONSTANTS.SECURITY.CSRF_HEADER: csrf_token},
             "body": json.dumps(body),
         }
 
@@ -313,11 +267,11 @@ class LambdaBase(ABC):
             handler makes every invocation fail, but the cause is logged here at cold start.
         """
         try:
-            products_table = cls.get_table("PRODUCTS_TABLE")
-            carts_table = cls.get_table("CARTS_TABLE")
-            orders_table = cls.get_table("ORDERS_TABLE")
-            users_table = cls.get_table("USERS_TABLE")
-            env_secret = os.getenv("CSRF_SECRET_KEY")
+            products_table = cls.get_table(CONSTANTS.ENV_VAR_NAMES.PRODUCTS_TABLE)
+            carts_table = cls.get_table(CONSTANTS.ENV_VAR_NAMES.CARTS_TABLE)
+            orders_table = cls.get_table(CONSTANTS.ENV_VAR_NAMES.ORDERS_TABLE)
+            users_table = cls.get_table(CONSTANTS.ENV_VAR_NAMES.USERS_TABLE)
+            env_secret = os.getenv(CONSTANTS.ENV_VAR_NAMES.CSRF_SECRET_KEY)
             secret_key = env_secret.encode("ascii") if env_secret else b""
             return cls(products_table, carts_table, orders_table, users_table, secret_key)
         except:  # pragma: no cover
@@ -334,7 +288,7 @@ class LambdaBase(ABC):
     @staticmethod
     def physical_item(media: str) -> bool:
         """Return True if the media type is a physical item"""
-        return media in ["paperback", "jewelry"]
+        return media in CONSTANTS.PURCHASE.PHYSICAL_MEDIA
 
     def get_product_mix(self, products: list[Product]) -> ProductMix:
         """Return what mix of items we have
@@ -370,9 +324,9 @@ class LambdaBase(ABC):
             AssertionError: If "PAYPAL_CLIENT_ID" or "PAYPAL_CLIENT_SECRET" is not set.
         """
         # PayPal connection is configured via environment variables so the codes won't be committed into git
-        paypal_sandbox = os.getenv("PAYPAL_SANDBOX") == "True"
-        paypal_client_id = os.getenv("PAYPAL_CLIENT_ID")
-        paypal_client_secret = os.getenv("PAYPAL_CLIENT_SECRET")
+        paypal_sandbox = os.getenv(CONSTANTS.ENV_VAR_NAMES.PAYPAL_SANDBOX) == "True"
+        paypal_client_id = os.getenv(CONSTANTS.ENV_VAR_NAMES.PAYPAL_CLIENT_ID)
+        paypal_client_secret = os.getenv(CONSTANTS.ENV_VAR_NAMES.PAYPAL_CLIENT_SECRET)
 
         assert paypal_client_id
         assert paypal_client_secret
@@ -406,15 +360,15 @@ class LambdaBase(ABC):
     def sign_downloads(downloads: dict[Filename, PresignedUrl | None]) -> None:
         """Attach signed URLs to an order
 
-        Replaces each download entry (keyed by S3 key) in place with a presigned GET URL valid for "DOWNLOAD_WINDOW"
+        Replaces each download entry (keyed by S3 key) in place with a presigned GET URL valid for "AUTH_WINDOW"
         seconds. Generating the URL is a local signing operation; no S3 request is made, and the object's existence is
         not checked. The order should not be saved back to the table afterward!
         """
         for filename in downloads:
             downloads[filename] = boto3.client("s3").generate_presigned_url(
                 "get_object",
-                Params={"Bucket": GLACIER_LAKE_BUCKET, "Key": filename},
-                ExpiresIn=DOWNLOAD_WINDOW,
+                Params={"Bucket": CONSTANTS.DOWNLOAD.BUCKET, "Key": filename},
+                ExpiresIn=CONSTANTS.DOWNLOAD.AUTH_WINDOW,
             )
 
     def get_email_by_sub(self) -> str | None:
@@ -428,7 +382,7 @@ class LambdaBase(ABC):
         """
         try:
             response = boto3.client("cognito-idp").admin_get_user(
-                UserPoolId=os.getenv("USER_POOL"), Username=self.user_id
+                UserPoolId=os.getenv(CONSTANTS.ENV_VAR_NAMES.USER_POOL), Username=self.user_id
             )
 
             for attr in response.get("UserAttributes", []):
