@@ -74,6 +74,7 @@ export class Breadcrumbs {
         "/gre7g/contact": { name: "Contact Me", path: "/gre7g/contact", parent: "/gre7g/about" },
         "/shop/products": { name: "Products", path: "/shop/products", parent: "/" },
         "/user/cart": { name: "Shopping Cart", path: "/user/cart", parent: "/user/orders" },
+        "/user/downloads": { name: "Digital Purchases", path: "/user/downloads", parent: "/user/orders" },
         "/user/password": { name: "Change Password", path: "/user/password", parent: "/user/orders" },
         "/user/orders": { name: "Order History", path: "/user/orders", parent: "/" },
     };

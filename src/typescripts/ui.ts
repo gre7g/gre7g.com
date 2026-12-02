@@ -684,16 +684,7 @@ class SubFile extends InertSection {
 }
 
 class Downloads extends ListSection {
-    purchases: Purchase[] = [
-        {
-            // TODO: pull from api
-            product_name: "Nobody Left Behind - audiobook",
-            product_image: "/static/images/products/nobody-left-behind-1.jpg",
-            timestamp: "2026-12-02T11:38:00Z",
-            order_id: "order1_id",
-            downloads: ["nobody.zip", "streaming/nobody"],
-        },
-    ];
+    purchases: Purchase[] = [];
 
     override async update() {
         this.unordered_list.empty();

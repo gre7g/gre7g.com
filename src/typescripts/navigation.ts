@@ -127,6 +127,8 @@ export class Navigator {
                 G_PUBSUB.publish("ui.show_section", { section: "cart" });
                 break;
             case "/user/downloads":
+                const user = await G_API.get("/api/v1/download");
+                G_UI.sections.downloads.purchases = user.digital_purchases;
                 G_PUBSUB.publish("ui.show_section", { section: "downloads" });
                 break;
             case "/user/orders":

@@ -48,6 +48,8 @@ Low Urgency
 - [ ] get_orders and get_products read only one page of DynamoDB results.
 - [ ] I refactored out environment variable names but I could just refactor out the values. This will require changing
       where they get set in testing, but it could be cleaner.
+- [ ] When running a webserver, there's some constant data around scripts/dispatch.py:653 that could be fetched from the
+      template instead
 
 Old and Completed
 -----------------

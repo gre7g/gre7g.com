@@ -1,10 +1,13 @@
 from types_boto3_dynamodb.service_resource import Table as DynamoDBTable
 
-from database import Product, Cart, UserId, ProductStatus, Order, OrderId, Timestamp
+from constants import UserId, ProductStatus, OrderId, Timestamp
+from database import Product, Cart, Order, User, DigitalPurchase
 from lib.local.inventory import PRODUCTS
 
 
-def write_default_data_to_db(user_id: UserId, carts_table: DynamoDBTable, orders_table: DynamoDBTable) -> None:
+def write_default_data_to_db(
+    user_id: UserId, carts_table: DynamoDBTable, orders_table: DynamoDBTable, users_table: DynamoDBTable
+) -> None:
 
     def find(product_id: str) -> Product:
         for item in PRODUCTS:
@@ -68,4 +71,30 @@ def write_default_data_to_db(user_id: UserId, carts_table: DynamoDBTable, orders
     orders_table.SECRET_OVERRIDE = True  # type: ignore [attr-defined]
     for order in orders:
         order.put(orders_table)
-    carts_table.SECRET_OVERRIDE = False  # type: ignore [attr-defined]
+    orders_table.SECRET_OVERRIDE = False  # type: ignore [attr-defined]
+
+    users = [
+        User(
+            user_id,
+            [
+                DigitalPurchase(
+                    "Nobody Left Behind - audiobook",
+                    "/static/images/products/nobody-left-behind-1.jpg",
+                    "2026-12-02T11:38:00Z",
+                    OrderId("order1_id"),
+                    ["nobody.zip", "streaming/nobody-left-behind"],
+                ),
+                DigitalPurchase(
+                    "Tales of Hayven Celestia I - ebook",
+                    "/static/images/products/tales-of-hayven-celestia-1-1.jpg",
+                    "2026-11-15T11:38:00Z",
+                    OrderId("order2_id"),
+                    ["tales.epub", "tales.mobi", "tales.pdf"],
+                ),
+            ],
+        )
+    ]
+    users_table.SECRET_OVERRIDE = True  # type: ignore [attr-defined]
+    for user in users:
+        user.put(users_table)
+    users_table.SECRET_OVERRIDE = False  # type: ignore [attr-defined]

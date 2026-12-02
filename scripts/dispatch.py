@@ -110,8 +110,9 @@ def setup_sample_data(dest_dict: dict) -> None:
     outputs = dest_dict["outputs"]
     carts_table = dynamodb.Table(outputs["carts_table_name"])
     orders_table = dynamodb.Table(outputs["orders_table_name"])
+    users_table = dynamodb.Table(outputs["users_table_name"])
     user_id = UserId(REG_USER_ID)
-    write_default_data_to_db(user_id, carts_table, orders_table)
+    write_default_data_to_db(user_id, carts_table, orders_table, users_table)
 
 
 def get_vacation(key: str) -> str:
@@ -654,6 +655,7 @@ def main():
                 "carts_table_name": "CartsTable",
                 "orders_table_name": "OrdersTable",
                 "products_table_name": "ProductsTable",
+                "users_table_name": "UsersTable",
             }
         }
 

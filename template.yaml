@@ -309,7 +309,7 @@ Resources:
     DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
-      FunctionName: !Sub ${AWS::StackName}-download
+      FunctionName: !Sub ${AWS::StackName}-get-downloads
       CodeUri: src/api
       Handler: get_downloads.lambda_handler
       Policies:
@@ -746,7 +746,7 @@ Outputs:
 
   UsersTableName:
     Description: Used by integration tests
-    Value: !Ref UserTable
+    Value: !Ref UsersTable
 
   WebDistribution:
     Description: Used by dispatch script
