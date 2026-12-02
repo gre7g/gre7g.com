@@ -304,6 +304,32 @@ Resources:
             Method: post
             ApiId: !Ref Api
 
+  DownloadsFunction:
+    Type: AWS::Serverless::Function
+    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
+    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-download
+      CodeUri: src/api
+      Handler: get_downloads.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref UsersTable
+      Environment:
+        Variables:
+          JWKS_URI: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}/.well-known/jwks.json"
+          CSRF_SECRET_KEY: !Ref CsrfSecretKey
+          USERS_TABLE: !Ref UsersTable
+      Layers:
+        - !Ref Lib
+      Events:
+        ApiEvent:
+          Type: HttpApi
+          Properties:
+            Path: /api/v1/download
+            Method: get
+            ApiId: !Ref Api
+
   DownloadFunction:
     Type: AWS::Serverless::Function
     DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]

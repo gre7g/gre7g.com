@@ -47,4 +47,4 @@ class TestGetOrder(BaseTestCase):
             assert "test.zip?" in signed
             order_dict["orders"][1]["products"][0]["downloads"]["test.zip"] = signed
 
-            assert response.json() == {"order": order_dict["orders"][1]}
+            assert result == {"order": order_dict["orders"][1]}

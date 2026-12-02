@@ -329,6 +329,49 @@ paths:
         "500":
           $ref: "#/components/responses/500-internal-server-error"
 
+  /api/v1/download:
+    get:
+      summary: Get list of purchased downloads
+      responses:
+        "200":
+          description: Successful fetch
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  digital_purchases:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        product_name:
+                          type: string
+                        product_image:
+                          type: string
+                        timestamp:
+                          type: string
+                        order_id:
+                          type: string
+                        downloads:
+                          type: array
+                          items:
+                            type: string
+                      additionalProperties: false
+                      required:
+                        - product_name
+                        - product_image
+                        - timestamp
+                        - order_id
+                        - downloads
+                additionalProperties: false
+                required:
+                  - digital_purchases
+        "403":
+          $ref: "#/components/responses/403-forbidden"
+        "500":
+          $ref: "#/components/responses/500-internal-server-error"
+
   /api/v1/download/{download_id}/{track_num}:
     get:
       summary: Download an audio track

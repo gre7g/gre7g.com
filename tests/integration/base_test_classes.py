@@ -11,7 +11,7 @@ import json
 import os
 
 from constants import UserId, ProductId, OrderId, Timestamp, Filename, AuditObj, CONSTANTS
-from database import Cart, Product, Order, User
+from database import Cart, Product, Order, User, DigitalPurchase
 from lib.local import integration_base
 
 
@@ -215,6 +215,35 @@ class BaseTestCase(integration_base.BaseTestCase):
         assert self.regular_user.user_id
         user = User(UserId(self.regular_user.user_id))
         user_dict = {"user_id": self.regular_user.user_id, "digital_purchases": []}
+        return user, user_dict
+
+    def user_with_digital_purchases(self):
+        assert self.regular_user.user_id
+        user = User(
+            UserId(self.regular_user.user_id),
+            [
+                DigitalPurchase("item1", "url1", "timestamp1", OrderId("order1_id"), ["download1a", "download1b"]),
+                DigitalPurchase("item2", "url2", "timestamp2", OrderId("order2_id"), ["download2a", "download2b"]),
+            ],
+        )
+        user_dict = {
+            "digital_purchases": [
+                {
+                    "product_name": "item1",
+                    "product_image": "url1",
+                    "timestamp": "timestamp1",
+                    "order_id": "order1_id",
+                    "downloads": ["download1a", "download1b"],
+                },
+                {
+                    "product_name": "item2",
+                    "product_image": "url2",
+                    "timestamp": "timestamp2",
+                    "order_id": "order2_id",
+                    "downloads": ["download2a", "download2b"],
+                },
+            ]
+        }
         return user, user_dict
 
     def get_all_audit_objects(self) -> dict[str, AuditObj]:
