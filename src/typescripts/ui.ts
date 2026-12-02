@@ -11,6 +11,14 @@ import { DropDown } from "./drop_down";
 // Constants:
 const SERIES_PATTERN = /[\d.]+/;
 
+interface Purchase {
+    product_name: string;
+    product_image: string;
+    timestamp: string;
+    order_id: string;
+    downloads: string[];
+}
+
 /**
  * Format a number as US dollars and put it in an element.
  *
@@ -675,6 +683,49 @@ class SubFile extends InertSection {
     }
 }
 
+class Downloads extends ListSection {
+    purchases: Purchase[] = [
+        {
+            // TODO: pull from api
+            product_name: "Nobody Left Behind - audiobook",
+            product_image: "/static/images/products/nobody-left-behind-1.jpg",
+            timestamp: "2026-12-02T11:38:00Z",
+            order_id: "order1_id",
+            downloads: ["nobody.zip", "streaming/nobody"],
+        },
+    ];
+
+    override async update() {
+        this.unordered_list.empty();
+        for (const purchase of this.purchases) {
+            const new_item = this.list_item.clone();
+            new_item.find("img").attr("src", purchase.product_image);
+            new_item.find("h2").text(purchase.product_name);
+            const link = new_item.find("a");
+            link.attr("href", `/user/order/${purchase.order_id}`);
+            const date = new Date(purchase.timestamp);
+            link.text(date.toLocaleDateString());
+
+            // Create buttons
+            let html = "";
+            for (const download of purchase.downloads) {
+                let type;
+                let text;
+                if (download.startsWith("streaming/")) {
+                    type = "stream";
+                    text = "Stream from Cloud";
+                } else {
+                    const type = download.split(".").pop();
+                    text = `Download .${type}`;
+                }
+                html += `<button class="${type}">${text}</button>`;
+            }
+            new_item.find("div").html(html);
+            this.unordered_list.append(new_item);
+        }
+    }
+}
+
 /**
  * All the page sections and the header controls.
  *
@@ -696,7 +747,7 @@ export class UI {
         cart: new CartUI($("#cart")),
         checkout: new CheckoutUI($("#checkout")),
         contact: new InertSection($("#contact")),
-        downloads: new InertSection($("#downloads")),
+        downloads: new Downloads($("#downloads")),
         look_inside: new SubFile($("#look-inside")),
         order: new OrderUI($("#order"), $("#order .downloads")),
         orders: new OrdersUI($("#orders"), $("#orders .products")),
