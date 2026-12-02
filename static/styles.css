@@ -970,6 +970,14 @@ main > article img {
     gap: 0.5rem;
 }
 
+#downloads > ul > li > div > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+}
+
 #downloads button.stream:not(:disabled) {
     border-color: var(--gold-deep);
     color: var(--ink);
@@ -1056,7 +1064,8 @@ main > article img {
     margin-top: 0.75rem;
 }
 
-button {
+button,
+#downloads > ul > li > div > a {
     min-height: 2.7rem;
     padding: 0.55rem 1rem;
     border: 1px solid var(--ink);
@@ -1071,7 +1080,8 @@ button {
         transform 140ms ease;
 }
 
-button:hover {
+button:hover,
+#downloads > ul > li > div > a:hover {
     transform: translateY(-1px);
     background: var(--blue-dark);
 }

@@ -39,8 +39,9 @@ class GetDownloads(LambdaBase):
             downloads: PresignedDict = {}
             downloads |= {Filename(download): None for download in purchase["downloads"]}
             self.sign_downloads(downloads)
+            purchase["downloads"] = downloads
 
-        return user.to_client_dict()
+        return user_dict
 
 
 lambda_handler = GetDownloads.lambda_handler()

@@ -16,7 +16,7 @@ interface Purchase {
     product_image: string;
     timestamp: string;
     order_id: string;
-    downloads: Record<string, string | null>[];
+    downloads: Record<string, string | null>;
 }
 
 /**
@@ -700,16 +700,12 @@ class Downloads extends ListSection {
             // Create buttons
             let html = "";
             for (const [download, url] of Object.entries(purchase.downloads)) {
-                let type;
-                let text;
                 if (download.startsWith("streaming/")) {
-                    type = "stream";
-                    text = "Stream from Cloud";
+                    html += `<button class="stream">Stream from Cloud</button>`;
                 } else {
                     const type = download.split(".").pop();
-                    text = `Download .${type}`;
+                    html += `<a href="${url}" download="${download}" class="${type}">Download .${type}</a>`;
                 }
-                html += `<button class="${type}">${text}</button>`;
             }
             new_item.find("div").html(html);
             this.unordered_list.append(new_item);
