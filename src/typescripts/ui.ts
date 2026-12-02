@@ -696,6 +696,7 @@ export class UI {
         cart: new CartUI($("#cart")),
         checkout: new CheckoutUI($("#checkout")),
         contact: new InertSection($("#contact")),
+        downloads: new InertSection($("#downloads")),
         look_inside: new SubFile($("#look-inside")),
         order: new OrderUI($("#order"), $("#order .downloads")),
         orders: new OrdersUI($("#orders"), $("#orders .products")),

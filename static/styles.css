@@ -425,11 +425,13 @@ main > form {
     box-shadow: var(--shadow);
 }
 
+/* By default, the cards are wide. To get a narrow card, add it to this "narrow override" list. */
 #ai,
 #about,
 #privacy,
 #sitemap,
 #contact,
+#downloads,
 #appearances,
 #edit-password,
 #order,
@@ -799,6 +801,7 @@ main > article img {
 #checkout ul,
 #orders > ul,
 #order > .available > ul,
+#downloads > ul,
 #thank-you > ul {
     margin: 0 0 1.25rem;
     padding: 0;
@@ -809,6 +812,7 @@ main > article img {
 #checkout > ul > li,
 #orders > ul > li,
 #order > .available > ul > li,
+#downloads > ul > li,
 #thank-you > ul > li {
     display: flex;
     flex-wrap: wrap;
@@ -926,6 +930,54 @@ main > article img {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0.3rem 1rem;
+}
+
+#downloads > ul > li {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 0.4rem 1rem;
+}
+
+#downloads > ul > li > img {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: 7rem;
+    height: 7rem;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 0.4rem;
+    box-shadow: 0 0.3rem 0.8rem rgb(56 45 37 / 25%);
+}
+
+#downloads > ul > li > h2,
+#downloads > ul > li > p,
+#downloads > ul > li > div {
+    grid-column: 2;
+    min-width: 0;
+}
+
+#downloads > ul > li > h2 {
+    margin: 0;
+}
+
+#downloads > ul > li > p {
+    margin: 0;
+}
+
+#downloads > ul > li > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+#downloads button.stream:not(:disabled) {
+    border-color: var(--gold-deep);
+    color: var(--ink);
+    background: var(--gold);
+}
+
+#downloads button.stream:not(:disabled):hover {
+    background: var(--gold-deep);
 }
 
 #order > .available > ul > li > a,

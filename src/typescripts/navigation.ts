@@ -126,6 +126,9 @@ export class Navigator {
             case "/user/cart":
                 G_PUBSUB.publish("ui.show_section", { section: "cart" });
                 break;
+            case "/user/downloads":
+                G_PUBSUB.publish("ui.show_section", { section: "downloads" });
+                break;
             case "/user/orders":
                 await G_PUBSUB.publish_async("orders.fetch", undefined);
                 G_PUBSUB.publish("ui.show_section", { section: "orders" });
