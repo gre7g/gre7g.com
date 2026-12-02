@@ -95,9 +95,14 @@ class PlaceOrder(LambdaBase):
             raise AuthException("User must login to purchase digital downloads")
 
         # Flat-rate shipping if anything physical is in the cart (same rule as calculate_shipping)
-        shipping_cost = CONSTANTS.PURCHASE.PHYSICAL_SHIPPING if mix in [ProductMix.ALL_PHYSICAL, ProductMix.MIX_OF_TYPES] else 0.00
+        shipping_cost = (
+            CONSTANTS.PURCHASE.PHYSICAL_SHIPPING if mix in [ProductMix.ALL_PHYSICAL, ProductMix.MIX_OF_TYPES] else 0.00
+        )
         total_cost = subtotal_cost + shipping_cost
-        breakdown = AmountBreakdown(Money(CONSTANTS.PURCHASE.CURRENCY, "%0.2f" % subtotal_cost), Money(CONSTANTS.PURCHASE.CURRENCY, "%0.2f" % shipping_cost))
+        breakdown = AmountBreakdown(
+            Money(CONSTANTS.PURCHASE.CURRENCY, "%0.2f" % subtotal_cost),
+            Money(CONSTANTS.PURCHASE.CURRENCY, "%0.2f" % shipping_cost),
+        )
 
         # A single purchase unit. Its reference_id is a fresh UUID that becomes our order_id when confirm_order reads it
         # back from PayPal's capture response.
@@ -105,7 +110,9 @@ class PlaceOrder(LambdaBase):
             CheckoutPaymentIntent.CAPTURE,
             [
                 PurchaseUnitRequest(
-                    AmountWithBreakdown(CONSTANTS.PURCHASE.CURRENCY, "%0.2f" % total_cost, breakdown), str(uuid1()), items=item_list
+                    AmountWithBreakdown(CONSTANTS.PURCHASE.CURRENCY, "%0.2f" % total_cost, breakdown),
+                    str(uuid1()),
+                    items=item_list,
                 )
             ],
         )

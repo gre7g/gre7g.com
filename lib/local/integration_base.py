@@ -24,9 +24,18 @@ from lib.local.web_server import WebBrowser
 LOG = logging.getLogger(__name__)
 STACK_NAME = os.environ[CONSTANTS.ENV_VAR_NAMES.STACK_NAME]
 TEMPLATE_YAML = CONSTANTS.PATHS.TEMPLATE
-SKIP_LOCAL = skipIf(os.getenv(CONSTANTS.ENV_VAR_NAMES.STACK_NAME) == CONSTANTS.DIST.RUN_LOCALLY, "Local simulation doesn't support this test")
-NO_CLOUD = skipIf(os.getenv(CONSTANTS.ENV_VAR_NAMES.STACK_NAME) not in [CONSTANTS.DIST.RUN_BRIEF, CONSTANTS.DIST.RUN_LOCALLY], "Cloud simulation doesn't support this test")
-CLOUD_ONLY = skipIf(os.getenv(CONSTANTS.ENV_VAR_NAMES.STACK_NAME) in [CONSTANTS.DIST.RUN_BRIEF, CONSTANTS.DIST.RUN_LOCALLY], "Only cloud simulation supports this test")
+SKIP_LOCAL = skipIf(
+    os.getenv(CONSTANTS.ENV_VAR_NAMES.STACK_NAME) == CONSTANTS.DIST.RUN_LOCALLY,
+    "Local simulation doesn't support this test",
+)
+NO_CLOUD = skipIf(
+    os.getenv(CONSTANTS.ENV_VAR_NAMES.STACK_NAME) not in [CONSTANTS.DIST.RUN_BRIEF, CONSTANTS.DIST.RUN_LOCALLY],
+    "Cloud simulation doesn't support this test",
+)
+CLOUD_ONLY = skipIf(
+    os.getenv(CONSTANTS.ENV_VAR_NAMES.STACK_NAME) in [CONSTANTS.DIST.RUN_BRIEF, CONSTANTS.DIST.RUN_LOCALLY],
+    "Only cloud simulation supports this test",
+)
 
 logging.basicConfig(level=logging.INFO)
 for mouthy_log in CONSTANTS.TESTING.MOUTHY_LOGS:

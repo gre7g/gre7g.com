@@ -483,7 +483,10 @@ PRODUCTS = [
         -1,
         16.11,
         ["/static/images/products/nobody-left-behind-4.jpg"],
-        {Filename("KC3.5NobodyLeftBehind.zip"): None, Filename(f"{CONSTANTS.PATHS.STREAMING}/nobody-left-behind"): None},
+        {
+            Filename("KC3.5NobodyLeftBehind.zip"): None,
+            Filename(f"{CONSTANTS.PATHS.STREAMING}/nobody-left-behind"): None,
+        },
         "audiobook",
         parent_id=ProductId("kc3.5"),
         in_this_series=[
@@ -702,7 +705,10 @@ PRODUCTS = [
         -1,
         23.39,
         ["/static/images/products/executioners-gambit-1.jpg"],
-        {Filename("TM2ExecutionersGambit.zip"): None, Filename(f"{CONSTANTS.PATHS.STREAMING}/executioners-gambit"): None},
+        {
+            Filename("TM2ExecutionersGambit.zip"): None,
+            Filename(f"{CONSTANTS.PATHS.STREAMING}/executioners-gambit"): None,
+        },
         "audiobook",
         parent_id=ProductId("tm2"),
         in_this_series=[ProductId("tm1-audiobook"), ProductId("tm2-audiobook")],
@@ -906,7 +912,10 @@ PRODUCTS = [
         -1,
         27.77,
         ["/static/images/products/tales-of-hayven-celestia-1-1.jpg"],
-        {Filename("TalesOfHayvenCelestia1.zip"): None, Filename(f"{CONSTANTS.PATHS.STREAMING}/tales-of-hayven-celestia-1"): None},
+        {
+            Filename("TalesOfHayvenCelestia1.zip"): None,
+            Filename(f"{CONSTANTS.PATHS.STREAMING}/tales-of-hayven-celestia-1"): None,
+        },
         "audiobook",
         parent_id=ProductId("tohc1"),
         look_inside="tales-of-hayven-celestia-1-sample",

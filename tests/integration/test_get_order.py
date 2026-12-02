@@ -43,7 +43,7 @@ class TestGetOrder(BaseTestCase):
             # Should be signed now. The URL contents vary (the simulation returns a fixed fake URL, the cloud a real
             # presigned one), so just check that it looks like a URL and then fold it into the expected result.
             signed = result["order"]["products"][0]["downloads"]["test.zip"]
-            assert signed.startswith("https://") or signed.startswith("/cold-storage/")
+            assert signed.startswith("https://") or signed.startswith("/downloads/")
             assert "test.zip?" in signed
             order_dict["orders"][1]["products"][0]["downloads"]["test.zip"] = signed
 

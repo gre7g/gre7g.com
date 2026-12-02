@@ -122,7 +122,7 @@ class TestConfirmOrder(BaseTestCase):
                                 "child_ids": [],
                                 "cost_per": 15.99,
                                 "description": "cc",
-                                "downloads": {"test.zip": "/cold-storage/test.zip?auth_id=1234567890"},
+                                "downloads": {"test.zip": "/downloads/test.zip?auth_id=1234567890"},
                                 "images": ["test.jpg"],
                                 "in_this_series": [],
                                 "listing_path": "books/small-world",

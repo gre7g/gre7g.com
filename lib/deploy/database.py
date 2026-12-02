@@ -21,7 +21,6 @@ from uuid import uuid1
 
 from constants import CONSTANTS, ProductId, Filename, PresignedUrl, UserId, Timestamp, OrderId, ProductStatus
 
-
 # Constants:
 # Use the Powertools structured logger when running inside Lambda, plain stdlib logging otherwise (tests, local runs).
 LOG = Logger(__name__) if os.getenv(CONSTANTS.ENV_VAR_NAMES.AWS_FUNC) else logging.getLogger(__name__)
@@ -191,7 +190,10 @@ class Product(Upgradeable):
     def to_dict(self) -> dict[str, Any]:
         """Convert the object to a dict in its DynamoDB storage form"""
         # Same as the client form, except the float price is replaced with a Decimal (boto3 rejects floats).
-        return self.to_client_dict() | {"cost_per": currency(self.cost_per), "version": CONSTANTS.DATABASE.TABLE_VERSION}
+        return self.to_client_dict() | {
+            "cost_per": currency(self.cost_per),
+            "version": CONSTANTS.DATABASE.TABLE_VERSION,
+        }
 
     def to_key(self) -> dict[str, Any]:
         """Return the table key as a dict"""

@@ -213,3 +213,8 @@ class CONSTANTS:
         # Minimum Lambda timeouts (seconds) for functions that talk to slow external services
         EMAIL_TIMEOUT = 30
         S3_TIMEOUT = 30
+
+    class USER_STATUS:
+        LOGGED_IN = "logged_in"
+        MAY_LOG_IN = "may_log_in"
+        MUST_LOG_IN = "must_log_in"

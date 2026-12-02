@@ -49,13 +49,18 @@ class CalculateShipping(LambdaBase):
         # on data they cannot modify.
 
         # Shipping is a flat rate charged once if anything in the cart is a physical item; digital-only carts ship free
-        shipping_cost = CONSTANTS.PURCHASE.PHYSICAL_SHIPPING if mix in [ProductMix.ALL_PHYSICAL, ProductMix.MIX_OF_TYPES] else 0.00
+        shipping_cost = (
+            CONSTANTS.PURCHASE.PHYSICAL_SHIPPING if mix in [ProductMix.ALL_PHYSICAL, ProductMix.MIX_OF_TYPES] else 0.00
+        )
         if self.user_id:
-            user_status = "logged_in"
+            user_status = CONSTANTS.USER_STATUS.LOGGED_IN
         else:
             # Digital downloads are tied to an account (so they can be re-downloaded from the order history), so a
             # guest must log in if the cart contains any. Physical-only carts may be bought as a guest.
-            user_status = "must_log_in" if mix in [ProductMix.ALL_DIGITAL, ProductMix.MIX_OF_TYPES] else "may_log_in"
+            if mix in [ProductMix.ALL_DIGITAL, ProductMix.MIX_OF_TYPES]:
+                user_status = CONSTANTS.USER_STATUS.MUST_LOG_IN
+            else:
+                user_status = CONSTANTS.USER_STATUS.MAY_LOG_IN
 
         return {"shipping_cost": shipping_cost, "user_status": user_status}
 

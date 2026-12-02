@@ -252,7 +252,9 @@ class BaseTestCase(integration_base.BaseTestCase):
     def delete_audit_objects(self, objects: dict[str, AuditObj]) -> None:
         """Delete the given audit log objects so later tests start from a clean log"""
         # NEVER CLEAR THE PRODUCTION AUDIT LOG!
-        stack_name = os.getenv(CONSTANTS.ENV_VAR_NAMES.STACK_NAME, f"{CONSTANTS.DIST.GRE7G_COM}-{CONSTANTS.DIST.PRODUCTION}")
+        stack_name = os.getenv(
+            CONSTANTS.ENV_VAR_NAMES.STACK_NAME, f"{CONSTANTS.DIST.GRE7G_COM}-{CONSTANTS.DIST.PRODUCTION}"
+        )
         if stack_name.endswith(f"-{CONSTANTS.DIST.PRODUCTION}"):
             raise Exception("Cannot clear the production audit log")
 
