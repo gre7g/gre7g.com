@@ -699,8 +699,10 @@ class Downloads extends ListSection {
 
             // Create buttons
             let html = "";
+            let stream: string = "";
             for (const [download, url] of Object.entries(purchase.downloads)) {
                 if (download.startsWith("streaming/")) {
+                    stream = download.split("/").pop() ?? "";
                     html += `<button class="stream">Stream from Cloud</button>`;
                 } else {
                     const type = download.split(".").pop();
@@ -708,6 +710,11 @@ class Downloads extends ListSection {
                 }
             }
             new_item.find("div").html(html);
+            if (stream) {
+                new_item.find("button").on("click", () => {
+                    G_PUBSUB.publish("player.play", { book: purchase.product_name, path: stream });
+                });
+            }
             this.unordered_list.append(new_item);
         }
     }
