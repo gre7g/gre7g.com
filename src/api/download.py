@@ -13,7 +13,7 @@ import logging
 import os
 from typing import Any
 
-from constants import CONSTANTS, PresignedUrl, Filename
+from constants import CONSTANTS, PresignedDict, Filename
 from lambda_base import LambdaBase
 
 # Constants:
@@ -59,7 +59,7 @@ class GetDownload(LambdaBase):
 
         # Sign the image and requested track
         track = keys[track_num]
-        signed: dict[Filename, PresignedUrl | None] = {image: None, track: None}
+        signed: PresignedDict = {image: None, track: None}
         self.sign_downloads(signed)
 
         # Convert the keys into filenames

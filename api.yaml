@@ -354,9 +354,10 @@ paths:
                         order_id:
                           type: string
                         downloads:
-                          type: array
-                          items:
+                          type: object
+                          additionalProperties:
                             type: string
+                            nullable: true
                       additionalProperties: false
                       required:
                         - product_name

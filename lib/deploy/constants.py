@@ -13,6 +13,7 @@ Filename = NewType("Filename", str)
 GroupId = NewType("GroupId", str)
 OrderId = NewType("OrderId", str)
 PresignedUrl = NewType("PresignedUrl", str)
+PresignedDict = dict[Filename, PresignedUrl | None]
 ResourceName = NewType("ResourceName", str)
 PolicyName = NewType("PolicyName", str)
 ProductId = NewType("ProductId", str)

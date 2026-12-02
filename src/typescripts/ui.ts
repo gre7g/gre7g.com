@@ -16,7 +16,7 @@ interface Purchase {
     product_image: string;
     timestamp: string;
     order_id: string;
-    downloads: string[];
+    downloads: Record<string, string | null>[];
 }
 
 /**
@@ -699,7 +699,7 @@ class Downloads extends ListSection {
 
             // Create buttons
             let html = "";
-            for (const download of purchase.downloads) {
+            for (const [download, url] of Object.entries(purchase.downloads)) {
                 let type;
                 let text;
                 if (download.startsWith("streaming/")) {

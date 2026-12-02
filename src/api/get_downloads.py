@@ -12,7 +12,7 @@ import logging
 import os
 from typing import Any
 
-from constants import CONSTANTS, AuthenticationRequired
+from constants import CONSTANTS, AuthenticationRequired, Filename, PresignedDict
 from database import User
 from lambda_base import LambdaBase
 
@@ -26,14 +26,19 @@ class GetDownloads(LambdaBase):
     AUTH_REQUIRED = AuthenticationRequired.USER
 
     def handler(self, event: dict[str, Any], context: LambdaContext) -> dict[str, Any]:
-        """Get list of purchased downloads
-
-        Raises TODO."""
+        """Get list of purchased downloads"""
 
         assert self.user_id
         assert self.users_table
 
         user = User.get(self.users_table, self.user_id)
+        user_dict = user.to_client_dict()
+
+        # Sign downloads
+        for purchase in user_dict["digital_purchases"]:
+            downloads: PresignedDict = {}
+            downloads |= {Filename(download): None for download in purchase["downloads"]}
+            self.sign_downloads(downloads)
 
         return user.to_client_dict()
 

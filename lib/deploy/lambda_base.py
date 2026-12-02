@@ -43,8 +43,7 @@ from constants import (
     ProductMix,
     AuditLogEvent,
     UserId,
-    PresignedUrl,
-    Filename,
+    PresignedDict,
 )
 from database import Product
 
@@ -368,7 +367,7 @@ class LambdaBase(ABC):
         return paypal.orders
 
     @staticmethod
-    def sign_downloads(downloads: dict[Filename, PresignedUrl | None]) -> None:
+    def sign_downloads(downloads: PresignedDict) -> None:
         """Attach signed URLs to an order
 
         Replaces each download entry (keyed by S3 key) in place with a presigned GET URL valid for "AUTH_WINDOW"
@@ -376,11 +375,12 @@ class LambdaBase(ABC):
         not checked. The order should not be saved back to the table afterward!
         """
         for filename in downloads:
-            downloads[filename] = boto3.client("s3").generate_presigned_url(
-                "get_object",
-                Params={"Bucket": CONSTANTS.DOWNLOAD.BUCKET, "Key": filename},
-                ExpiresIn=CONSTANTS.DOWNLOAD.AUTH_WINDOW,
-            )
+            if not filename.startswith(f"{CONSTANTS.PATHS.STREAMING}/"):
+                downloads[filename] = boto3.client("s3").generate_presigned_url(
+                    "get_object",
+                    Params={"Bucket": CONSTANTS.DOWNLOAD.BUCKET, "Key": filename},
+                    ExpiresIn=CONSTANTS.DOWNLOAD.AUTH_WINDOW,
+                )
 
     def get_email_by_sub(self) -> str | None:
         """Look up the logged-in user's e-mail address in the Cognito user pool ("USER_POOL")

@@ -19,7 +19,7 @@ from types_boto3_dynamodb.service_resource import Table as DynamoDBTable
 from typing import Any, Self
 from uuid import uuid1
 
-from constants import CONSTANTS, ProductId, Filename, PresignedUrl, UserId, Timestamp, OrderId, ProductStatus
+from constants import CONSTANTS, ProductId, UserId, Timestamp, OrderId, ProductStatus, PresignedDict
 
 # Constants:
 # Use the Powertools structured logger when running inside Lambda, plain stdlib logging otherwise (tests, local runs).
@@ -94,7 +94,7 @@ class Product(Upgradeable):
     cost_per: float = 0.00
     images: list[str] = field(default_factory=list)
     # S3 keys of downloadable files. Values are None until LambdaBase.sign_downloads() fills in short-lived URLs.
-    downloads: dict[Filename, PresignedUrl | None] = field(default_factory=dict)
+    downloads: PresignedDict = field(default_factory=dict)
     media: str = ""  # e.g. "paperback" or "jewelry" (physical, see LambdaBase.physical_item) vs. digital formats
     status: ProductStatus = ProductStatus.AVAILABLE
     # Optional parent/child links between related product rows

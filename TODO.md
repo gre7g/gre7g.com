@@ -25,6 +25,7 @@ Moderate Urgency
 - [ ] When the user adds an order, do we reload? Is the list resorted?
 - [ ] The JWT signing keys are fetched again on every request.
 - [ ] would be nice if test_requirements also errored if we provide an unneeded resource to a function
+- [ ] On the order page, replace the coming soon with a link
 
 Basic Features
 --------------
