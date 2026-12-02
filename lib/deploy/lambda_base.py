@@ -33,9 +33,20 @@ from time import time
 from types_boto3_dynamodb.service_resource import Table as DynamoDBTable
 from typing import Any, Callable
 
-from audit_log import AuditLogEvent, audit_log
-from constants import CONSTANTS, AuthenticationRequired, CSRFException, AuthException, OutOfStockException, ProductMix
-from database import UserId, Product, PresignedUrl, Filename
+from audit_log import audit_log
+from constants import (
+    CONSTANTS,
+    AuthenticationRequired,
+    CSRFException,
+    AuthException,
+    OutOfStockException,
+    ProductMix,
+    AuditLogEvent,
+    UserId,
+    PresignedUrl,
+    Filename,
+)
+from database import Product
 
 # Constants:
 # Use the Powertools structured logger when running inside Lambda, plain stdlib logging otherwise (tests, local runs).

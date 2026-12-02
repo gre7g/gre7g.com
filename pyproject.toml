@@ -2,21 +2,22 @@
 line-length = 120
 
 [tool.coverage.run]
-source = ["."]
 omit = [
     "*/tests/*",
     "*/lib/local/*",
 ]
+source = ["."]
 
 [tool.mypy]
-exclude = ["boto3_hack", "integration_base"]
 disallow_untyped_defs = true
-mypy_path = "lib/deploy"
+exclude = ["boto3_hack", "integration_base"]
 explicit_package_bases = true
+implicit_reexport = false
+mypy_path = "lib/deploy"
 
 [[tool.mypy.overrides]]
-module = "paypalserversdk.*"
 ignore_missing_imports = true
+module = "paypalserversdk.*"
 
 [tool.pytest.ini_options]
 addopts = ["--tb=short"]

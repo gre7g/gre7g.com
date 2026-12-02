@@ -13,9 +13,9 @@ import logging
 import os
 from typing import Any
 
-from constants import CONSTANTS
+from constants import CONSTANTS, ProductMix
 from database import Cart
-from lambda_base import LambdaBase, ProductMix
+from lambda_base import LambdaBase
 
 # Constants:
 LOG = Logger(__name__) if os.getenv(CONSTANTS.ENV_VAR_NAMES.AWS_FUNC) else logging.getLogger(__name__)

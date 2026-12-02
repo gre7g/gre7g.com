@@ -48,10 +48,10 @@ Low Urgency
 - [ ] get_orders and get_products read only one page of DynamoDB results.
 - [ ] I refactored out environment variable names but I could just refactor out the values. This will require changing
       where they get set in testing, but it could be cleaner.
-- [ ] Refactor out constants, enums, errors, and types into a single file
 
 Old and Completed
 -----------------
+- [X] Refactor out constants, enums, errors, and types into a single file
 - [X] Save digital purchases to a database table for easy access
 - [X] Closing player should stop play
 - [X] Player needs a close button

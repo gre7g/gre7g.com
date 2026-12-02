@@ -13,8 +13,7 @@ import logging
 import os
 from typing import Any
 
-from audit_log import AuditLogEvent
-from constants import CONSTANTS
+from constants import CONSTANTS, AuditLogEvent
 from lambda_base import LambdaBase
 
 # Constants:

@@ -19,10 +19,10 @@ from paypalserversdk.models.item_category import ItemCategory
 from typing import Any
 from uuid import uuid1
 
-from constants import CONSTANTS
-from database import Order, Product, UserId, OrderId, User, DigitalPurchase
+from constants import CONSTANTS, AuthenticationRequired, AuditLogEvent, UserId, OrderId
+from database import Order, Product, User, DigitalPurchase
 from gmail import send_email_home
-from lambda_base import LambdaBase, AuthenticationRequired, AuditLogEvent
+from lambda_base import LambdaBase
 
 # Constants:
 LOG = Logger(__name__) if os.getenv(CONSTANTS.ENV_VAR_NAMES.AWS_FUNC) else logging.getLogger(__name__)

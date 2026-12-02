@@ -25,10 +25,9 @@ from paypalserversdk.models.order_request import OrderRequest
 from typing import Any
 from uuid import uuid1
 
-from audit_log import AuditLogEvent
-from constants import CONSTANTS
+from constants import CONSTANTS, AuthenticationRequired, ProductMix, AuthException, OutOfStockException, AuditLogEvent
 from database import Cart, Product
-from lambda_base import LambdaBase, AuthenticationRequired, ProductMix, AuthException, OutOfStockException
+from lambda_base import LambdaBase
 
 # Constants:
 LOG = Logger(__name__) if os.getenv(CONSTANTS.ENV_VAR_NAMES.AWS_FUNC) else logging.getLogger(__name__)

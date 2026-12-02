@@ -12,9 +12,9 @@ import logging
 import os
 from typing import Any
 
-from constants import CONSTANTS
+from constants import CONSTANTS, AuthenticationRequired
 from database import Order
-from lambda_base import LambdaBase, AuthenticationRequired
+from lambda_base import LambdaBase
 
 # Constants:
 LOG = Logger(__name__) if os.getenv(CONSTANTS.ENV_VAR_NAMES.AWS_FUNC) else logging.getLogger(__name__)

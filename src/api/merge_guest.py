@@ -13,10 +13,9 @@ import logging
 import os
 from typing import Any
 
-from audit_log import AuditLogEvent
-from constants import CONSTANTS
+from constants import CONSTANTS, AuthenticationRequired, AuditLogEvent
 from database import Cart
-from lambda_base import LambdaBase, AuthenticationRequired
+from lambda_base import LambdaBase
 
 # Constants:
 LOG = Logger(__name__) if os.getenv(CONSTANTS.ENV_VAR_NAMES.AWS_FUNC) else logging.getLogger(__name__)
