@@ -242,8 +242,8 @@ class BaseTestCase(integration_base.BaseTestCase):
                     "timestamp": "timestamp1",
                     "order_id": "order1_id",
                     "downloads": {
-                        "download1a.epub": "/downloads/download1a.epub?auth_id=1234567890",
-                        "download1b.mobi": "/downloads/download1b.mobi?auth_id=1234567890",
+                        "download1a.epub": "download1a.epub",
+                        "download1b.mobi": "download1b.mobi",
                     },
                 },
                 {
@@ -252,13 +252,32 @@ class BaseTestCase(integration_base.BaseTestCase):
                     "timestamp": "timestamp2",
                     "order_id": "order2_id",
                     "downloads": {
-                        "download2a.zip": "/downloads/download2a.zip?auth_id=1234567890",
-                        "streaming/nobody-left-behind": None,
+                        "download2a.zip": "download2a.zip",
                     },
                 },
             ]
         }
         return user, user_dict
+
+    @staticmethod
+    def compare_purchases(actual: dict, expected: dict):
+        """Compare dictionaries with digital purchases in them. Precise contents are unpredictable."""
+        assert len(actual) == 1
+        assert len(actual["digital_purchases"]) == len(expected["digital_purchases"])
+        for index in range(len(actual["digital_purchases"])):
+            actual_purchase = actual["digital_purchases"][index]
+            expected_purchase = expected["digital_purchases"][index]
+            assert len(actual_purchase) == len(expected_purchase)
+            for key in actual_purchase:
+                if key == "downloads":
+                    for download in expected_purchase["downloads"]:
+                        if expected_purchase["downloads"][download] is None:
+                            assert actual_purchase["downloads"][download] is None
+                        else:
+                            assert "?" in actual_purchase["downloads"][download]
+                            assert expected_purchase["downloads"][download] in actual_purchase["downloads"][download]
+                else:
+                    assert actual_purchase[key] == expected_purchase[key]
 
     def get_all_audit_objects(self) -> dict[str, AuditObj]:
         """

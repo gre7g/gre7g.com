@@ -71,7 +71,7 @@ class GetDownload(LambdaBase):
             book = None
 
         # Get a list of keys (a single list call; assumes fewer than 1000 objects so no pagination is needed)
-        prefix = f"{CONSTANTS.PATHS.STREAMING}/{download_id}"
+        prefix = f"{CONSTANTS.PATHS.STREAMING}/{download_id}/"
         response = boto3.client("s3").list_objects_v2(Bucket=CONSTANTS.DOWNLOAD.BUCKET, Prefix=prefix)
 
         # Extract the image and track keys

@@ -375,12 +375,11 @@ class LambdaBase(ABC):
         not checked. The order should not be saved back to the table afterward!
         """
         for filename in downloads:
-            if not filename.startswith(f"{CONSTANTS.PATHS.STREAMING}/"):
-                downloads[filename] = boto3.client("s3").generate_presigned_url(
-                    "get_object",
-                    Params={"Bucket": CONSTANTS.DOWNLOAD.BUCKET, "Key": filename},
-                    ExpiresIn=CONSTANTS.DOWNLOAD.AUTH_WINDOW,
-                )
+            downloads[filename] = boto3.client("s3").generate_presigned_url(
+                "get_object",
+                Params={"Bucket": CONSTANTS.DOWNLOAD.BUCKET, "Key": filename},
+                ExpiresIn=CONSTANTS.DOWNLOAD.AUTH_WINDOW,
+            )
 
     def get_email_by_sub(self) -> str | None:
         """Look up the logged-in user's e-mail address in the Cognito user pool ("USER_POOL")

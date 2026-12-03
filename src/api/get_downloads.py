@@ -37,7 +37,9 @@ class GetDownloads(LambdaBase):
         # Sign downloads
         for purchase in user_dict["digital_purchases"]:
             downloads: PresignedDict = {}
-            downloads |= {Filename(download): None for download in purchase["downloads"]}
+            downloads |= {
+                key: None for key in purchase["downloads"] if not key.startswith(f"{CONSTANTS.PATHS.STREAMING}/")
+            }
             self.sign_downloads(downloads)
             purchase["downloads"] = downloads
 

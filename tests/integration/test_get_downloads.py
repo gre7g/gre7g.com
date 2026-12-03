@@ -27,4 +27,4 @@ class TestGetDownloads(BaseTestCase):
                 auth_user=self.regular_user,
             )
             assert response.status_code == HTTPStatus.OK
-            assert response.json() == user_dict
+            self.compare_purchases(response.json(), user_dict)

@@ -20,6 +20,6 @@ ignore_missing_imports = true
 module = "paypalserversdk.*"
 
 [tool.pytest.ini_options]
-addopts = ["--tb=short"]
+addopts = ["--tb=short", "-vv"]
 log_cli = true
 log_cli_level = "DEBUG"

@@ -9,7 +9,7 @@ from .base_test_classes import BaseTestCase
 LOG = logging.getLogger(__name__)
 
 
-class TestGetDownload(BaseTestCase):
+class TestDownload(BaseTestCase):
     """Test fetching an order"""
 
     def test_sample(self) -> None:
