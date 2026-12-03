@@ -20,7 +20,8 @@ class TestGetDownload(BaseTestCase):
         assert response.status_code == HTTPStatus.OK
         result = response.json()
 
-        assert len(result) == 3
+        assert len(result) == 4
+        assert result["book"] == "Nobody Left Behind"
         assert result["filenames"] == ["Nobody Left Behind - Audio Sample v2.mp3"]
         assert "nobody.jpg?" in result["image"]
         assert "Nobody%20Left%20Behind%20-%20Audio%20Sample%20v2.mp3" in result["track"]

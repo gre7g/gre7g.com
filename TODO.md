@@ -10,10 +10,6 @@ High Urgency
   - [X] Order transfer
   - [ ] Configure domain
   - [ ] Modify deployment to handle production
-- [X] Digital purchases page which connects to streaming control
-- [X] Add access control to download
-- [X] Track control
-- [X] Saving where we left off on streaming
 
 Moderate Urgency
 ----------------
@@ -55,6 +51,10 @@ Low Urgency
 
 Old and Completed
 -----------------
+- [X] Digital purchases page which connects to streaming control
+- [X] Add access control to download
+- [X] Track control
+- [X] Saving where we left off on streaming
 - [X] Refactor out constants, enums, errors, and types into a single file
 - [X] Save digital purchases to a database table for easy access
 - [X] Closing player should stop play

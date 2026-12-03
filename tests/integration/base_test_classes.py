@@ -233,14 +233,20 @@ class BaseTestCase(integration_base.BaseTestCase):
                     "product_image": "url1",
                     "timestamp": "timestamp1",
                     "order_id": "order1_id",
-                    "downloads": ["download1a", "download1b"],
+                    "downloads": {
+                        "download1a": "/downloads/download1a?auth_id=1234567890",
+                        "download1b": "/downloads/download1b?auth_id=1234567890",
+                    },
                 },
                 {
                     "product_name": "item2",
                     "product_image": "url2",
                     "timestamp": "timestamp2",
                     "order_id": "order2_id",
-                    "downloads": ["download2a", "download2b"],
+                    "downloads": {
+                        "download2a": "/downloads/download2a?auth_id=1234567890",
+                        "download2b": "/downloads/download2b?auth_id=1234567890",
+                    },
                 },
             ]
         }
