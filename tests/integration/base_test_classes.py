@@ -222,8 +222,16 @@ class BaseTestCase(integration_base.BaseTestCase):
         user = User(
             UserId(self.regular_user.user_id),
             [
-                DigitalPurchase("item1", "url1", "timestamp1", OrderId("order1_id"), ["download1a", "download1b"]),
-                DigitalPurchase("item2", "url2", "timestamp2", OrderId("order2_id"), ["download2a", "download2b"]),
+                DigitalPurchase(
+                    "item1", "url1", "timestamp1", OrderId("order1_id"), ["download1a.epub", "download1b.mobi"]
+                ),
+                DigitalPurchase(
+                    "item2 - audiobook",
+                    "url2",
+                    "timestamp2",
+                    OrderId("order2_id"),
+                    ["download2a.zip", "streaming/nobody-left-behind"],
+                ),
             ],
         )
         user_dict = {
@@ -234,18 +242,18 @@ class BaseTestCase(integration_base.BaseTestCase):
                     "timestamp": "timestamp1",
                     "order_id": "order1_id",
                     "downloads": {
-                        "download1a": "/downloads/download1a?auth_id=1234567890",
-                        "download1b": "/downloads/download1b?auth_id=1234567890",
+                        "download1a.epub": "/downloads/download1a.epub?auth_id=1234567890",
+                        "download1b.mobi": "/downloads/download1b.mobi?auth_id=1234567890",
                     },
                 },
                 {
-                    "product_name": "item2",
+                    "product_name": "item2 - audiobook",
                     "product_image": "url2",
                     "timestamp": "timestamp2",
                     "order_id": "order2_id",
                     "downloads": {
-                        "download2a": "/downloads/download2a?auth_id=1234567890",
-                        "download2b": "/downloads/download2b?auth_id=1234567890",
+                        "download2a.zip": "/downloads/download2a.zip?auth_id=1234567890",
+                        "streaming/nobody-left-behind": None,
                     },
                 },
             ]

@@ -40,7 +40,7 @@ class GetDownload(LambdaBase):
             raise PermissionError()
 
         user = User.get(self.users_table, self.user_id)
-        path = download_id if "." in download_id else f"streaming/{download_id}"
+        path = f"streaming/{download_id}"
         for purchase in user.digital_purchases:
             if path in purchase.downloads:
                 return purchase
