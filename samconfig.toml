@@ -5,7 +5,7 @@ stack_name = "gre7g-com-gre7g"
 resolve_s3 = true
 s3_prefix = "gre7g-com-gre7g"
 capabilities = "CAPABILITY_IAM"
-disable_rollback = true
+disable_rollback = false
 parameter_overrides = "EnableDeletionProtection=\"false\""
 image_repositories = []
 

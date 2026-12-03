@@ -147,7 +147,7 @@ class Dispatch:
     coverage: str | None = which("coverage")
 
     name_set: str = ""  # Current dev name e.g. "gre7g"
-    stack_name: str = ""  # Current stack name e.g. "gre7g-com-gre7g" or "gre7g-com-PROD"
+    stack_name: str = ""  # Current stack name e.g. "gre7g-com-gre7g" or "gre7g-com-prod"
     git_describe: str = ""
     hash_str: str = ""
     stdout: Mock = field(default_factory=Mock)
@@ -173,7 +173,7 @@ class Dispatch:
     def set_stack_name(self, prod: bool = False) -> None:
         """Set the stack name"""
         if prod:
-            self.name_set = "PROD"
+            self.name_set = CONSTANTS.DIST.PRODUCTION
         else:
             self.name_set = self.save_state.get("dev-stack", {}).get("name-set")
             assert self.name_set, "set stack name first"
@@ -297,7 +297,7 @@ class Dispatch:
             "PaypalSandbox": str(not production),
             "PaypalClientId": client_id,
             "PaypalClientSecret": client_secret,
-            "EnableDeletionProtection": str(self.name_set == "PROD").lower(),
+            "EnableDeletionProtection": str(self.name_set == CONSTANTS.DIST.PRODUCTION).lower(),
             "GmailAppPassword": os.getenv("GMAIL_APP_PASSWORD"),
             "GmailServer": "://gmail.com",
             "Vacation": self.vacation,
@@ -446,7 +446,7 @@ class Dispatch:
         """Set a random password for the regular user and print to screen"""
         outputs = dest_dict["outputs"]
         user = CognitoUser(outputs["user_pool"], outputs["user_pool_client"], USER_EMAIL)
-        user.set_password()
+        user.create_user()
         print(f"Website: {outputs['website_url']}")
         print(f"User: {USER_EMAIL}")
         print(f"Password: {user.password}")
@@ -530,6 +530,7 @@ class Dispatch:
                 compile_ts()
                 self.set_hash()
                 audit_log.info("dispatch %r on hash %s", self.args, self.hash_str)
+                self.set_stack_name(True)
                 dev_name = self.save_state.get("dev-stack", {}).get("name-set")
                 dev_stack = self.save_state.get("dev-stack", {}).get("recent", {}).get(dev_name, {})
                 assert self.hash_str == dev_stack.get("hash"), "deploy to dev before deploying to production"

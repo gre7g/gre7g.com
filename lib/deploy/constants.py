@@ -104,7 +104,7 @@ class CONSTANTS:
         GRE7G_COM = "gre7g-com"
         RUN_LOCALLY = "LOCAL"
         RUN_BRIEF = "BRIEF"
-        PRODUCTION = "PROD"
+        PRODUCTION = "prod"
 
     class DOWNLOAD:
         AUTH_WINDOW = 3600  # 1 hour authentication to download the files
