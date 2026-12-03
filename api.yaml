@@ -395,6 +395,9 @@ paths:
               schema:
                 type: object
                 properties:
+                  book:
+                    type: string
+                    nullable: true
                   filenames:
                     type: array
                     items:
@@ -405,9 +408,12 @@ paths:
                     type: string
                 additionalProperties: false
                 required:
+                  - book
                   - filenames
                   - image
                   - track
+        "403":
+          $ref: "#/components/responses/403-forbidden"
         "500":
           $ref: "#/components/responses/500-internal-server-error"
 

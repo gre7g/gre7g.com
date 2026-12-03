@@ -8,7 +8,9 @@ const STREAMING_KEY = "streaming";
 /**
  * Response from /api/v1/download/{book}/{track}
  */
-interface Download {
+export interface Download {
+    // Name of the book
+    book: string | null;
     // All filenames in the book
     filenames: string[];
     // Image to display
@@ -65,6 +67,9 @@ export class Player {
         });
         $("#play-close").on("click", () => {
             this.close();
+        });
+        $("#chapter-index").on("click", async () => {
+            G_PUBSUB.publish("navigate.go", { path: `/user/downloads/${this.path}`, save: true });
         });
         this.audio.on("ended", async () => {
             await this.ended();

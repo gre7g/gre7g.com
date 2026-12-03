@@ -58,6 +58,7 @@ export class Navigator {
             history.pushState(null, "", path);
         }
         switch (path) {
+            // Simple, static URLs
             case "/articles/ai":
                 G_PUBSUB.publish("ui.show_section", { section: "ai" });
                 break;
@@ -139,9 +140,11 @@ export class Navigator {
                 G_PUBSUB.publish("ui.show_section", { section: "password" });
                 break;
             default:
+                // Check URLs from the product listings
                 if (G_PRODUCTS.has_path(path)) {
                     await G_PRODUCTS.show_path(path);
                 } else {
+                    // None of those matched, so now we have to go through the paths that actually dissect the URL
                     const parts = path.split("/");
                     if (parts.length == 4 && parts[1] == "user" && parts[2] == "order") {
                         // URL: /user/order/{order_id}
@@ -153,6 +156,15 @@ export class Navigator {
                         }
                         // The order page has handling logic if the user isn't logged in
                         G_PUBSUB.publish("ui.show_section", { section: "order" });
+                    } else if (parts.length == 4 && parts[1] == "user" && parts[2] == "downloads") {
+                        // URL /user/downloads/{book}
+                        G_UI.sections.track_select.path = parts[3];
+                        try {
+                            G_UI.sections.track_select.download = await G_API.get(`/api/v1/download/${parts[3]}/0`);
+                        } catch {
+                            G_PUBSUB.publish("user.login", undefined);
+                        }
+                        G_PUBSUB.publish("ui.show_section", { section: "track_select" });
                     } else {
                         G_PUBSUB.publish("ui.show_section", { section: "shop" });
                     }

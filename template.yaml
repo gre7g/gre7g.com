@@ -341,10 +341,13 @@ Resources:
       Policies:
         - S3CrudPolicy:
             BucketName: gre7g-com-downloads
+        - DynamoDBReadPolicy:
+            TableName: !Ref UsersTable
       Environment:
         Variables:
           JWKS_URI: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}/.well-known/jwks.json"
           CSRF_SECRET_KEY: !Ref CsrfSecretKey
+          USERS_TABLE: !Ref UsersTable
       Layers:
         - !Ref Lib
       Events:

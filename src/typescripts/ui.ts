@@ -2,11 +2,12 @@ import { $ } from "jquery";
 
 import { Breadcrumbs } from "./breadcrumbs";
 import { Carousel } from "./carousel";
+import { DropDown } from "./drop_down";
 import { G_API, G_CART, G_PRODUCTS, G_PUBSUB, G_UI } from "./main";
 import { Order, has_physical } from "./orders";
 import { check_password, PasswordStatus } from "./password";
+import { Download } from "./player";
 import { Product } from "./products";
-import { DropDown } from "./drop_down";
 
 // Constants:
 const SERIES_PATTERN = /[\d.]+/;
@@ -683,6 +684,9 @@ class SubFile extends InertSection {
     }
 }
 
+/**
+ * Show a list of digital purchases.
+ */
 class Downloads extends ListSection {
     purchases: Purchase[] = [];
 
@@ -702,20 +706,53 @@ class Downloads extends ListSection {
             let stream: string = "";
             for (const [download, url] of Object.entries(purchase.downloads)) {
                 if (download.startsWith("streaming/")) {
+                    // Streaming links use a button to launch the player
                     stream = download.split("/").pop() ?? "";
                     html += `<button class="stream">Stream from Cloud</button>`;
                 } else {
+                    // Other files use a download link
                     const type = download.split(".").pop();
                     html += `<a href="${url}" download="${download}" class="${type}">Download .${type}</a>`;
                 }
             }
             new_item.find("div").html(html);
+
+            // If we created a streaming button, add a click handler
             if (stream) {
                 new_item.find("button").on("click", () => {
                     G_PUBSUB.publish("player.play", { book: purchase.product_name, path: stream });
                 });
             }
+
             this.unordered_list.append(new_item);
+        }
+    }
+}
+
+class TrackSelect extends ListSection {
+    path: string = "";
+    download: Download | null = null;
+
+    override init(): void {
+        this.section.find("button").on("click", () => {
+            history.back();
+        });
+    }
+
+    override async update(): Promise<void> {
+        this.unordered_list.empty();
+        const book = this.download?.book ?? "Unknown";
+        this.section.find("h1").text(book);
+        if (this.download) {
+            for (const [track_num, filename] of this.download.filenames.entries()) {
+                const new_item = this.list_item.clone();
+                const link = new_item.find("a");
+                link.text(filename);
+                link.on("click", () => {
+                    G_PUBSUB.publish("player.play", { book, path: this.path, track_num });
+                });
+                this.unordered_list.append(new_item);
+            }
         }
     }
 }
@@ -758,6 +795,7 @@ export class UI {
         shop: new ShopUI($("#shop")),
         sitemap: new Sitemap($("#sitemap"), this.breadcrumbs),
         thank_you: new ThankYou($("#thank-you"), $("#thank-you .downloads")),
+        track_select: new TrackSelect($("#track-select")),
     };
 
     /**

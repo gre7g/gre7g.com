@@ -10,10 +10,10 @@ High Urgency
   - [X] Order transfer
   - [ ] Configure domain
   - [ ] Modify deployment to handle production
-- [ ] Digital purchases page which connects to streaming control
-- [ ] Add access control to download
-- [ ] Track control
-- [ ] Saving where we left off on streaming
+- [X] Digital purchases page which connects to streaming control
+- [X] Add access control to download
+- [X] Track control
+- [X] Saving where we left off on streaming
 
 Moderate Urgency
 ----------------
@@ -51,6 +51,7 @@ Low Urgency
       where they get set in testing, but it could be cleaner.
 - [ ] When running a webserver, there's some constant data around scripts/dispatch.py:653 that could be fetched from the
       template instead
+- [ ] When the user finishes streaming a book, pop up a suggestion to buy more
 
 Old and Completed
 -----------------
