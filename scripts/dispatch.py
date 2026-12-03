@@ -536,15 +536,11 @@ class Dispatch:
                 assert dev_stack.get("tests-passed"), "tests must pass on dev before deploying to production"
                 success = self.build()
                 audit_log.info("build success: %r", success)
-                production = self.save_state["production"]
-                if self.hash_str != self.save_state.setdefault("production", {}).get("hash"):
+                production = self.save_state.setdefault("production", {})
+                if production and (self.hash_str != production.get("hash")):
                     self.delete_old_assets(production)
                     self.deploy(production, True)
                     audit_log.info("deploy success")
-                # passed = self.integration_tests("PROD")
-                # production["tests-passed"] = passed
-                # audit_log.info("tests passed: %r", passed)
-                # assert passed, "tests failed"
                 write_inventory(production)
                 self.set_password(production)
 
