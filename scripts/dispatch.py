@@ -537,7 +537,7 @@ class Dispatch:
                 success = self.build()
                 audit_log.info("build success: %r", success)
                 production = self.save_state.setdefault("production", {})
-                if production and (self.hash_str != production.get("hash")):
+                if self.hash_str != production.get("hash"):
                     self.delete_old_assets(production)
                     self.deploy(production, True)
                     audit_log.info("deploy success")
