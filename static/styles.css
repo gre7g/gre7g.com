@@ -888,13 +888,18 @@ main > article img {
 }
 
 #orders .orders-note a,
-#order a {
+#order a,
+#track-select a {
     color: var(--blue-dark);
     font-weight: 700;
     text-decoration: underline;
     text-decoration-thickness: 0.1em;
     text-underline-offset: 0.18em;
     cursor: pointer;
+}
+
+#track-select a:hover {
+    color: #8d5100;
 }
 
 .amount.negative {
