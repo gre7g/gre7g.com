@@ -80,18 +80,21 @@ class CognitoUser:
 
     def create_user(self) -> None:
         """Create user in Cognito"""
-        response = self.cognito.admin_create_user(
-            UserPoolId=self.user_pool,
-            Username=self.email,
-            UserAttributes=[
-                {"Name": "email", "Value": self.email},
-                {"Name": "email_verified", "Value": "true"},
-            ],
-            MessageAction="SUPPRESS",
-        )
-        # Technically, I think you should search through response["User"]["Attributes"] for a list item that's a dict
-        # with "Name": "sub" to get "Value", but this is the same data and so much simpler.
-        self.user_id = response["User"]["Username"]
+        try:
+            response = self.cognito.admin_create_user(
+                UserPoolId=self.user_pool,
+                Username=self.email,
+                UserAttributes=[
+                    {"Name": "email", "Value": self.email},
+                    {"Name": "email_verified", "Value": "true"},
+                ],
+                MessageAction="SUPPRESS",
+            )
+            # Technically, I think you should search through response["User"]["Attributes"] for a list item that's a dict
+            # with "Name": "sub" to get "Value", but this is the same data and so much simpler.
+            self.user_id = response["User"]["Username"]
+        except:
+            pass
 
         self.set_password()
 
