@@ -58,12 +58,10 @@ export class Player {
 
     init() {
         $("#previous-track").on("click", async () => {
-            this.save(this.track_num - 1);
-            await this.play(this.book, this.path, false);
+            await this.play(this.book, this.path, this.track_num - 1, false);
         });
         $("#next-track").on("click", async () => {
-            this.save(this.track_num + 1);
-            await this.play(this.book, this.path, false);
+            await this.play(this.book, this.path, this.track_num + 1, false);
         });
         $("#play-close").on("click", () => {
             this.close();
@@ -75,21 +73,27 @@ export class Player {
             this.save(this.track_num, this.audio_obj.currentTime);
         });
         G_PUBSUB.subscribe("player.play", async (params) => {
-            await this.play(params.book, params.path);
+            await this.play(params.book, params.path, params.track_num);
         });
     }
 
     /**
      * This handler opens the player and optionally starts playing.
      *
-     * @param book      Book name
-     * @param path      Path to the book
-     * @param start     true=Start playing
+     * @param book          Book name
+     * @param path          Path to the book
+     * @param track_num     Track number
+     * @param start         true=Start playing
      * @private
      */
-    private async play(book: string, path: string, start: boolean = true) {
+    private async play(book: string, path: string, track_num?: number, start: boolean = true) {
         this.book = book;
         this.path = path;
+
+        // If specified, save the track number.
+        if (typeof track_num === "number") {
+            this.save(track_num);
+        }
 
         // Note that the caller doesn't instruct where to start playing. We search for a "left-off" bookmark, and
         // default to the beginning of the book if one can't be found.
@@ -130,8 +134,7 @@ export class Player {
             // The track has ended. Was it the last track?
             if (this.track_num < this.download.filenames.length - 1) {
                 // No, there's still more. Advance to the next.
-                this.save(this.track_num + 1);
-                await this.play(this.book, this.path);
+                await this.play(this.book, this.path, this.track_num + 1);
             } else {
                 // There's no more. Delete the bookmark. If they play it again, they'll start from the beginning.
                 this.delete();

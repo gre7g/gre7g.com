@@ -42,8 +42,6 @@ interface SamOutputs {
  * published with `undefined`.
  */
 interface Events {
-    // Play a book
-    "player.play": { book: string; path: string };
     // Clear the cart (e.g. after an order is placed)
     "cart.empty": void;
     // Add one of a product to the cart
@@ -54,12 +52,14 @@ interface Events {
     "cart.update": void;
     // Quantity input for a cart entry changed
     "cart.update_qty": { product_index: number; quantity: number };
-    // Fetch orders from the database
-    "orders.fetch": void;
     // Show a section at an ephemeral URL (see UI.bury_url())
     "navigate.bury_url": { section: string; path: string };
     // Route to a path; save pushes it onto the browser history
     "navigate.go": { path: string; save?: boolean };
+    // Fetch orders from the database
+    "orders.fetch": void;
+    // Play a book
+    "player.play": { book: string; path: string; track_num?: number };
     // Close every drop-down menu
     "ui.close_dropdowns": void;
     // Show an error in the status bar
