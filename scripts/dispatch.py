@@ -521,9 +521,11 @@ class Dispatch:
             elif self.args.prod:
                 audit_log = AUDIT_LOG
                 self.describe()
+                print(self.git_describe)
                 assert "-dirty" not in self.git_describe, "commit all changes before deploying to production"
                 assert self.git_path
                 branch_name = check_output([self.git_path, "branch", "--show-current"]).strip()
+                print('branch name %r'%branch_name)
                 assert branch_name == "master", "only the master branch should be deployed to production"
                 self.static_tests()
                 self.typescript_tests()
