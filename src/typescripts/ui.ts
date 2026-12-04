@@ -297,7 +297,9 @@ class CartUI extends ListSection {
                 subtotal += item_cost;
                 update_cost(new_item.find(".ext-cost"), item_cost);
                 new_item.find("button").on("click", function () {
-                    const product_index = $(this).closest("li").data("product_index");
+                    const list = $(this).closest("li");
+                    list.find("button").text("Removing...");
+                    const product_index = list.data("product_index");
                     G_PUBSUB.publish("cart.delete", { product_index });
                 });
                 this.unordered_list.append(new_item);

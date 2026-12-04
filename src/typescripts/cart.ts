@@ -1,5 +1,5 @@
 import { Product } from "./products";
-import { G_API, G_CART, G_PUBSUB } from "./main";
+import { G_API, G_CART, G_PUBSUB, G_UI } from "./main";
 
 /**
  * The shopping cart contents and the parts of the cart page that depend on whether it's empty.
@@ -30,15 +30,15 @@ export class Cart {
             await this.add(params.product);
         });
         G_PUBSUB.subscribe("cart.update_qty", async (params) => {
-            this.update_qty(params.product_index, params.quantity);
+            await this.update_qty(params.product_index, params.quantity);
         });
         G_PUBSUB.subscribe("cart.delete", async (params) => {
             await this.delete(params.product_index);
         });
-        G_PUBSUB.subscribe("ui.update", async (params) => {
+        G_PUBSUB.subscribe("ui.update", async () => {
             this.update();
         });
-        G_PUBSUB.subscribe("cart.update", async (params) => {
+        G_PUBSUB.subscribe("cart.update", async () => {
             this.update();
         });
         // Checkout gets a buried URL so it can't be bookmarked (see UI.bury_url())
@@ -65,6 +65,8 @@ export class Cart {
         const response = await G_API.get("/api/v1/cart", true);
         this.contents = response.products;
         G_PUBSUB.publish("ui.update", undefined);
+        // A bit of a Kludge, but if the user has bookmarked the cart page, the cart will be empty until we refresh it.
+        await G_UI.sections.cart.update();
     }
 
     /**
