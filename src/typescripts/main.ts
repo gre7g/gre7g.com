@@ -52,6 +52,8 @@ interface Events {
     "cart.update": void;
     // Quantity input for a cart entry changed
     "cart.update_qty": { product_index: number; quantity: number };
+    // Fetch downloads from the database
+    "downloads.fetch": void;
     // Show a section at an ephemeral URL (see UI.bury_url())
     "navigate.bury_url": { section: string; path: string };
     // Route to a path; save pushes it onto the browser history
@@ -106,6 +108,10 @@ export class Main {
      * products and cart are fetched, and subscribers must be registered before the initial "navigate.go" is published.
      */
     async main(): Promise<void> {
+        if (window.location.hostname == "www.gre7g.com") {
+            window.location.href = "gre7g.com";
+        }
+
         G_API = new Api();
         G_CART = new Cart($("#empty-cart"), $("#checkout-button"));
         G_PRODUCTS = new Products();
@@ -125,7 +131,6 @@ export class Main {
         this.player.init();
         G_API.init();
         G_UI.init();
-        G_PUBSUB.publish("navigate.go", { path: window.location.pathname });
 
         // Browser Back/Forward: re-route to whatever URL the browser is now showing
         $(window).on("popstate", () => {
@@ -144,6 +149,7 @@ export class Main {
         if (G_SAM_OUTPUTS.vacation) {
             G_PUBSUB.publish("ui.show_warning", { message: G_SAM_OUTPUTS.vacation });
         }
+        G_PUBSUB.publish("navigate.go", { path: window.location.pathname });
         await G_CART.load();
     }
 }

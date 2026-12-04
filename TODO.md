@@ -6,7 +6,22 @@ for tracking tasks, subtasks, and anything else that's more project-oriented.
 
 High Urgency
 ------------
-- [ ] Retest checkout (bad client id)
+- [X] On digital downloads page, streaming link is gone
+- [ ] Need sample data on dev site
+- [X] Need "no downloads" to show on downloads page
+- [ ] On the thank you page, replace the coming soon with a link
+- [ ] Need more immediate response:
+  - [X] Player sample
+  - [X] Player purchase
+  - [ ] Order history
+  - [ ] Order detail
+  - [ ] Digital purchases
+  - [ ] Checkout loads weird and slow
+  - [ ] Contact may need a "sending" message
+  - [ ] Remove from cart could say "Removing"
+  - [ ] Checkout loading shipping
+  - [ ] Update password
+- [ ] Bounce users from www.gre7g.com to gre7g.com with a 301 moved permanently
 
 Moderate Urgency
 ----------------
@@ -18,13 +33,6 @@ Moderate Urgency
 - [ ] When the user adds an order, do we reload? Is the list resorted?
 - [ ] The JWT signing keys are fetched again on every request.
 - [ ] would be nice if test_requirements also errored if we provide an unneeded resource to a function
-- [ ] On the order page, replace the coming soon with a link
-- [ ] Need more immediate response:
-  - [ ] Player
-  - [ ] Order history
-  - [ ] Digital purchases
-  - [ ] Checkout loads weird and slow
-  - [X] Contact may need a "sending" message
 - [ ] Add special handling for 504 errors when the backend times out
 
 Basic Features
@@ -52,11 +60,11 @@ Low Urgency
 - [ ] When running a webserver, there's some constant data around scripts/dispatch.py:653 that could be fetched from the
       template instead
 - [ ] When the user finishes streaming a book, pop up a suggestion to buy more
-- [ ] Bounce users from www.gre7g.com to gre7g.com with a 301 moved permanently
 - [ ] PayPal credentials should be rotated occasionally
 
 Old and Completed
 -----------------
+- [X] Retest checkout (bad client id)
 - [X] Fix login. It needs updated URLs so it won't error out on gre7g.com being unexpected.
 - [X] Contact script failed
 - [X] Connect to domain name

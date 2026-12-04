@@ -107,26 +107,33 @@ export class Player {
 
         // Now that we know what we're going to play, we need to fetch the track's URL. This must be done each time a
         // track is played because the pre-signed URL expires after an hour.
-        this.download = await G_API.get(`/api/v1/download/${path}/${this.track_num}`);
-        if (this.download) {
-            this.audio_obj.currentTime = bookmark.position;
+        $("#extra-space").show();
+        $("#player").show();
+        try {
+            this.download = await G_API.get(`/api/v1/download/${path}/${this.track_num}`);
+            if (this.download) {
+                this.audio_obj.currentTime = bookmark.position;
 
-            // Display the player and set its contents. Normally, I make the entire object based on a single ID, and
-            // then we search for elements beneath it. I guess I got lazy here?
-            $("#extra-space").show();
-            $("#player").show();
-            $("#player img").attr("src", this.download.image);
-            $("#player h1").text(book);
-            $("#player h2").text(this.download.filenames[this.track_num]);
-            $("#previous-track").prop("disabled", this.track_num == 0);
-            $("#next-track").prop("disabled", this.track_num == this.download.filenames.length - 1);
-            $("#chapter-index").prop("disabled", this.download.filenames.length == 1);
-            this.audio.attr("src", this.download.track);
+                // Display the player and set its contents. Normally, I make the entire object based on a single ID, and
+                // then we search for elements beneath it. I guess I got lazy here?
+                $("#player img").attr("src", this.download.image);
+                $("#player h1").text(book);
+                $("#player h2").text(this.download.filenames[this.track_num]);
+                $("#previous-track").prop("disabled", this.track_num == 0);
+                $("#next-track").prop("disabled", this.track_num == this.download.filenames.length - 1);
+                $("#chapter-index").prop("disabled", this.download.filenames.length == 1);
+                this.audio.attr("src", this.download.track);
 
-            // Start playing
-            if (start) {
-                await this.audio_obj.play();
+                // Start playing
+                if (start) {
+                    await this.audio_obj.play();
+                }
             }
+        } catch {
+            this.close();
+            G_PUBSUB.publish("ui.show_error", {
+                message: "I've encountered an error and am unable to stream this track. Sorry!",
+            });
         }
     }
 

@@ -501,7 +501,7 @@ class OrdersUI extends ListSection {
         G_PUBSUB.subscribe("orders.fetch", this.fetch.bind(this));
     }
     /**
-     * Fetch the user's orders from the API and show the orders page. On error, show no orders.
+     * Fetch the user's orders from the API. On error, show no orders.
      */
     async fetch() {
         let orders;
@@ -689,42 +689,73 @@ class SubFile extends InertSection {
  */
 class Downloads extends ListSection {
     purchases: Purchase[] = [];
+    note: JQuery<HTMLElement>;
+
+    constructor(section: JQuery<HTMLElement>) {
+        super(section);
+        G_PUBSUB.subscribe("downloads.fetch", this.fetch.bind(this));
+        this.note = section.find(".downloads-note");
+    }
+
+    /**
+     * Fetch the user's purchases from the API. On error, show no purchases.
+     */
+    async fetch() {
+        try {
+            const user = await G_API.get("/api/v1/download");
+            this.purchases = user.digital_purchases;
+            this.purchases.sort((a: Purchase, b: Purchase) => b.timestamp.localeCompare(a.timestamp));
+        } catch {
+            this.purchases = [];
+        }
+    }
 
     override async update() {
         this.unordered_list.empty();
-        for (const purchase of this.purchases) {
-            const new_item = this.list_item.clone();
-            new_item.find("img").attr("src", purchase.product_image);
-            new_item.find("h2").text(purchase.product_name);
-            const link = new_item.find("a");
-            link.attr("href", `/user/order/${purchase.order_id}`);
-            const date = new Date(purchase.timestamp);
-            link.text(date.toLocaleDateString());
+        if (this.purchases.length) {
+            for (const purchase of this.purchases) {
+                const new_item = this.list_item.clone();
+                new_item.find("img").attr("src", purchase.product_image);
+                new_item.find("h2").text(purchase.product_name);
+                const link = new_item.find("a");
+                link.attr("href", `/user/order/${purchase.order_id}`);
+                const date = new Date(purchase.timestamp);
+                link.text(date.toLocaleDateString());
 
-            // Create buttons
-            let html = "";
-            let stream: string = "";
-            for (const [download, url] of Object.entries(purchase.downloads)) {
-                if (download.startsWith("streaming/")) {
-                    // Streaming links use a button to launch the player
-                    stream = download.split("/").pop() ?? "";
-                    html += `<button class="stream">Stream from Cloud</button>`;
-                } else {
-                    // Other files use a download link
-                    const type = download.split(".").pop();
-                    html += `<a href="${url}" download="${download}" class="${type}">Download .${type}</a>`;
+                // Create buttons
+                let html = "";
+                let stream: string = "";
+                for (const [download, url] of Object.entries(purchase.downloads)) {
+                    if (download.startsWith("streaming/")) {
+                        // Streaming links use a button to launch the player
+                        stream = download.split("/").pop() ?? "";
+                        html += `<button class="stream">Stream from Cloud</button>`;
+                    } else {
+                        // Other files use a download link
+                        const type = download.split(".").pop();
+                        html += `<a href="${url}" download="${download}" class="${type}">Download .${type}</a>`;
+                    }
                 }
-            }
-            new_item.find("div").html(html);
+                new_item.find("div").html(html);
 
-            // If we created a streaming button, add a click handler
-            if (stream) {
-                new_item.find("button").on("click", () => {
-                    G_PUBSUB.publish("player.play", { book: purchase.product_name, path: stream });
-                });
-            }
+                // If we created a streaming button, add a click handler
+                if (stream) {
+                    new_item.find("button").on("click", () => {
+                        G_PUBSUB.publish("player.play", { book: purchase.product_name, path: stream });
+                    });
+                }
 
-            this.unordered_list.append(new_item);
+                this.unordered_list.append(new_item);
+            }
+            this.note.hide();
+        } else {
+            const logged_in = await G_API.logged_in();
+            const html = logged_in ? "Found no digital downloads" : '<a class="login">Log in</a> to view purchases';
+            this.note.html(html);
+            this.note.show();
+            this.note.find("a").on("click", () => {
+                G_PUBSUB.publish("user.login", undefined);
+            });
         }
     }
 }

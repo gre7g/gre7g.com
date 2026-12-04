@@ -938,6 +938,7 @@ main > article img {
 }
 
 #orders .orders-note a,
+#downloads .downloads-note a,
 #order a,
 #track-select a {
     color: var(--blue-dark);

@@ -36,10 +36,7 @@ class GetDownloads(LambdaBase):
 
         # Sign downloads
         for purchase in user_dict["digital_purchases"]:
-            downloads: PresignedDict = {}
-            downloads |= {
-                key: None for key in purchase["downloads"] if not key.startswith(f"{CONSTANTS.PATHS.STREAMING}/")
-            }
+            downloads: PresignedDict = {key: None for key in purchase["downloads"]}  # noqa
             self.sign_downloads(downloads)
             purchase["downloads"] = downloads
 
