@@ -21,6 +21,7 @@ class TestTemplate(TestCase):
     def setUp(self) -> None:
         """Load template.yaml and attach each function's declared REQUIRES set from its source file"""
         self.template = Template(CONSTANTS.PATHS.TEMPLATE)
+        self.template.load()
         for function in self.template.functions:
             with function.file_path.open("rt") as file_obj:
                 source = file_obj.read()

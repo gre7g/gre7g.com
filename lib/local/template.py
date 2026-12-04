@@ -37,6 +37,7 @@ class Function:
     def file_path(self) -> Path:
         """Get the path to the source file"""
         parts = self.code_uri.split("/") + self.handler.split(".")
+        parts[-2] += ".py"
         path = CONSTANTS.PATHS.ROOT
         for part in parts[:-1]:
             path = path / part
