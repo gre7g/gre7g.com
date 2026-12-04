@@ -586,7 +586,7 @@ class Dispatch:
             with open(YAML_PATH, "wt") as file_obj:
                 yaml.dump(self.save_state, file_obj)
 
-            LOG.info("elapsed: %0.3f seconds", elapsed)
+            LOG.info("elapsed: %0.3f seconds %c", elapsed, chr(7))
 
         return 0 if passed else 1
 
