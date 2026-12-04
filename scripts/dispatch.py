@@ -301,7 +301,7 @@ class Dispatch:
             "EnableDeletionProtection": production_flag,
             "Production": production_flag,
             "GmailAppPassword": os.getenv("GMAIL_APP_PASSWORD"),
-            "GmailServer": "://gmail.com",
+            "GmailServer": "gmail.com",
             "Vacation": self.vacation,
             "ManagedLoginSettings": f"s3://{CONSTANTS.DOWNLOAD.BUCKET}/{managed_login}",
         }

@@ -144,6 +144,7 @@ class CONSTANTS:
         GMAIL_ADDRESS = "gre7g.luterman@gmail.com"
         # SMTP submission port; the connection starts in plaintext and is upgraded with STARTTLS
         SMTP_PORT = 587
+        TIMEOUT = 10  # 10s
 
     class PATHS:
         ROOT = Path(__file__).resolve().parents[2]

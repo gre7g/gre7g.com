@@ -8,6 +8,7 @@ High Urgency
 ------------
 - [ ] Fix login. It needs updated URLs so it won't error out on gre7g.com being unexpected.
 - [ ] Retest checkout (bad client id)
+- [ ] Contact script failed
 
 Moderate Urgency
 ----------------
@@ -20,6 +21,11 @@ Moderate Urgency
 - [ ] The JWT signing keys are fetched again on every request.
 - [ ] would be nice if test_requirements also errored if we provide an unneeded resource to a function
 - [ ] On the order page, replace the coming soon with a link
+- [ ] Need more immediate response:
+  - [ ] Player
+  - [ ] Order history
+  - [ ] Digital purchases
+  - [ ] Checkout loads weird and slow
 
 Basic Features
 --------------
