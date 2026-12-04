@@ -12,22 +12,25 @@ from constants import CONSTANTS
 @dataclass
 class AuditPath:
     path: Path
-    wildcard: str | None = "*.py"
+    wildcard: str | None = "**/*.py"
     recursive: bool = True
 
 
 # Constants:
 AUDIT_LOG = logging.getLogger(__name__)
+# A list of every file we should check for changes to determine if we need to rebuild
 AUDIT_PATHS = [
     AuditPath(CONSTANTS.PATHS.ROOT / "index.html", None, False),
     AuditPath(CONSTANTS.PATHS.ROOT / "managed-login.json", None, False),
-    AuditPath(CONSTANTS.PATHS.ROOT / "src/api"),
-    AuditPath(CONSTANTS.PATHS.ROOT / "src/typescripts", "*.ts"),
-    AuditPath(CONSTANTS.PATHS.ROOT / "scripts"),
-    AuditPath(CONSTANTS.PATHS.ROOT / "lib"),
-    AuditPath(CONSTANTS.PATHS.ROOT / "static", "*"),
-    AuditPath(CONSTANTS.PATHS.ROOT / "api.yaml", None, False),
+    AuditPath(CONSTANTS.PATHS.ROOT / "package.json", None, False),
+    AuditPath(CONSTANTS.PATHS.ROOT / "requirements.txt", None, False),
     AuditPath(CONSTANTS.PATHS.ROOT / "template.yaml", None, False),
+    AuditPath(CONSTANTS.PATHS.ROOT / "tsconfig.json", None, False),
+    AuditPath(CONSTANTS.PATHS.ROOT / "lib"),
+    AuditPath(CONSTANTS.PATHS.ROOT / "scripts"),
+    AuditPath(CONSTANTS.PATHS.ROOT / "src/api"),
+    AuditPath(CONSTANTS.PATHS.ROOT / "src/typescripts", "**/*.ts"),
+    AuditPath(CONSTANTS.PATHS.ROOT / "static", "**/*"),
 ]
 
 
