@@ -593,11 +593,11 @@ class Password extends InertSection {
      * Clear the form on navigation, check the password as it's typed, and hook up Save.
      */
     override init() {
-        G_PUBSUB.subscribe("navigate.go", () => {
-            this.reset();
+        G_PUBSUB.subscribe("navigate.go", async () => {
+            await this.reset();
         });
-        G_PUBSUB.subscribe("navigate.bury_url", () => {
-            this.reset();
+        G_PUBSUB.subscribe("navigate.bury_url", async () => {
+            await this.reset();
         });
         this.new_password.on("input", async () => {
             await this.update();
@@ -612,7 +612,7 @@ class Password extends InertSection {
                     String(this.old_password.val() ?? ""),
                     String(this.new_password.val() ?? ""),
                 );
-                this.reset();
+                await this.reset();
                 this.set_status({ strength: 0, sufficient: false, message: "Password updated" });
             } catch (error) {
                 const message = error instanceof Error ? error.message : "Password update failed";

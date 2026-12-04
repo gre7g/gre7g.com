@@ -114,7 +114,7 @@ export class Navigator {
                 G_PUBSUB.publish("ui.show_section", { section: "contact" });
                 break;
             case "/login": // Bounce from Cognito
-                history.replaceState(null, "", "/login");
+                history.replaceState(null, "", "/");
                 G_PUBSUB.publish("ui.show_section", { section: "products" });
                 const response = await G_API.put("/api/v1/guest", {});
                 G_CART.contents = response.products;

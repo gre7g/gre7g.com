@@ -20,7 +20,7 @@ High Urgency
   - [X] Contact may need a "sending" message
   - [X] Remove from cart could say "Removing"
   - [X] Update password
-- [ ] Bounce users from www.gre7g.com to gre7g.com with a 301 moved permanently
+- [X] Bounce users from www.gre7g.com to gre7g.com with a 301 moved permanently
 
 Moderate Urgency
 ----------------
