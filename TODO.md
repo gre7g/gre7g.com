@@ -6,10 +6,7 @@ for tracking tasks, subtasks, and anything else that's more project-oriented.
 
 High Urgency
 ------------
-- [ ] Connect to domain name
-  - [X] Order transfer
-  - [x] Configure domain
-  - [X] Modify deployment to handle production
+- [ ] Fix login. It needs updated URLs so it won't error out on gre7g.com being unexpected.
 
 Moderate Urgency
 ----------------
@@ -43,7 +40,7 @@ Low Urgency
 - [ ] Clean out old carts 
   - [X] Add timestamp
 - [ ] get_orders and get_products read only one page of DynamoDB results.
-- [ ] I refactored out environment variable names but I could just refactor out the values. This will require changing
+- [ ] I refactored out environment variable names, but I could just refactor out the values. This will require changing
       where they get set in testing, but it could be cleaner.
 - [ ] When running a webserver, there's some constant data around scripts/dispatch.py:653 that could be fetched from the
       template instead
@@ -52,6 +49,10 @@ Low Urgency
 
 Old and Completed
 -----------------
+- [X] Connect to domain name
+  - [X] Order transfer
+  - [x] Configure domain
+  - [X] Modify deployment to handle production
 - [X] Digital purchases page which connects to streaming control
 - [X] Add access control to download
 - [X] Track control

@@ -779,6 +779,7 @@ export class UI {
         checkout: new CheckoutUI($("#checkout")),
         contact: new InertSection($("#contact")),
         downloads: new Downloads($("#downloads")),
+        loading: new InertSection($("#loading")),
         look_inside: new SubFile($("#look-inside")),
         order: new OrderUI($("#order"), $("#order .downloads")),
         orders: new OrdersUI($("#orders"), $("#orders .products")),

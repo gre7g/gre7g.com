@@ -425,6 +425,56 @@ main > form {
     box-shadow: var(--shadow);
 }
 
+#loading .loading-label {
+    display: block;
+    margin-bottom: 1.25rem;
+    color: var(--ink-soft);
+}
+
+#loading .skeleton-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+#loading .skeleton-cover {
+    width: min(100%, 15.5rem);
+    aspect-ratio: 2 / 3;
+}
+
+#loading .skeleton-copy {
+    flex: 1 1 16rem;
+    min-width: 0;
+}
+
+#loading .skeleton-shimmer {
+    border-radius: 0.45rem;
+    background: linear-gradient(90deg, #eee4d3 25%, #f9f2e6 50%, #eee4d3 75%);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+#loading .skeleton-heading {
+    width: min(70%, 22rem);
+    height: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+#loading .skeleton-line {
+    height: 1rem;
+    margin-bottom: 0.85rem;
+}
+
+#loading .skeleton-line-short {
+    width: 65%;
+}
+
+@keyframes skeleton-shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
 /* By default, the cards are wide. To get a narrow card, add it to this "narrow override" list. */
 #ai,
 #about,
@@ -1573,6 +1623,10 @@ main > #extra-space {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    #loading .skeleton-shimmer {
+        animation: none;
+    }
+
     *,
     *::before,
     *::after {

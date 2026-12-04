@@ -120,14 +120,12 @@ export class Main {
         G_CART.init();
         this.contact.init();
         await G_PRODUCTS.load();
-        await G_CART.load();
         this.navigator.init();
         this.status.init();
         this.player.init();
         G_API.init();
         G_UI.init();
         G_PUBSUB.publish("navigate.go", { path: window.location.pathname });
-        G_PUBSUB.publish("ui.update", undefined);
 
         // Browser Back/Forward: re-route to whatever URL the browser is now showing
         $(window).on("popstate", () => {
@@ -146,5 +144,6 @@ export class Main {
         if (G_SAM_OUTPUTS.vacation) {
             G_PUBSUB.publish("ui.show_warning", { message: G_SAM_OUTPUTS.vacation });
         }
+        await G_CART.load();
     }
 }
