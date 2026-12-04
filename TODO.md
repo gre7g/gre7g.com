@@ -17,7 +17,7 @@ High Urgency
   - [X] Order detail
   - [X] Digital purchases
   - [ ] Checkout loads weird and slow
-  - [ ] Contact may need a "sending" message
+  - [X] Contact may need a "sending" message
   - [ ] Remove from cart could say "Removing"
   - [ ] Checkout loading shipping
   - [ ] Update password
