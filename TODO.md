@@ -13,7 +13,7 @@ High Urgency
 - [ ] Need more immediate response:
   - [X] Player sample
   - [X] Player purchase
-  - [ ] Order history
+  - [X] Order history
   - [ ] Order detail
   - [ ] Digital purchases
   - [ ] Checkout loads weird and slow

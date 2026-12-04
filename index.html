@@ -399,6 +399,18 @@
                 <p class="order-note" style="display: none"><a class="login">Log in</a> to view an order</p>
             </section>
 
+            <section id="orders-loading" role="status" aria-label="Loading order history" style="display: none">
+                <h1>Order History</h1>
+                <p class="loading-label">Loading&hellip;</p>
+                <div class="orders-skeleton" aria-hidden="true">
+                    <div class="skeleton-order-date skeleton-shimmer"></div>
+                    <div class="skeleton-order-product skeleton-shimmer"></div>
+                    <div class="skeleton-order-product skeleton-shimmer"></div>
+                    <div class="skeleton-order-date skeleton-shimmer"></div>
+                    <div class="skeleton-order-product skeleton-shimmer"></div>
+                </div>
+            </section>
+
             <section id="orders" style="display: none">
                 <h1>Order History</h1>
                 <ul>
