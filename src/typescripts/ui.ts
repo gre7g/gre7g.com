@@ -814,6 +814,7 @@ export class UI {
         look_inside: new SubFile($("#look-inside")),
         order: new OrderUI($("#order"), $("#order .downloads")),
         orders: new OrdersUI($("#orders"), $("#orders .products")),
+        order_loading: new InertSection($("#order-loading")),
         orders_loading: new InertSection($("#orders-loading")),
         password: new Password(
             $("#edit-password"),

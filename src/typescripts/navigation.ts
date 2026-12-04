@@ -148,6 +148,7 @@ export class Navigator {
                     const parts = path.split("/");
                     if (parts.length == 4 && parts[1] == "user" && parts[2] == "order") {
                         // URL: /user/order/{order_id}
+                        G_PUBSUB.publish("ui.show_section", { section: "order_loading" });
                         try {
                             const order = await G_API.get(`/api/v1/order/${parts[3]}`);
                             G_UI.sections.order.order = order.order;

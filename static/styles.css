@@ -448,6 +448,7 @@ main > form {
 }
 
 #loading .skeleton-shimmer,
+#order-loading .skeleton-shimmer,
 #orders-loading .skeleton-shimmer {
     border-radius: 0.45rem;
     background: linear-gradient(90deg, #eee4d3 25%, #f9f2e6 50%, #eee4d3 75%);
@@ -470,20 +471,33 @@ main > form {
     width: 65%;
 }
 
+#order-loading .loading-label,
 #orders-loading .loading-label {
     color: var(--ink-soft);
 }
 
+#order-loading .skeleton-order-date,
 #orders-loading .skeleton-order-date {
     width: min(60%, 14rem);
     height: 1.25rem;
     margin: 1.5rem 0 0.75rem;
 }
 
+#order-loading .skeleton-order-product,
 #orders-loading .skeleton-order-product {
     width: min(75%, 22rem);
     height: 1rem;
     margin: 0 0 0.65rem 1.5rem;
+}
+
+#order-loading .skeleton-order-summary {
+    width: min(100%, 30rem);
+    margin: 1.5rem 0 0 auto;
+}
+
+#order-loading .skeleton-summary-line {
+    height: 1rem;
+    margin-bottom: 0.65rem;
 }
 
 @keyframes skeleton-shimmer {
@@ -503,6 +517,7 @@ main > form {
 #appearances,
 #edit-password,
 #order,
+#order-loading,
 #cart,
 #orders,
 #orders-loading,
@@ -1643,6 +1658,7 @@ main > #extra-space {
 
 @media (prefers-reduced-motion: reduce) {
     #loading .skeleton-shimmer,
+    #order-loading .skeleton-shimmer,
     #orders-loading .skeleton-shimmer {
         animation: none;
     }

@@ -369,6 +369,21 @@
                 </ul>
             </section>
 
+            <section id="order-loading" role="status" aria-label="Loading order" style="display: none">
+                <h1>Order</h1>
+                <p class="loading-label">Loading&hellip;</p>
+                <div class="order-skeleton" aria-hidden="true">
+                    <div class="skeleton-order-date skeleton-shimmer"></div>
+                    <div class="skeleton-order-product skeleton-shimmer"></div>
+                    <div class="skeleton-order-product skeleton-shimmer"></div>
+                    <div class="skeleton-order-summary">
+                        <div class="skeleton-summary-line skeleton-shimmer"></div>
+                        <div class="skeleton-summary-line skeleton-shimmer"></div>
+                        <div class="skeleton-summary-line skeleton-shimmer"></div>
+                    </div>
+                </div>
+            </section>
+
             <section id="order" style="display: none">
                 <h1>Order</h1>
                 <div class="available">
@@ -572,7 +587,7 @@
 
             <div id="player" style="display: none">
                 <img />
-                <h1>Loading...</h1>
+                <h1>Loading&hellip;</h1>
                 <button id="play-close">X</button>
                 <button id="previous-track">Previous</button>
                 <h2></h2>
