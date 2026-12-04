@@ -824,5 +824,5 @@ Outputs:
     Description: Used in manual testing
     Value: !If
       - IsProduction
-      - [https://gre7g.com]
+      - https://gre7g.com
       - !Sub "https://${WebDistribution.DomainName}"
