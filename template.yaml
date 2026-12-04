@@ -71,6 +71,8 @@ Resources:
   SiteCertificate:
     Type: AWS::CertificateManager::Certificate
     Condition: IsProduction  # No DNS for development deploys
+    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
+    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       DomainName: gre7g.com
       SubjectAlternativeNames:
@@ -86,6 +88,8 @@ Resources:
   ApexRecord:
     Type: AWS::Route53::RecordSet
     Condition: IsProduction  # No DNS for development deploys
+    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
+    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       HostedZoneName: gre7g.com.
       Name: gre7g.com
@@ -99,6 +103,8 @@ Resources:
   WwwRecord:
     Type: AWS::Route53::RecordSet
     Condition: IsProduction  # No DNS for development deploys
+    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
+    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       HostedZoneId: Z0878977ZEPB6RUBC23O  # Found on Route 53
       Name: www.gre7g.com
