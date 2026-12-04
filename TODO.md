@@ -6,9 +6,7 @@ for tracking tasks, subtasks, and anything else that's more project-oriented.
 
 High Urgency
 ------------
-- [ ] Fix login. It needs updated URLs so it won't error out on gre7g.com being unexpected.
 - [ ] Retest checkout (bad client id)
-- [ ] Contact script failed
 
 Moderate Urgency
 ----------------
@@ -26,6 +24,8 @@ Moderate Urgency
   - [ ] Order history
   - [ ] Digital purchases
   - [ ] Checkout loads weird and slow
+  - [X] Contact may need a "sending" message
+- [ ] Add special handling for 504 errors when the backend times out
 
 Basic Features
 --------------
@@ -57,6 +57,8 @@ Low Urgency
 
 Old and Completed
 -----------------
+- [X] Fix login. It needs updated URLs so it won't error out on gre7g.com being unexpected.
+- [X] Contact script failed
 - [X] Connect to domain name
   - [X] Order transfer
   - [x] Configure domain

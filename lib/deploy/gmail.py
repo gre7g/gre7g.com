@@ -37,7 +37,9 @@ def send_email_home(subject: str, message: str) -> bool:  # pragma: no cover
         msg.set_content(message)
 
         context = ssl.create_default_context()
-        with smtplib.SMTP(os.environ[CONSTANTS.ENV_VAR_NAMES.GMAIL_SERVER], CONSTANTS.MAIL.SMTP_PORT) as server:
+        with smtplib.SMTP(
+            os.environ[CONSTANTS.ENV_VAR_NAMES.GMAIL_SERVER], CONSTANTS.MAIL.SMTP_PORT, timeout=CONSTANTS.MAIL.TIMEOUT
+        ) as server:
             # EHLO must be repeated after STARTTLS: the server re-advertises its capabilities (including AUTH) only
             # over the encrypted channel.
             server.ehlo()

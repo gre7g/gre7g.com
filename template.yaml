@@ -19,7 +19,7 @@ Parameters:
 
   GmailServer:
     Type: String
-    Default: "gmail.com"
+    Default: "smtp.gmail.com"
 
   Vacation:
     Type: String
