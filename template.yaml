@@ -333,6 +333,7 @@ Resources:
       FunctionName: !Sub ${AWS::StackName}-contact-owner
       CodeUri: src/api
       Handler: contact_owner.lambda_handler
+      Timeout: 30  # Sending e-mail can take more than 3s
       Policies:
         - Statement:
             - Effect: Allow
@@ -391,7 +392,7 @@ Resources:
       CodeUri: src/api
       Handler: download.lambda_handler
       Policies:
-        - S3CrudPolicy:
+        - S3ReadPolicy:
             BucketName: gre7g-com-downloads
         - DynamoDBReadPolicy:
             TableName: !Ref UsersTable
