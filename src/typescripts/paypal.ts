@@ -20,7 +20,6 @@ let G_SAVED_ERR: StatusMessage | null = null;
 export function load_paypal() {
     loadScript({
         clientId: G_SAM_OUTPUTS.paypal_client_id,
-        buyerCountry: "US",
         currency: "USD",
         components: "buttons",
         enableFunding: "venmo,paylater,card",
