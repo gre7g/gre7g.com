@@ -607,6 +607,7 @@ class Password extends InertSection {
         });
         this.section.find("button").on("click", async () => {
             try {
+                this.set_status({ strength: 0, sufficient: false, message: "Updating..." });
                 await G_API.update_password(
                     String(this.old_password.val() ?? ""),
                     String(this.new_password.val() ?? ""),

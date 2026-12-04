@@ -16,11 +16,10 @@ High Urgency
   - [X] Order history
   - [X] Order detail
   - [X] Digital purchases
-  - [ ] Checkout loads weird and slow
-  - [X] Contact may need a "sending" message
-  - [ ] Remove from cart could say "Removing"
   - [ ] Checkout loading shipping
-  - [ ] Update password
+  - [X] Contact may need a "sending" message
+  - [X] Remove from cart could say "Removing"
+  - [X] Update password
 - [ ] Bounce users from www.gre7g.com to gre7g.com with a 301 moved permanently
 
 Moderate Urgency
