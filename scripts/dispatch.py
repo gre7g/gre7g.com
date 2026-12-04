@@ -292,12 +292,14 @@ class Dispatch:
         client_id = os.getenv("LIVE_PAYPAL_CLIENT_ID" if production else "SANDBOX_PAYPAL_CLIENT_ID")
         client_secret = os.getenv("LIVE_PAYPAL_CLIENT_SECRET" if production else "SANDBOX_PAYPAL_CLIENT_SECRET")
         managed_login = MANAGED_LOGIN_TEMPLATE % self.stack_name
+        production_flag = str(self.name_set == CONSTANTS.DIST.PRODUCTION).lower()
         parameters = {
             "CsrfSecretKey": token_hex(),
             "PaypalSandbox": str(not production),
             "PaypalClientId": client_id,
             "PaypalClientSecret": client_secret,
-            "EnableDeletionProtection": str(self.name_set == CONSTANTS.DIST.PRODUCTION).lower(),
+            "EnableDeletionProtection": production_flag,
+            "Production": production_flag,
             "GmailAppPassword": os.getenv("GMAIL_APP_PASSWORD"),
             "GmailServer": "://gmail.com",
             "Vacation": self.vacation,

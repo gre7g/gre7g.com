@@ -33,8 +33,14 @@ Parameters:
     Default: "false"
     AllowedValues: ["true", "false"]
 
+  Production:
+    Type: String
+    Default: "false"
+    AllowedValues: ["true", "false"]
+
 Conditions:
   DeletionProtectionEnabled: !Equals [!Ref EnableDeletionProtection, "true"]
+  IsProduction: !Equals [!Ref Production, "true"]
 
 Globals:
   Function:
@@ -60,6 +66,46 @@ Resources:
 #    Properties:
 #      Name: !Sub ${AWS::StackName}-secret-key
 #      Description: Secret key for CSRF HMAC
+
+  # Certificate for https
+  SiteCertificate:
+    Type: AWS::CertificateManager::Certificate
+    Condition: IsProduction  # No DNS for development deploys
+    Properties:
+      DomainName: gre7g.com
+      SubjectAlternativeNames:
+        - www.gre7g.com
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - DomainName: gre7g.com
+          HostedZoneId: Z0878977ZEPB6RUBC23O  # Found on Route 53
+        - DomainName: www.gre7g.com
+          HostedZoneId: Z0878977ZEPB6RUBC23O  # Found on Route 53
+
+  # This is the A record in a DNS configuration for gre7g.com
+  ApexRecord:
+    Type: AWS::Route53::RecordSet
+    Condition: IsProduction  # No DNS for development deploys
+    Properties:
+      HostedZoneName: gre7g.com.
+      Name: gre7g.com
+      Type: A
+      AliasTarget:
+        DNSName: d1pbcdoby24keq.cloudfront.net
+        HostedZoneId: Z2FDTNDATAQYW2   # CloudFront's fixed zone ID
+        EvaluateTargetHealth: false
+
+  # This is the A record in a DNS configuration for www.gre7g.com
+  WwwRecord:
+    Type: AWS::Route53::RecordSet
+    Condition: IsProduction  # No DNS for development deploys
+    Properties:
+      HostedZoneId: Z0878977ZEPB6RUBC23O  # Found on Route 53
+      Name: www.gre7g.com
+      Type: A
+      AliasTarget:
+        DNSName: d1pbcdoby24keq.cloudfront.net
+        HostedZoneId: Z2FDTNDATAQYW2   # CloudFront's fixed zone ID
 
   UserPool:
     Type: AWS::Cognito::UserPool
@@ -678,6 +724,15 @@ Resources:
     Type: AWS::CloudFront::Distribution
     Properties:
       DistributionConfig:
+        Aliases: !If
+          - IsProduction
+          - [gre7g.com]
+          - !Ref AWS::NoValue
+        ViewerCertificate: !If
+          - IsProduction
+          - AcmCertificateArn: !Ref SiteCertificate
+            SslSupportMethod: sni-only
+          - CloudFrontDefaultCertificate: true
         Enabled: true
         DefaultRootObject: index.html
         Origins:

@@ -8,8 +8,8 @@ High Urgency
 ------------
 - [ ] Connect to domain name
   - [X] Order transfer
-  - [ ] Configure domain
-  - [ ] Modify deployment to handle production
+  - [x] Configure domain
+  - [X] Modify deployment to handle production
 
 Moderate Urgency
 ----------------
@@ -48,6 +48,7 @@ Low Urgency
 - [ ] When running a webserver, there's some constant data around scripts/dispatch.py:653 that could be fetched from the
       template instead
 - [ ] When the user finishes streaming a book, pop up a suggestion to buy more
+- [ ] Bounce users from www.gre7g.com to gre7g.com with a 301 moved permanently
 
 Old and Completed
 -----------------
