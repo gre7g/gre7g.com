@@ -7,6 +7,7 @@ for tracking tasks, subtasks, and anything else that's more project-oriented.
 High Urgency
 ------------
 - [ ] Fix login. It needs updated URLs so it won't error out on gre7g.com being unexpected.
+- [ ] Retest checkout (bad client id)
 
 Moderate Urgency
 ----------------
@@ -46,6 +47,7 @@ Low Urgency
       template instead
 - [ ] When the user finishes streaming a book, pop up a suggestion to buy more
 - [ ] Bounce users from www.gre7g.com to gre7g.com with a 301 moved permanently
+- [ ] PayPal credentials should be rotated occasionally
 
 Old and Completed
 -----------------
