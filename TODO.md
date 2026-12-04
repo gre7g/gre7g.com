@@ -14,8 +14,8 @@ High Urgency
   - [X] Player sample
   - [X] Player purchase
   - [X] Order history
-  - [ ] Order detail
-  - [ ] Digital purchases
+  - [X] Order detail
+  - [X] Digital purchases
   - [ ] Checkout loads weird and slow
   - [ ] Contact may need a "sending" message
   - [ ] Remove from cart could say "Removing"

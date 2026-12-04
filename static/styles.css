@@ -449,7 +449,8 @@ main > form {
 
 #loading .skeleton-shimmer,
 #order-loading .skeleton-shimmer,
-#orders-loading .skeleton-shimmer {
+#orders-loading .skeleton-shimmer,
+#downloads-loading .skeleton-shimmer {
     border-radius: 0.45rem;
     background: linear-gradient(90deg, #eee4d3 25%, #f9f2e6 50%, #eee4d3 75%);
     background-size: 200% 100%;
@@ -472,7 +473,8 @@ main > form {
 }
 
 #order-loading .loading-label,
-#orders-loading .loading-label {
+#orders-loading .loading-label,
+#downloads-loading .loading-label {
     color: var(--ink-soft);
 }
 
@@ -500,6 +502,38 @@ main > form {
     margin-bottom: 0.65rem;
 }
 
+#downloads-loading .skeleton-download-card {
+    display: grid;
+    grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--cream);
+}
+
+#downloads-loading .skeleton-download-cover {
+    aspect-ratio: 2 / 3;
+}
+
+#downloads-loading .skeleton-download-title {
+    width: min(100%, 20rem);
+    height: 1.5rem;
+    margin-bottom: 0.8rem;
+}
+
+#downloads-loading .skeleton-download-date {
+    width: min(80%, 12rem);
+    height: 1rem;
+    margin-bottom: 0.8rem;
+}
+
+#downloads-loading .skeleton-download-action {
+    width: min(100%, 8rem);
+    height: 2.7rem;
+}
+
 @keyframes skeleton-shimmer {
     to {
         background-position: -200% 0;
@@ -513,6 +547,7 @@ main > form {
 #sitemap,
 #contact,
 #downloads,
+#downloads-loading,
 #track-select,
 #appearances,
 #edit-password,
@@ -1659,7 +1694,8 @@ main > #extra-space {
 @media (prefers-reduced-motion: reduce) {
     #loading .skeleton-shimmer,
     #order-loading .skeleton-shimmer,
-    #orders-loading .skeleton-shimmer {
+    #orders-loading .skeleton-shimmer,
+    #downloads-loading .skeleton-shimmer {
         animation: none;
     }
 

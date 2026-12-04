@@ -810,6 +810,7 @@ export class UI {
         checkout: new CheckoutUI($("#checkout")),
         contact: new InertSection($("#contact")),
         downloads: new Downloads($("#downloads")),
+        downloads_loading: new InertSection($("#downloads-loading")),
         loading: new InertSection($("#loading")),
         look_inside: new SubFile($("#look-inside")),
         order: new OrderUI($("#order"), $("#order .downloads")),

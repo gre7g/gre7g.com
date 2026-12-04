@@ -128,6 +128,7 @@ export class Navigator {
                 G_PUBSUB.publish("ui.show_section", { section: "cart" });
                 break;
             case "/user/downloads":
+                G_PUBSUB.publish("ui.show_section", { section: "downloads_loading" });
                 await G_PUBSUB.publish_async("downloads.fetch", undefined);
                 G_PUBSUB.publish("ui.show_section", { section: "downloads" });
                 break;
