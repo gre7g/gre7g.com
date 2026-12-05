@@ -110,6 +110,19 @@ export class Breadcrumbs {
                     parent: "/shop/products",
                 };
             }
+
+            // Check for any streaming downloads
+            for (const download of Object.keys(product.downloads)) {
+                if (download.startsWith("streaming/")) {
+                    const path = `/user/downloads/${download.substring(10)}`;
+                    this.crumbs[path] = {
+                        name: ".mp3 Tracks",
+                        title: `${product.name} Tracks`,
+                        path,
+                        parent: product.listing_path,
+                    };
+                }
+            }
         };
         for (const product of Object.values(G_PRODUCTS.product_list)) add_product(product);
 
