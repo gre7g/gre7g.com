@@ -10,6 +10,7 @@ FAIR_TRADE = 3
 NOBODY_LEFT_BEHIND = 41
 REAPERS_LOTTERY = 2
 EXECUTIONERS_GAMBIT = 10
+LONG_WAY_HOME = 65
 TALES_OF_HAYVEN_CELESTIA_1 = 21
 TALES_OF_HAYVEN_CELESTIA_2 = 10
 HAYVEN_CELESTIA_PIN = 2
@@ -746,7 +747,7 @@ PRODUCTS = [
         "<p>292 pages, Explicit Illustrations</p>",
         "/shop/books/long-way-home/paperback",
         ProductId("lwh-paperback"),
-        83,
+        LONG_WAY_HOME,
         18.49,
         [
             "/static/images/products/long-way-home-1.jpg",
@@ -758,7 +759,10 @@ PRODUCTS = [
         media="paperback",
         parent_id=ProductId("lwh"),
         look_inside="/articles/long-way-home",
-        also_available=["https://www.etsy.com/listing/1485185144/paperback-long-way-home"],
+        also_available=[
+            "https://www.etsy.com/listing/1485185144/paperback-long-way-home",
+            "https://payhip.com/b/PpVZv",
+        ],
     ),
     Product(
         "Long Way Home − ebook",
@@ -785,7 +789,7 @@ PRODUCTS = [
         "ebook",
         parent_id=ProductId("lwh"),
         look_inside="/articles/long-way-home",
-        also_available=["https://www.etsy.com/listing/1485243418/e-book-long-way-home", "https://payhip.com/b/PpVZv"],
+        also_available=["https://www.etsy.com/listing/1485243418/e-book-long-way-home"],
     ),
     Product(
         "Long Way Home − audiobook",

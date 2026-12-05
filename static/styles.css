@@ -990,6 +990,12 @@ main > article img {
     --cart-remove-width: 5rem;
 }
 
+#cart .international {
+    margin: 1.5rem 0;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+}
+
 /* Columns live on the list and each row is a subgrid, so the "auto" cost column is sized to the
    widest amount across every row and the quantity spinners stay aligned. */
 #cart > ul {
