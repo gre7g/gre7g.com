@@ -320,7 +320,7 @@ class CheckoutLoadingUI extends InertSection {
         const response = await G_API.post("/api/v1/cart/shipping", {}, true);
         G_UI.sections.checkout.shipping_cost = response.shipping_cost;
         G_UI.sections.checkout.user_status = response.user_status;
-        G_PUBSUB.publish("ui.show_section", {section: "checkout"});
+        G_PUBSUB.publish("ui.show_section", { section: "checkout" });
     }
 }
 /**
