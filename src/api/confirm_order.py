@@ -190,11 +190,7 @@ class ConfirmOrder(LambdaBase):
                     )
 
                 # Sign the downloads
-                downloads = {
-                    key: value
-                    for key, value in product.downloads.items()
-                    if not key.startswith(f"{CONSTANTS.PATHS.STREAMING}/")
-                }
+                downloads = {key: value for key, value in product.downloads.items()}
                 self.sign_downloads(downloads)
                 product.downloads = downloads
 

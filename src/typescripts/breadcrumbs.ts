@@ -84,7 +84,7 @@ export class Breadcrumbs {
             this.show_breadcrumbs(params.path);
         });
         G_PUBSUB.subscribe("navigate.bury_url", (params) => {
-            this.show_breadcrumbs(params.path);
+            this.show_breadcrumbs("/");
         });
 
         // Set titles
