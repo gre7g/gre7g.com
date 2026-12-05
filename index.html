@@ -267,6 +267,27 @@
                 <button id="checkout-button">Checkout</button>
             </section>
 
+            <section id="checkout-loading" role="status" aria-label="Loading checkout" style="display: none">
+                <h1>Checkout</h1>
+                <p class="loading-label">Loading&hellip;</p>
+                <div class="checkout-skeleton" aria-hidden="true">
+                    <div class="skeleton-checkout-row">
+                        <div class="skeleton-checkout-name skeleton-shimmer"></div>
+                        <div class="skeleton-checkout-price skeleton-shimmer"></div>
+                    </div>
+                    <div class="skeleton-checkout-row">
+                        <div class="skeleton-checkout-name skeleton-shimmer"></div>
+                        <div class="skeleton-checkout-price skeleton-shimmer"></div>
+                    </div>
+                    <div class="skeleton-checkout-summary">
+                        <div class="skeleton-summary-line skeleton-shimmer"></div>
+                        <div class="skeleton-summary-line skeleton-shimmer"></div>
+                        <div class="skeleton-summary-line skeleton-shimmer"></div>
+                    </div>
+                    <div class="skeleton-checkout-action skeleton-shimmer"></div>
+                </div>
+            </section>
+
             <section id="checkout" style="display: none">
                 <h1>Checkout</h1>
                 <ul>

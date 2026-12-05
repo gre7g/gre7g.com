@@ -448,6 +448,7 @@ main > form {
 }
 
 #loading .skeleton-shimmer,
+#checkout-loading .skeleton-shimmer,
 #order-loading .skeleton-shimmer,
 #orders-loading .skeleton-shimmer,
 #downloads-loading .skeleton-shimmer {
@@ -472,6 +473,7 @@ main > form {
     width: 65%;
 }
 
+#checkout-loading .loading-label,
 #order-loading .loading-label,
 #orders-loading .loading-label,
 #downloads-loading .loading-label {
@@ -500,6 +502,43 @@ main > form {
 #order-loading .skeleton-summary-line {
     height: 1rem;
     margin-bottom: 0.65rem;
+}
+
+#checkout-loading .skeleton-checkout-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--cream);
+}
+
+#checkout-loading .skeleton-checkout-name {
+    width: min(65%, 22rem);
+    height: 1rem;
+}
+
+#checkout-loading .skeleton-checkout-price {
+    width: 4rem;
+    height: 1rem;
+    margin-left: auto;
+}
+
+#checkout-loading .skeleton-checkout-summary {
+    width: min(50%, 30rem);
+    margin: 1.5rem 0 2rem auto;
+}
+
+#checkout-loading .skeleton-summary-line {
+    height: 1rem;
+    margin-bottom: 0.65rem;
+}
+
+#checkout-loading .skeleton-checkout-action {
+    width: min(100%, 12rem);
+    height: 2.7rem;
 }
 
 #downloads-loading .skeleton-download-card {
@@ -557,6 +596,7 @@ main > form {
 #orders,
 #orders-loading,
 #checkout,
+#checkout-loading,
 #thank-you,
 #look-inside {
     box-sizing: content-box;
@@ -1635,6 +1675,7 @@ main > #extra-space {
 
     #cart > .summary,
     #checkout > .summary,
+    #checkout-loading .skeleton-checkout-summary,
     #order > .available > .summary {
         width: min(100%, 30rem);
     }
@@ -1693,6 +1734,7 @@ main > #extra-space {
 
 @media (prefers-reduced-motion: reduce) {
     #loading .skeleton-shimmer,
+    #checkout-loading .skeleton-shimmer,
     #order-loading .skeleton-shimmer,
     #orders-loading .skeleton-shimmer,
     #downloads-loading .skeleton-shimmer {

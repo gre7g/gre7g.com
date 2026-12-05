@@ -311,14 +311,29 @@ class CartUI extends ListSection {
 }
 
 /**
+ * CheckoutUI is a funny object since it can't be navigated to from an URL. We bury the URL that leads to it. To make a
+ * loader for it, I had to split the work into two classes. This one fetches shipping from the API. The other displays
+ * the checkout page.
+ */
+class CheckoutLoadingUI extends InertSection {
+    override async update() {
+        const response = await G_API.post("/api/v1/cart/shipping", {}, true);
+        G_UI.sections.checkout.shipping_cost = response.shipping_cost;
+        G_UI.sections.checkout.user_status = response.user_status;
+        G_PUBSUB.publish("ui.show_section", {section: "checkout"});
+    }
+}
+/**
  * The checkout page (#checkout).
  *
  * Lists the cart like CartUI, then fetches shipping from the API and shows the subtotal, shipping, and total. It
  * also asks the user to log in, or requires it (for digital downloads), depending on what the API says.
  */
-export class CheckoutUI extends CartUI {
+class CheckoutUI extends CartUI {
     // Order total in dollars; PayPal shows it with the buttons
     total = 0.0;
+    shipping_cost = 0.0;
+    user_status = "";
 
     /**
      * Hook up the login button. (Doesn't subscribe to the cart events like CartUI does.)
@@ -336,24 +351,22 @@ export class CheckoutUI extends CartUI {
 
         // Calculate subtotal
         let subtotal = 0.0;
-        const add_item = (product: Product) => {
+        for (const product of G_CART.contents) {
             subtotal += product.quantity * product.cost_per;
-        };
-        G_CART.contents.forEach(add_item);
+        }
         update_cost(this.section.find(".subtotal .amount"), subtotal);
 
         // Get shipping
-        const response = await G_API.post("/api/v1/cart/shipping", {}, true);
-        update_cost(this.section.find(".shipping .amount"), response?.shipping_cost);
+        update_cost(this.section.find(".shipping .amount"), this.shipping_cost);
 
         // Calculate total
-        this.total = subtotal + response?.shipping_cost;
+        this.total = subtotal + this.shipping_cost;
         update_cost(this.section.find(".total .amount"), this.total);
 
         // Login status message
         const login_status = $("#login_status");
         const place_order = $("#place_order");
-        switch (response.user_status) {
+        switch (this.user_status) {
             case "logged_in":
                 login_status.hide();
                 place_order.show();
@@ -811,6 +824,7 @@ export class UI {
         appearances: new InertSection($("#appearances")),
         cart: new CartUI($("#cart")),
         checkout: new CheckoutUI($("#checkout")),
+        checkout_loading: new CheckoutLoadingUI($("#checkout-loading")),
         contact: new InertSection($("#contact")),
         downloads: new Downloads($("#downloads")),
         downloads_loading: new InertSection($("#downloads-loading")),

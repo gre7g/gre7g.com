@@ -43,7 +43,7 @@ export class Cart {
         });
         // Checkout gets a buried URL so it can't be bookmarked (see UI.bury_url())
         this.button.on("click", async () => {
-            G_PUBSUB.publish("navigate.bury_url", { section: "checkout", path: "/user/cart/checkout" });
+            G_PUBSUB.publish("navigate.bury_url", { section: "checkout_loading", path: "/user/cart/checkout" });
         });
     }
 
