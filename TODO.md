@@ -9,6 +9,7 @@ High Urgency
 - [ ] Putting the first item in your cart shows "no items" for a while before the AJAX completes
 - [ ] In the cart, warn the user that I don't ship physical items outside the US
 - [ ] Update subtotal in cart when someone changes quantity
+- [ ] Checkout doesn't show quantities for items
 
 Moderate Urgency
 ----------------
@@ -51,6 +52,7 @@ Low Urgency
 - [ ] PayPal credentials should be rotated occasionally
 - [ ] Validate e-mail if entered on contact page
 - [ ] Customize cognito e-mails
+- [ ] Clearing the quantity shows $NAN for price
 
 Old and Completed
 -----------------
