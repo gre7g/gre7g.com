@@ -3,7 +3,7 @@ Get list of purchased downloads
 
 GET /api/v1/download. Returns purchased products that have downloads.
 
-REQUIRES: UsersRead
+REQUIRES: UsersRead, DownloadsRead
 """
 
 from aws_lambda_powertools import Logger
@@ -12,7 +12,7 @@ import logging
 import os
 from typing import Any
 
-from constants import CONSTANTS, AuthenticationRequired, Filename, PresignedDict
+from constants import CONSTANTS, AuthenticationRequired, PresignedDict
 from database import User
 from lambda_base import LambdaBase
 

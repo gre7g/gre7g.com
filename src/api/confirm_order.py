@@ -6,7 +6,7 @@ the payment, capture it with PayPal, decrement inventory for physical goods, rec
 clear the cart. The order contents are taken from PayPal's capture response rather than our cart, so we record exactly
 what was paid for.
 
-REQUIRES: AuditRW, CartsRW, ProductsRW, OrdersRW, UsersRW, Gmail
+REQUIRES: AuditRW, CartsRW, ProductsRW, OrdersRW, UsersRW, Gmail, DownloadsRead
 """
 
 from aws_lambda_powertools import Logger

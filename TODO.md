@@ -6,6 +6,9 @@ for tracking tasks, subtasks, and anything else that's more project-oriented.
 
 High Urgency
 ------------
+- [ ] Putting the first item in your cart shows "no items" for a while before the AJAX completes
+- [ ] In the cart, warn the user that I don't ship physical items outside the US
+- [ ] Update subtotal in cart when someone changes quantity
 
 Moderate Urgency
 ----------------
@@ -46,6 +49,8 @@ Low Urgency
       template instead
 - [ ] When the user finishes streaming a book, pop up a suggestion to buy more
 - [ ] PayPal credentials should be rotated occasionally
+- [ ] Validate e-mail if entered on contact page
+- [ ] Customize cognito e-mails
 
 Old and Completed
 -----------------

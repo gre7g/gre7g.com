@@ -54,6 +54,15 @@ class TestTemplate(TestCase):
                     case "CartsRW":
                         function.check_env_var("CARTS_TABLE")
                         function.check_policy(CONSTANTS.POLICIES.TABLE_RW, "CartsTable")
+                    case "DownloadsRead":
+                        function.check_policy(CONSTANTS.POLICIES.S3_READ, "gre7g-com-downloads")
+                    case "GetUser":
+                        function.check_env_var(CONSTANTS.ENV_VAR_NAMES.USER_POOL)
+                        function.check_policy("cognito-idp:AdminGetUser", "UserPool.Arn")
+                    case "Gmail":
+                        function.check_env_var(CONSTANTS.ENV_VAR_NAMES.GMAIL_APP_PASSWORD)
+                        function.check_env_var(CONSTANTS.ENV_VAR_NAMES.GMAIL_SERVER)
+                        function.check_timeout(CONSTANTS.TESTING.EMAIL_TIMEOUT)
                     case "OrdersRead":
                         function.check_env_var("ORDERS_TABLE")
                         function.check_policy(CONSTANTS.POLICIES.TABLE_READ, "OrdersTable")
@@ -72,14 +81,5 @@ class TestTemplate(TestCase):
                     case "UsersRW":
                         function.check_env_var("USERS_TABLE")
                         function.check_policy(CONSTANTS.POLICIES.TABLE_RW, "UsersTable")
-                    case "Gmail":
-                        function.check_env_var(CONSTANTS.ENV_VAR_NAMES.GMAIL_APP_PASSWORD)
-                        function.check_env_var(CONSTANTS.ENV_VAR_NAMES.GMAIL_SERVER)
-                        function.check_timeout(CONSTANTS.TESTING.EMAIL_TIMEOUT)
-                    case "GetUser":
-                        function.check_env_var(CONSTANTS.ENV_VAR_NAMES.USER_POOL)
-                        function.check_policy("cognito-idp:AdminGetUser", "UserPool.Arn")
-                    case "DownloadsRead":
-                        function.check_policy(CONSTANTS.POLICIES.S3_READ, "gre7g-com-downloads")
                     case _:
                         raise ValueError(f"Unknown REQUIRES: {requirement}")

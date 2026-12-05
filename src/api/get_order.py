@@ -3,7 +3,7 @@ Get order
 
 GET /api/v1/order/{order_id}. Returns one of the logged-in user's orders, with fresh download links.
 
-REQUIRES: OrdersRead
+REQUIRES: OrdersRead, DownloadsRead
 """
 
 from aws_lambda_powertools import Logger
