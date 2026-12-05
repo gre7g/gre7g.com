@@ -1071,20 +1071,6 @@ main > article img {
     text-align: left;
 }
 
-#order h2,
-#thank-you h2 {
-    margin: 0.3rem 0 0;
-    color: inherit;
-    font: inherit;
-    font-weight: 700;
-}
-
-#order h2 + ul,
-#thank-you h2 + ul {
-    padding-left: 1.8rem;
-    margin-top: 0;
-}
-
 #order > .available > ul > li {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
@@ -1129,13 +1115,21 @@ main > article img {
     margin: 0;
 }
 
-#downloads > ul > li > div {
+#downloads > ul > li > div,
+#order > .available > ul > li > div,
+#thank-you > ul > li > div {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
 }
 
-#downloads > ul > li > div > a {
+#order > .available > ul > li > div {
+    grid-column: 1 / -1;
+}
+
+#downloads > ul > li > div > a,
+#order > .available > ul > li > div > a,
+#thank-you > ul > li > div > a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1143,13 +1137,17 @@ main > article img {
     text-decoration: none;
 }
 
-#downloads button.stream:not(:disabled) {
+#downloads button.stream:not(:disabled),
+#order button.stream:not(:disabled),
+#thank-you button.stream:not(:disabled) {
     border-color: var(--gold-deep);
     color: var(--ink);
     background: var(--gold);
 }
 
-#downloads button.stream:not(:disabled):hover {
+#downloads button.stream:not(:disabled):hover,
+#order button.stream:not(:disabled):hover,
+#thank-you button.stream:not(:disabled):hover {
     background: var(--gold-deep);
 }
 
@@ -1230,7 +1228,9 @@ main > article img {
 }
 
 button,
-#downloads > ul > li > div > a {
+#downloads > ul > li > div > a,
+#order > .available > ul > li > div > a,
+#thank-you > ul > li > div > a {
     min-height: 2.7rem;
     padding: 0.55rem 1rem;
     border: 1px solid var(--ink);
@@ -1246,7 +1246,9 @@ button,
 }
 
 button:hover,
-#downloads > ul > li > div > a:hover {
+#downloads > ul > li > div > a:hover,
+#order > .available > ul > li > div > a:hover,
+#thank-you > ul > li > div > a:hover {
     transform: translateY(-1px);
     background: var(--blue-dark);
 }

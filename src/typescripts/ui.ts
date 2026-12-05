@@ -391,42 +391,11 @@ share your address, and I won't spam you.`);
 }
 
 /**
- * The list of download links for one product in an order.
- *
- * OrderUI points unordered_list at the product's list before each update().
- */
-class DownloadsUI extends ListSection {
-    // File name -> URL
-    downloads: Record<string, string> = {};
-
-    override async update() {
-        this.unordered_list.empty();
-        const populate_item = (value: [string, string]) => {
-            let [filename, url] = value;
-            const new_item = this.list_item.clone();
-            const a = new_item.find("a");
-            a.attr("href", url);
-            a.text(filename);
-            this.unordered_list.append(new_item);
-        };
-        Object.entries(this.downloads).forEach(populate_item);
-    }
-}
-
-/**
  * The order details page (#order): line items with downloads, totals, and a link to the PayPal transaction.
  */
 class OrderUI extends ListSection {
     // Order to show; set before the section is shown
     order: Order | null = null;
-    downloads: DownloadsUI;
-
-    constructor(section: JQuery<HTMLElement>, downloads: JQuery<HTMLElement>) {
-        // Created before super() so it can grab the downloads template <li> before ListSection detaches it
-        const downloads_ui = new DownloadsUI(downloads);
-        super(section);
-        this.downloads = downloads_ui;
-    }
 
     override async update() {
         this.section.find(".available").toggle(!!this.order);
@@ -447,14 +416,29 @@ class OrderUI extends ListSection {
                     quantity.hide();
                 }
                 update_cost(new_item.find(".amount"), product.cost_per * product.quantity);
-                const section = new_item.find(".downloads");
-                if (Object.keys(product.downloads).length) {
-                    this.downloads.unordered_list = section.find("ul");
-                    this.downloads.downloads = product.downloads;
-                    await this.downloads.update();
-                } else {
-                    section.hide();
+
+                let html = "";
+                let stream: string = "";
+                for (const [download, url] of Object.entries(product.downloads)) {
+                    if (download.startsWith("streaming/")) {
+                        // Streaming links use a button to launch the player
+                        stream = download.split("/").pop() ?? "";
+                        html += `<button class="stream">Stream from Cloud</button>`;
+                    } else {
+                        // Other files use a download link
+                        const type = download.split(".").pop();
+                        html += `<a href="${url}" download="${download}" class="${type}">Download .${type}</a>`;
+                    }
                 }
+                new_item.find("div").html(html);
+
+                // If we created a streaming button, add a click handler
+                if (stream) {
+                    new_item.find("button").on("click", () => {
+                        G_PUBSUB.publish("player.play", { book: product.name, path: stream });
+                    });
+                }
+
                 this.unordered_list.append(new_item);
             }
             update_cost(this.section.find(".subtotal .amount"), this.order.subtotal_cost);
@@ -830,7 +814,7 @@ export class UI {
         downloads_loading: new InertSection($("#downloads-loading")),
         loading: new InertSection($("#loading")),
         look_inside: new SubFile($("#look-inside")),
-        order: new OrderUI($("#order"), $("#order .downloads")),
+        order: new OrderUI($("#order")),
         orders: new OrdersUI($("#orders"), $("#orders .products")),
         order_loading: new InertSection($("#order-loading")),
         orders_loading: new InertSection($("#orders-loading")),
@@ -846,7 +830,7 @@ export class UI {
         products: new ProductsUI($("#products")),
         shop: new ShopUI($("#shop")),
         sitemap: new Sitemap($("#sitemap"), this.breadcrumbs),
-        thank_you: new ThankYou($("#thank-you"), $("#thank-you .downloads")),
+        thank_you: new ThankYou($("#thank-you")),
         track_select: new TrackSelect($("#track-select")),
     };
 
