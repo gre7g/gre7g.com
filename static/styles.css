@@ -320,7 +320,7 @@ footer ul {
     flex: 0 0 auto;
     background-image: url("/static/images/sprites.png");
     background-repeat: no-repeat;
-    background-size: 900% 100%;
+    background-size: 1000% 100%;
     content: "";
 }
 
@@ -329,27 +329,27 @@ footer ul {
 }
 
 #socials > #goodreads > a::before {
-    background-position: 12.5%;
+    background-position: 11.111111%;
 }
 
 #socials > #etsy > a::before {
-    background-position: 25%;
+    background-position: 22.222222%;
 }
 
 #socials > #amazon > a::before {
-    background-position: 37.5%;
+    background-position: 33.333333%;
 }
 
 #socials > #audible > a::before {
-    background-position: 50%;
+    background-position: 44.444444%;
 }
 
 #socials > #bsky > a::before {
-    background-position: 62.5%;
+    background-position: 55.555556%;
 }
 
 #socials > #discord > a::before {
-    background-position: 75%;
+    background-position: 66.666667%;
 }
 
 #cart_button > a {
@@ -358,12 +358,12 @@ footer ul {
 }
 
 #cart_button > a::before {
-    background-position: 87.5%;
+    background-position: 77.777778%;
 }
 
 #socials > .login > button::before,
 #socials > #profile > button::before {
-    background-position: 100%;
+    background-position: 88.888889%;
 }
 
 .social-label {
@@ -935,7 +935,7 @@ main > article img {
     height: 1.75rem;
     background-image: url("/static/images/sprites.png");
     background-repeat: no-repeat;
-    background-size: 900% 100%;
+    background-size: 1000% 100%;
     content: "";
 }
 
@@ -945,15 +945,19 @@ main > article img {
 }
 
 #product-listing .external a.Etsy::before {
-    background-position: 25%;
+    background-position: 22.222222%;
 }
 
 #product-listing .external a.Amazon::before {
-    background-position: 37.5%;
+    background-position: 33.333333%;
 }
 
 #product-listing .external a.Audible::before {
-    background-position: 50%;
+    background-position: 44.444444%;
+}
+
+#product-listing .external a.Payhip::before {
+    background-position: 100%;
 }
 
 #cart ul,
