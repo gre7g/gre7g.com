@@ -6,21 +6,8 @@ for tracking tasks, subtasks, and anything else that's more project-oriented.
 
 High Urgency
 ------------
-- [X] On digital downloads page, streaming link is gone
 - [ ] Need sample data on dev site
-- [X] Need "no downloads" to show on downloads page
 - [ ] On the thank you page, replace the coming soon with a link
-- [ ] Need more immediate response:
-  - [X] Player sample
-  - [X] Player purchase
-  - [X] Order history
-  - [X] Order detail
-  - [X] Digital purchases
-  - [ ] Checkout loading shipping
-  - [X] Contact may need a "sending" message
-  - [X] Remove from cart could say "Removing"
-  - [X] Update password
-- [X] Bounce users from www.gre7g.com to gre7g.com with a 301 moved permanently
 
 Moderate Urgency
 ----------------
@@ -63,6 +50,19 @@ Low Urgency
 
 Old and Completed
 -----------------
+- [X] On digital downloads page, streaming link is gone
+- [X] Need "no downloads" to show on downloads page
+- [X] Bounce users from www.gre7g.com to gre7g.com with a 301 moved permanently
+- [X] Need more immediate response:
+  - [X] Player sample
+  - [X] Player purchase
+  - [X] Order history
+  - [X] Order detail
+  - [X] Digital purchases
+  - [X] Checkout loading shipping
+  - [X] Contact may need a "sending" message
+  - [X] Remove from cart could say "Removing"
+  - [X] Update password
 - [X] Retest checkout (bad client id)
 - [X] Fix login. It needs updated URLs so it won't error out on gre7g.com being unexpected.
 - [X] Contact script failed
