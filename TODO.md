@@ -6,11 +6,10 @@ for tracking tasks, subtasks, and anything else that's more project-oriented.
 
 High Urgency
 ------------
-- [ ] Need sample data on dev site
-- [ ] On the thank you page, replace the coming soon with a link
 
 Moderate Urgency
 ----------------
+- [ ] Need sample data on dev site
 - [ ] Some updates should be done last or async so that the screen updates immediately without waiting for AJAX
 - [ ] Ensure all errors thrown by lambda are legible
 - [ ] Update goodreads profile
@@ -50,6 +49,7 @@ Low Urgency
 
 Old and Completed
 -----------------
+- [X] On the thank you page, replace the coming soon with a link
 - [X] On digital downloads page, streaming link is gone
 - [X] Need "no downloads" to show on downloads page
 - [X] Bounce users from www.gre7g.com to gre7g.com with a 301 moved permanently
