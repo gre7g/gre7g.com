@@ -6,10 +6,6 @@ for tracking tasks, subtasks, and anything else that's more project-oriented.
 
 High Urgency
 ------------
-- [ ] Putting the first item in your cart shows "no items" for a while before the AJAX completes
-- [ ] In the cart, warn the user that I don't ship physical items outside the US
-- [ ] Update subtotal in cart when someone changes quantity
-- [ ] Checkout doesn't show quantities for items
 
 Moderate Urgency
 ----------------
@@ -23,6 +19,7 @@ Moderate Urgency
 - [ ] The JWT signing keys are fetched again on every request.
 - [ ] would be nice if test_requirements also errored if we provide an unneeded resource to a function
 - [ ] Add special handling for 504 errors when the backend times out
+- [ ] Changing a quantity to 0 makes it sold out
 
 Basic Features
 --------------
@@ -56,6 +53,10 @@ Low Urgency
 
 Old and Completed
 -----------------
+- [X] Putting the first item in your cart shows "no items" for a while before the AJAX completes
+- [X] In the cart, warn the user that I don't ship physical items outside the US
+- [X] Update subtotal in cart when someone changes quantity
+- [X] Checkout doesn't show quantities for items
 - [X] On the thank you page, replace the coming soon with a link
 - [X] On digital downloads page, streaming link is gone
 - [X] Need "no downloads" to show on downloads page

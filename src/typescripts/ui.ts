@@ -180,8 +180,10 @@ class ProductUI extends InertSection {
             where = "Audible";
         } else if (url.includes("amazon")) {
             where = "Amazon";
-        } else {
+        } else if (url.includes("etsy")) {
             where = "Etsy";
+        } else {
+            where = "Payhip";
         }
         return `<li><a href="${url}" target="_blank" rel="noopener noreferrer" class="${where}" title="${where}">${where}</a></li>`;
     }
@@ -290,15 +292,19 @@ class CartUI extends ListSection {
                 quantity.val(product.quantity);
                 quantity.on("input", function () {
                     const input = $(this);
+                    let quantity = parseInt(input.val() || "1", 10);
+                    if (quantity < 0 || quantity > 9) {
+                        quantity = 1;
+                        input.val(quantity);
+                    }
                     const product_index = input.closest("li").data("product_index");
-                    G_PUBSUB.publish("cart.update_qty", { product_index, quantity: parseInt(input.val() ?? "0", 10) });
+                    G_PUBSUB.publish("cart.update_qty", { product_index, quantity });
                 });
                 const item_cost = product.cost_per * product.quantity;
                 subtotal += item_cost;
                 update_cost(new_item.find(".ext-cost"), item_cost);
                 new_item.find("button").on("click", function () {
                     const list = $(this).closest("li");
-                    list.find("button").text("Removing...");
                     const product_index = list.data("product_index");
                     G_PUBSUB.publish("cart.delete", { product_index });
                 });

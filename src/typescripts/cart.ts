@@ -79,7 +79,9 @@ export class Cart {
         const item_is_product = (item: Product) => {
             if (item.product_id == product.product_id) {
                 // Found the item, so instead of adding a new entry, just increase how many are in the entry
-                item.quantity++;
+                if (item.quantity < 9) {
+                    item.quantity++;
+                }
                 return true;
             } else {
                 return false;
@@ -94,8 +96,8 @@ export class Cart {
         G_PUBSUB.publish("navigate.go", { path: "/user/cart", save: true });
 
         // Save the cart
-        await G_API.put("/api/v1/cart", { products: this.contents }, true);
         G_PUBSUB.publish("ui.update", undefined);
+        await G_API.put("/api/v1/cart", { products: this.contents }, true);
     }
 
     /**
@@ -103,8 +105,9 @@ export class Cart {
      */
     async empty_cart() {
         this.contents = [];
-        await G_API.put("/api/v1/cart", { products: this.contents }, true);
+        G_PUBSUB.publish("cart.update", undefined);
         G_PUBSUB.publish("ui.update", undefined);
+        await G_API.put("/api/v1/cart", { products: this.contents }, true);
     }
 
     /**
@@ -115,6 +118,7 @@ export class Cart {
      */
     async update_qty(product_index: number, quantity: number) {
         this.contents[product_index].quantity = quantity;
+        G_PUBSUB.publish("cart.update", undefined);
         await G_API.put("/api/v1/cart", { products: this.contents }, true);
     }
 
@@ -127,8 +131,8 @@ export class Cart {
         this.contents.splice(product_index, 1);
 
         // Save the cart
-        await G_API.put("/api/v1/cart", { products: this.contents }, true);
         G_PUBSUB.publish("cart.update", undefined);
+        await G_API.put("/api/v1/cart", { products: this.contents }, true);
     }
 
     /**

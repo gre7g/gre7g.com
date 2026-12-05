@@ -4,15 +4,15 @@ from constants import ProductId, Filename, CONSTANTS
 from database import Product
 
 # Constants:
-SKELETON_CREW = 9
-SMALL_WORLD = 3
-FAIR_TRADE = 5
-NOBODY_LEFT_BEHIND = 46
-REAPERS_LOTTERY = 9
-EXECUTIONERS_GAMBIT = 11
-TALES_OF_HAYVEN_CELESTIA_1 = 12
-TALES_OF_HAYVEN_CELESTIA_2 = 21
-HAYVEN_CELESTIA_PIN = 3
+SKELETON_CREW = 1
+SMALL_WORLD = 1
+FAIR_TRADE = 3
+NOBODY_LEFT_BEHIND = 41
+REAPERS_LOTTERY = 2
+EXECUTIONERS_GAMBIT = 10
+TALES_OF_HAYVEN_CELESTIA_1 = 21
+TALES_OF_HAYVEN_CELESTIA_2 = 10
+HAYVEN_CELESTIA_PIN = 2
 
 PRODUCTS = [
     Product(
@@ -785,7 +785,7 @@ PRODUCTS = [
         "ebook",
         parent_id=ProductId("lwh"),
         look_inside="/articles/long-way-home",
-        also_available=["https://www.etsy.com/listing/1485243418/e-book-long-way-home"],
+        also_available=["https://www.etsy.com/listing/1485243418/e-book-long-way-home", "https://payhip.com/b/PpVZv"],
     ),
     Product(
         "Long Way Home − audiobook",
