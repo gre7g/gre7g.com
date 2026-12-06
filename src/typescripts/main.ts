@@ -9,8 +9,8 @@ import { Player } from "./player";
 import { Product, Products } from "./products";
 import { PubSub } from "./pubsub";
 import { Status } from "./status";
-import { UI } from "./ui";
 import { Theme } from "./theme";
+import { UI } from "./ui";
 
 /**
  * Deployment outputs from the SAM stack, served to the browser as /config.json.
@@ -120,8 +120,6 @@ export class Main {
         G_PUBSUB = new PubSub<Events>();
         G_UI = new UI();
 
-        this.theme.init();
-
         const response: Response = await fetch(CONFIG_URL);
         G_SAM_OUTPUTS = await response.json();
         // ?auth=<id> lets local testing impersonate a user when dummy authentication is enabled
@@ -133,6 +131,7 @@ export class Main {
         this.navigator.init();
         this.status.init();
         this.player.init();
+        this.theme.init();
         G_API.init();
         G_UI.init();
 

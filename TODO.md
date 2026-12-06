@@ -8,7 +8,7 @@ High Urgency
 ------------
 - [X] Checkout should indicate quantity
 - [ ] Report that created an account and the site said he still needed to create one to check out.
-- [ ] Dark mode PR
+- [X] Dark mode PR
 - [ ] Organize products instead of arbitrary
 - [ ] would be nice if test_requirements also errored if we provide an unneeded resource to a function
 - [ ] Monthly reporting
