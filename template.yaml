@@ -130,6 +130,18 @@ Resources:
         RecoveryMechanisms:
           - Name: verified_email
             Priority: 1
+#      EmailConfiguration:
+#        EmailSendingAccount: DEVELOPER      TODO: enable this after AWS SES moves to production mode
+#        From: noreply@gre7g.com
+#        SourceArn: arn:aws:ses:us-east-1:446677925350:identity/gre7g.com
+      VerificationMessageTemplate:
+        DefaultEmailOption: CONFIRM_WITH_CODE
+        EmailSubject: Your verification code for gre7g.com
+        EmailMessage: |
+          <p>Thank you for signing up for an account on gre7g.com!</p>
+          <p>To complete your registration, you will need the verification code: {####}</p>
+          <p>If you received this e-mail in error, please delete it.</p>
+        SmsMessage: "Your verification code for gre7g.com is: {####}"
 
   UserPoolDomain:
     Type: AWS::Cognito::UserPoolDomain
