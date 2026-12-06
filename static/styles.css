@@ -99,11 +99,36 @@ body.dark .drop-down li a:hover {
     background: rgb(229 169 34 / 18%);
 }
 
-body.dark #cart input {
+body.dark #cart input,
+body.dark #contact input,
+body.dark #contact textarea {
     border-color: #6b5b4d;
     color: var(--ink);
     background: #2f2721;
     color-scheme: dark;
+}
+
+body.dark #contact input::placeholder,
+body.dark #contact textarea::placeholder {
+    color: var(--ink-soft);
+}
+
+body.dark #status.info {
+    background: rgb(34 29 25 / 92%);
+}
+
+body.dark #status.warning {
+    border: 1px solid var(--gold);
+    background: #382d25;
+}
+
+body.dark #login_status,
+body.dark #checkout-status {
+    background: #24313a;
+}
+
+body.dark #appearances article {
+    border: 1px solid #6b5b4d;
 }
 
 body.dark #player {
@@ -733,6 +758,16 @@ main > form {
     width: min(45%, 218px);
     height: auto;
     margin: 0 1.25rem 1rem 0;
+}
+
+#ai > img {
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: left;
+}
+
+body.dark #ai > img {
+    object-position: right;
 }
 
 #look-inside div:has(> .number) {
