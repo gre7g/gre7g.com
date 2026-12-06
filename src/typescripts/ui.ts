@@ -273,7 +273,19 @@ class CartUI extends ListSection {
         update_cost(select, G_CART.contents[product_index].cost_per * quantity);
     }
 
-    override async update() {
+    show_cost_per(item: JQuery<HTMLElement>, product: Product) {
+        const cost_per = new Intl.NumberFormat("default", {
+            style: "currency",
+            currency: "USD",
+        }).format(product.cost_per);
+        const ext_cost = new Intl.NumberFormat("default", {
+            style: "currency",
+            currency: "USD",
+        }).format(product.cost_per * product.quantity);
+        item.text(`${cost_per} x ${product.quantity} = ${ext_cost}`);
+    }
+
+    override async update(show_qty: boolean = false) {
         this.unordered_list.empty();
         let subtotal = 0.0;
         for (const [index, product] of G_CART.contents.entries()) {
@@ -302,7 +314,11 @@ class CartUI extends ListSection {
                 });
                 const item_cost = product.cost_per * product.quantity;
                 subtotal += item_cost;
-                update_cost(new_item.find(".ext-cost"), item_cost);
+                if (show_qty && product.quantity > 1) {
+                    this.show_cost_per(new_item.find(".ext-cost"), product);
+                } else {
+                    update_cost(new_item.find(".ext-cost"), item_cost);
+                }
                 new_item.find("button").on("click", function () {
                     const list = $(this).closest("li");
                     const product_index = list.data("product_index");
@@ -352,7 +368,7 @@ class CheckoutUI extends CartUI {
     }
 
     override async update() {
-        await super.update();
+        await super.update(true);
         $("#checkout-status").hide();
 
         // Calculate subtotal

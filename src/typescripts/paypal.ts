@@ -49,7 +49,6 @@ export function load_paypal() {
                  */
                 async onShippingAddressChange(data, actions) {
                     if (data.shippingAddress.countryCode !== "US") {
-                        // TODO: make sure customers from other countries can by digital downloads
                         await actions.reject();
                     }
                 },

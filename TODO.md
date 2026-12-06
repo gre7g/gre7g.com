@@ -6,6 +6,14 @@ for tracking tasks, subtasks, and anything else that's more project-oriented.
 
 High Urgency
 ------------
+- [X] Checkout should indicate quantity
+- [ ] Report that created an account and the site said he still needed to create one to check out.
+- [ ] Dark mode PR
+- [ ] Organize products instead of arbitrary
+- [ ] would be nice if test_requirements also errored if we provide an unneeded resource to a function
+- [ ] Monthly reporting
+- [ ] Customize cognito e-mails
+- [ ] Validate e-mail if entered on contact page
 
 Moderate Urgency
 ----------------
@@ -13,13 +21,12 @@ Moderate Urgency
 - [ ] Some updates should be done last or async so that the screen updates immediately without waiting for AJAX
 - [ ] Ensure all errors thrown by lambda are legible
 - [ ] Update goodreads profile
-- [ ] Organize products instead of arbitrary
 - [ ] What happens if the user pays in another currency? Can that happen?
 - [ ] When the user adds an order, do we reload? Is the list resorted?
 - [ ] The JWT signing keys are fetched again on every request.
-- [ ] would be nice if test_requirements also errored if we provide an unneeded resource to a function
 - [ ] Add special handling for 504 errors when the backend times out
-- [ ] Changing a quantity to 0 makes it sold out
+- [ ] Retest that customers outside the US can buy digital downloads
+- [ ] Better automation for uploading new managed login file
 
 Basic Features
 --------------
@@ -47,12 +54,11 @@ Low Urgency
       template instead
 - [ ] When the user finishes streaming a book, pop up a suggestion to buy more
 - [ ] PayPal credentials should be rotated occasionally
-- [ ] Validate e-mail if entered on contact page
-- [ ] Customize cognito e-mails
-- [ ] Clearing the quantity shows $NAN for price
 
 Old and Completed
 -----------------
+- [X] Clearing the quantity shows $NAN for price
+- [X] Changing a quantity to 0 makes it sold out
 - [X] Putting the first item in your cart shows "no items" for a while before the AJAX completes
 - [X] In the cart, warn the user that I don't ship physical items outside the US
 - [X] Update subtotal in cart when someone changes quantity
