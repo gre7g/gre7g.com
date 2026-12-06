@@ -89,6 +89,7 @@ class Product(Upgradeable):
     short_desc: str
     description: str
     listing_path: str
+    sort_order: int
     product_id: ProductId = field(default_factory=lambda: ProductId(str(uuid1())))
     quantity: int = 0
     cost_per: float = 0.00
@@ -118,6 +119,7 @@ class Product(Upgradeable):
         short_desc = value_dict["short_desc"]
         description = value_dict["description"]
         listing_path = value_dict["listing_path"]
+        sort_order = value_dict["sort_order"]
         product_id = value_dict["product_id"]
         quantity = value_dict["quantity"]
         cost_per = value_dict["cost_per"]
@@ -135,6 +137,7 @@ class Product(Upgradeable):
         assert isinstance(short_desc, str)
         assert isinstance(description, str)
         assert isinstance(listing_path, str)
+        assert isinstance(sort_order, int | Decimal)
         assert isinstance(product_id, str)
         assert isinstance(quantity, int | Decimal)
         assert isinstance(cost_per, float | int | Decimal)
@@ -152,6 +155,7 @@ class Product(Upgradeable):
             short_desc,
             description,
             listing_path,
+            int(sort_order),
             ProductId(product_id),
             int(quantity),
             float(cost_per),
@@ -173,6 +177,7 @@ class Product(Upgradeable):
             "short_desc": self.short_desc,
             "description": self.description,
             "listing_path": self.listing_path,
+            "sort_order": self.sort_order,
             "product_id": self.product_id,
             "quantity": self.quantity,
             "cost_per": float(self.cost_per),

@@ -26,17 +26,20 @@ class BaseTestCase(integration_base.BaseTestCase):
     # Zero-quantity versions of PRODUCT1/PRODUCT4. They share product IDs with the in-stock versions so that a cart
     # holding PRODUCT1/PRODUCT4 can be checked against inventory that has run dry.
     OUT_OF_STOCK1 = Product(
-        "Skeleton Crew", "--", "aa", "books/skeleton-crew", ProductId("p1"), 0, 13.99, media="paperback"
+        "Skeleton Crew", "--", "aa", "books/skeleton-crew", 1, ProductId("p1"), 0, 13.99, media="paperback"
     )
     OUT_OF_STOCK4 = Product(
-        "Long Way Home", "--", "dd", "books/long-way-home", ProductId("p2"), 0, 18.49, media="paperback"
+        "Long Way Home", "--", "dd", "books/long-way-home", 1, ProductId("p2"), 0, 18.49, media="paperback"
     )
     # Physical (paperback) items, one in stock each
-    PRODUCT1 = Product("Skeleton Crew", "--", "aa", "books/skeleton-crew", ProductId("p1"), 1, 13.99, media="paperback")
+    PRODUCT1 = Product(
+        "Skeleton Crew", "--", "aa", "books/skeleton-crew", 1, ProductId("p1"), 1, 13.99, media="paperback"
+    )
     P_DICT1 = {
         "name": "Skeleton Crew",
         "short_desc": "--",
         "description": "aa",
+        "sort_order": 1,
         "listing_path": "books/skeleton-crew",
         "product_id": "p1",
         "quantity": 1,
@@ -51,13 +54,16 @@ class BaseTestCase(integration_base.BaseTestCase):
         "look_inside": "",
         "also_available": [],
     }
-    PRODUCT2 = Product("Long Way Home", "--", "bb", "books/long-way-home", ProductId("p2"), 1, 18.49, media="paperback")
+    PRODUCT2 = Product(
+        "Long Way Home", "--", "bb", "books/long-way-home", 1, ProductId("p2"), 1, 18.49, media="paperback"
+    )
     P_DICT2 = {
         "name": "Long Way Home",
         "short_desc": "--",
         "description": "bb",
         "quantity": 1,
         "cost_per": 18.49,
+        "sort_order": 1,
         "listing_path": "books/long-way-home",
         "product_id": "p2",
         "images": [],
@@ -76,6 +82,7 @@ class BaseTestCase(integration_base.BaseTestCase):
         "--",
         "cc",
         "books/small-world",
+        1,
         ProductId("p3"),
         1,
         15.99,
@@ -89,6 +96,7 @@ class BaseTestCase(integration_base.BaseTestCase):
         "description": "cc",
         "quantity": 1,
         "cost_per": 15.99,
+        "sort_order": 1,
         "listing_path": "books/small-world",
         "product_id": "p3",
         "images": ["test.jpg"],
@@ -103,13 +111,16 @@ class BaseTestCase(integration_base.BaseTestCase):
     }
     # Same product ID as PRODUCT2 but a different description and quantity, so merging a cart holding PRODUCT4 into one
     # holding PRODUCT2 shows which version wins
-    PRODUCT4 = Product("Long Way Home", "--", "dd", "books/long-way-home", ProductId("p2"), 2, 18.49, media="paperback")
+    PRODUCT4 = Product(
+        "Long Way Home", "--", "dd", "books/long-way-home", 1, ProductId("p2"), 2, 18.49, media="paperback"
+    )
     P_DICT4 = {
         "name": "Long Way Home",
         "short_desc": "--",
         "description": "dd",
         "quantity": 2,
         "cost_per": 18.49,
+        "sort_order": 1,
         "listing_path": "books/long-way-home",
         "product_id": "p2",
         "images": [],

@@ -35,6 +35,7 @@ PRODUCTS = [
             <p>SciFi / Action</p>
             """,
         "/shop/books/skeleton-crew",
+        1,
         ProductId("kc1"),
         images=["/static/images/products/skeleton-crew-1.jpg"],
         media="paperback, ebook, audiobook",
@@ -47,6 +48,7 @@ PRODUCTS = [
         "Kanti Cycle 1: Skeleton Crew (paperback, action/adventure sci-fi novel)",
         "<p>220 pages, Illustrated</p>",
         "/shop/books/skeleton-crew/paperback",
+        2,
         ProductId("kc1-paperback"),
         SKELETON_CREW,
         13.99,
@@ -84,6 +86,7 @@ PRODUCTS = [
             </ul>
             """,
         "/shop/books/skeleton-crew/ebook",
+        3,
         ProductId("kc1-ebook"),
         -1,
         4.99,
@@ -120,6 +123,7 @@ PRODUCTS = [
             <p>Digital download is a .zip of DRM-free .mp3 files</p>
             """,
         "/shop/books/skeleton-crew/audiobook",
+        4,
         ProductId("kc1-audiobook"),
         -1,
         16.11,
@@ -153,6 +157,7 @@ PRODUCTS = [
             <p>SciFi / Action</p>
             """,
         "/shop/books/small-world",
+        5,
         ProductId("kc2"),
         images=["/static/images/products/small-world-1.jpg"],
         media="paperback, ebook, audiobook",
@@ -165,6 +170,7 @@ PRODUCTS = [
         "Kanti Cycle 2: Small World (paperback, action/adventure sci-fi novel)",
         "<p>300 pages, Illustrated</p>",
         "/shop/books/small-world/paperback",
+        6,
         ProductId("kc2-paperback"),
         SMALL_WORLD,
         15.99,
@@ -202,6 +208,7 @@ PRODUCTS = [
             </ul>
             """,
         "/shop/books/small-world/ebook",
+        7,
         ProductId("kc2-ebook"),
         -1,
         5.99,
@@ -238,6 +245,7 @@ PRODUCTS = [
             <p>Digital download is a .zip of DRM-free .mp3 files</p>
             """,
         "/shop/books/small-world/audiobook",
+        8,
         ProductId("kc2-audiobook"),
         -1,
         17.40,
@@ -274,6 +282,7 @@ PRODUCTS = [
             <p>SciFi / Action</p>
             """,
         "/shop/books/fair-trade",
+        9,
         ProductId("kc3"),
         images=["/static/images/products/fair-trade-1.jpg"],
         media="paperback, ebook, audiobook",
@@ -286,6 +295,7 @@ PRODUCTS = [
         "Kanti Cycle 3: Fair Trade (paperback, action/adventure sci-fi novel)",
         "<p>334 pages, Illustrated</p>",
         "/shop/books/fair-trade/paperback",
+        10,
         ProductId("kc3-paperback"),
         FAIR_TRADE,
         17.99,
@@ -323,6 +333,7 @@ PRODUCTS = [
             </ul>
             """,
         "/shop/books/fair-trade/ebook",
+        11,
         ProductId("kc3-ebook"),
         -1,
         6.99,
@@ -359,6 +370,7 @@ PRODUCTS = [
             <p>Digital download is a .zip of DRM-free .mp3 files</p>
             """,
         "/shop/books/fair-trade/audiobook",
+        12,
         ProductId("kc3-audiobook"),
         -1,
         21.83,
@@ -397,6 +409,7 @@ PRODUCTS = [
             <p>SciFi / Intrigue</p>
             """,
         "/shop/books/nobody-left-behind",
+        13,
         ProductId("kc3.5"),
         images=["/static/images/products/nobody-left-behind-4.jpg"],
         media="paperback, ebook, audiobook",
@@ -409,6 +422,7 @@ PRODUCTS = [
         "Kanti Cycle 3.5: Nobody Left Behind (paperback, action/adventure sci-fi novel)",
         "<p>228 pages, Illustrated</p>",
         "/shop/books/nobody-left-behind/paperback",
+        14,
         ProductId("kc3.5-paperback"),
         NOBODY_LEFT_BEHIND,
         19.99,
@@ -444,6 +458,7 @@ PRODUCTS = [
             </ul>
             """,
         "/shop/books/nobody-left-behind/ebook",
+        15,
         ProductId("kc3.5-ebook"),
         -1,
         9.99,
@@ -480,6 +495,7 @@ PRODUCTS = [
             <p>Digital download is a .zip of DRM-free .mp3 files</p>
             """,
         "/shop/books/nobody-left-behind/audiobook",
+        16,
         ProductId("kc3.5-audiobook"),
         -1,
         16.11,
@@ -520,6 +536,7 @@ PRODUCTS = [
             <p>SciFi / Mystery</p>
             """,
         "/shop/books/reapers-lottery",
+        17,
         ProductId("tm1"),
         images=["/static/images/products/reapers-lottery-1.jpg"],
         media="paperback, ebook, audiobook",
@@ -532,6 +549,7 @@ PRODUCTS = [
         "The Tori Mysteries 1: Reaper's Lottery (paperback, mystery sci-fi novel)",
         "<p>432 pages, Illustrated</p>",
         "/shop/books/reapers-lottery/paperback",
+        18,
         ProductId("tm1-paperback"),
         REAPERS_LOTTERY,
         16.99,
@@ -564,6 +582,7 @@ PRODUCTS = [
             </ul>
             """,
         "/shop/books/reapers-lottery/ebook",
+        19,
         ProductId("tm1-ebook"),
         -1,
         7.99,
@@ -595,6 +614,7 @@ PRODUCTS = [
             <p>Digital download is a .zip of DRM-free .mp3 files</p>
             """,
         "/shop/books/reapers-lottery/audiobook",
+        20,
         ProductId("tm1-audiobook"),
         -1,
         20.62,
@@ -627,6 +647,7 @@ PRODUCTS = [
             <p>SciFi / Mystery</p>
             """,
         "/shop/books/executioners-gambit",
+        21,
         ProductId("tm2"),
         images=["/static/images/products/executioners-gambit-1.jpg"],
         media="paperback, ebook, audiobook",
@@ -639,6 +660,7 @@ PRODUCTS = [
         "The Tori Mysteries 2: Executioner's Gambit (paperback, mystery sci-fi novel)",
         "<p>493 pages, Illustrated</p>",
         "/shop/books/executioners-gambit/paperback",
+        22,
         ProductId("tm2-paperback"),
         EXECUTIONERS_GAMBIT,
         22.99,
@@ -671,6 +693,7 @@ PRODUCTS = [
             </ul>
             """,
         "/shop/books/executioners-gambit/ebook",
+        23,
         ProductId("tm2-ebook"),
         -1,
         9.99,
@@ -702,6 +725,7 @@ PRODUCTS = [
             <p>Digital download is a .zip of DRM-free .mp3 files</p>
             """,
         "/shop/books/executioners-gambit/audiobook",
+        24,
         ProductId("tm2-audiobook"),
         -1,
         23.39,
@@ -735,6 +759,7 @@ PRODUCTS = [
             </p>
             """,
         "/shop/books/long-way-home",
+        25,
         ProductId("lwh"),
         images=["/static/images/products/long-way-home-1.jpg"],
         media="paperback, ebook, audiobook",
@@ -746,6 +771,7 @@ PRODUCTS = [
         "Long Way Home (paperback, erotica/adventure sci-fi novel)",
         "<p>292 pages, Explicit Illustrations</p>",
         "/shop/books/long-way-home/paperback",
+        26,
         ProductId("lwh-paperback"),
         LONG_WAY_HOME,
         18.49,
@@ -777,6 +803,7 @@ PRODUCTS = [
             </ul>
             """,
         "/shop/books/long-way-home/ebook",
+        27,
         ProductId("lwh-ebook"),
         -1,
         8.99,
@@ -800,6 +827,7 @@ PRODUCTS = [
             <p>Digital download is a .zip of DRM-free .mp3 files</p>
             """,
         "/shop/books/long-way-home/audiobook",
+        28,
         ProductId("lwh-audiobook"),
         -1,
         18.83,
@@ -838,6 +866,7 @@ PRODUCTS = [
             </p>
             """,
         "/shop/books/tales-of-hayven-celestia-1",
+        29,
         ProductId("tohc1"),
         images=["/static/images/products/tales-of-hayven-celestia-1-1.jpg"],
         media="paperback, ebook, audiobook",
@@ -850,6 +879,7 @@ PRODUCTS = [
         "Tales of Hayven Celestia 1 (paperback, short-stories sci-fi anthology)",
         "<p>419 pages, Illustrated</p>",
         "/shop/books/tales-of-hayven-celestia-1/paperback",
+        30,
         ProductId("tohc1-paperback"),
         TALES_OF_HAYVEN_CELESTIA_1,
         18.95,
@@ -881,6 +911,7 @@ PRODUCTS = [
             </ul>
             """,
         "/shop/books/tales-of-hayven-celestia-1/ebook",
+        31,
         ProductId("tohc1-ebook"),
         -1,
         8.99,
@@ -912,6 +943,7 @@ PRODUCTS = [
             <p>Digital download is a .zip of DRM-free .mp3 files</p>
             """,
         "/shop/books/tales-of-hayven-celestia-1/audiobook",
+        32,
         ProductId("tohc1-audiobook"),
         -1,
         27.77,
@@ -939,6 +971,7 @@ PRODUCTS = [
             </p>
             """,
         "/shop/books/tales-of-hayven-celestia-2",
+        33,
         ProductId("tohc2"),
         images=["/static/images/products/tales-of-hayven-celestia-2-1.jpg"],
         media="paperback, ebook",
@@ -951,6 +984,7 @@ PRODUCTS = [
         "Tales of Hayven Celestia 2 (paperback, short-stories sci-fi anthology)",
         "<p>353 pages, Illustrated</p>",
         "/shop/books/tales-of-hayven-celestia-2/paperback",
+        34,
         ProductId("tohc2-paperback"),
         TALES_OF_HAYVEN_CELESTIA_2,
         22.99,
@@ -982,6 +1016,7 @@ PRODUCTS = [
             </ul>
             """,
         "/shop/books/tales-of-hayven-celestia-2/ebook",
+        35,
         ProductId("tohc2-ebook"),
         -1,
         9.99,
@@ -1016,6 +1051,7 @@ PRODUCTS = [
             </p>
             """,
         "/shop/apparel/hayven-celestia-pin",
+        36,
         ProductId("hc-pin"),
         HAYVEN_CELESTIA_PIN,
         13.00,

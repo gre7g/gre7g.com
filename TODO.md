@@ -6,10 +6,6 @@ for tracking tasks, subtasks, and anything else that's more project-oriented.
 
 High Urgency
 ------------
-- [X] Checkout should indicate quantity
-- [ ] Report that created an account and the site said he still needed to create one to check out.
-- [X] Dark mode PR
-- [ ] Organize products instead of arbitrary
 - [ ] would be nice if test_requirements also errored if we provide an unneeded resource to a function
 - [ ] Monthly reporting
 - [ ] Customize cognito e-mails
@@ -57,6 +53,10 @@ Low Urgency
 
 Old and Completed
 -----------------
+- [X] Organize products instead of arbitrary
+- [X] Report that created an account and the site said he still needed to create one to check out.
+- [X] Checkout should indicate quantity
+- [X] Dark mode PR
 - [X] Clearing the quantity shows $NAN for price
 - [X] Changing a quantity to 0 makes it sold out
 - [X] Putting the first item in your cart shows "no items" for a while before the AJAX completes

@@ -12,6 +12,7 @@ export interface Product {
     short_desc: string;
     // HTML description
     description: string;
+    sort_order: number;
     // URL path of the product's listing page, e.g. "/shop/books/skeleton-crew"
     listing_path: string;
     product_id: string;

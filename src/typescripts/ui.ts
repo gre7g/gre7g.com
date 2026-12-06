@@ -74,7 +74,9 @@ class ListSection extends InertSection {
 class ProductsUI extends ListSection {
     override async update() {
         this.unordered_list.empty();
-        const populate_item = (product: Product) => {
+        const product_list = Object.values(G_PRODUCTS.product_list);
+        product_list.sort((a, b) => a.sort_order - b.sort_order);
+        for (const product of product_list) {
             if (!product.parent_id) {
                 const new_item = this.list_item.clone();
                 new_item.find("a").attr("href", product.listing_path);
@@ -82,8 +84,7 @@ class ProductsUI extends ListSection {
                 new_item.find(".product-name").text(product.name);
                 this.unordered_list.append(new_item);
             }
-        };
-        Object.values(G_PRODUCTS.product_list).forEach(populate_item);
+        }
         this.unordered_list.find("a").on("click", G_PUBSUB.link);
     }
 }
