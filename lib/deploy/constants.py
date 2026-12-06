@@ -8,6 +8,8 @@ from typing import NewType, Any
 # Types:
 # NewType aliases are plain str at runtime; they exist so mypy catches mixed-up identifiers.
 AuditObj = dict[str, Any]
+AuditPath = NewType("AuditPath", Path)
+AuditPair = tuple[AuditPath, AuditObj]
 EnvVar = NewType("EnvVar", str)
 Filename = NewType("Filename", str)
 GroupId = NewType("GroupId", str)
@@ -22,6 +24,13 @@ UserId = NewType("UserId", str)
 Policies = list[tuple[PolicyName, ResourceName]]
 
 
+class MonthSelect(Enum):
+    """Month select options"""
+
+    LAST_MONTH = auto()
+    CURRENT_MONTH = auto()
+
+
 class AuditLogEvent(StrEnum):
     """Audit log event types (the lowercase member name is stored as the "event" field)"""
 
@@ -29,6 +38,8 @@ class AuditLogEvent(StrEnum):
     PLACE_ORDER = auto()
     CONFIRM_ORDER = auto()
     CART_MERGE = auto()
+    ROYALTY_CALCULATED = auto()
+    ROYALTY_PAID = auto()
 
 
 class ProductStatus(StrEnum):

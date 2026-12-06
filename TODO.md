@@ -7,7 +7,6 @@ for tracking tasks, subtasks, and anything else that's more project-oriented.
 High Urgency
 ------------
 - [ ] Monthly reporting
-- [X] Customize cognito e-mails
 
 Moderate Urgency
 ----------------
@@ -51,6 +50,7 @@ Low Urgency
 
 Old and Completed
 -----------------
+- [X] Customize cognito e-mails
 - [X] would be nice if test_requirements also errored if we provide an unneeded resource to a function
 - [X] Validate e-mail if entered on contact page
 - [X] Organize products instead of arbitrary

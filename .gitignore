@@ -5,6 +5,7 @@
 __pycache__/
 audit_log/
 dist/
+notes/generated_report.html
 coverage.json
 htmlcov/
 node_modules/
