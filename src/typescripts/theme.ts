@@ -6,28 +6,29 @@ const THEME_KEY = "theme";
  * Light/dark theme toggle stored in localStorage, falling back to the OS preference.
  */
 export class Theme {
-    init() {
+    body: JQuery<HTMLInputElement> = $("body");
+    input: JQuery<HTMLInputElement> = $("#theme-toggle > input");
 
-        $("#theme-toggle > input").on("change", () => {
-            Theme.toggle();
+    init() {
+        this.input.on("change", () => {
+            this.toggle();
         });
 
-
-        const savedTheme = localStorage.getItem(THEME_KEY);
-        if (savedTheme) {
-            $("body").toggleClass("dark", savedTheme === "dark");
-            $("#theme-toggle > input").prop("checked", savedTheme === "dark");
+        const saved_theme = localStorage.getItem(THEME_KEY);
+        if (saved_theme) {
+            this.body.toggleClass("dark", saved_theme === "dark");
+            this.input.prop("checked", saved_theme === "dark");
         } else {
-            const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-            $("body").toggleClass("dark", prefersDark);
-            $("#theme-toggle > input").prop("checked", prefersDark);
+            const prefers_dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+            this.body.toggleClass("dark", prefers_dark);
+            this.input.prop("checked", prefers_dark);
         }
     }
 
-    static toggle() {
-        const isDark = $("body").hasClass("dark");
-        $("body").toggleClass("dark", !isDark);
-        $("#theme-toggle > input").prop("checked", !isDark);
-        localStorage.setItem(THEME_KEY, !isDark ? "dark" : "light");
+    toggle() {
+        const is_dark = this.body.hasClass("dark");
+        this.body.toggleClass("dark", !is_dark);
+        this.input.prop("checked", !is_dark);
+        localStorage.setItem(THEME_KEY, !is_dark ? "dark" : "light");
     }
 }
