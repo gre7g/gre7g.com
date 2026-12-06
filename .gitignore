@@ -12,3 +12,6 @@ scratch/
 package-lock.json
 *.kra-autosave.kra
 *.*~
+
+# pnpm artifacts
+pnpm-lock.yaml

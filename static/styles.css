@@ -37,6 +37,63 @@ body {
     text-align: justify;
 }
 
+body.dark {
+     --ink: #f2e8d9;
+    --ink-soft: #b8a896;
+    --gold: #e5a922;
+    --gold-deep: #f2be42;
+    --cream: #2b241f;
+    --paper: #221d19;
+    --blue: #8fb1c4;
+    --blue-dark: #9ec3d6;
+    --line: #3e342c;
+    --shadow: 0 1rem 2.5rem rgb(0 0 0 / 45%);
+
+    color: var(--ink);
+    background: radial-gradient(ellipse at 12% 0%, rgb(229 169 34 / 8%), transparent 30rem), #181411;
+}
+
+body.dark header {
+    background: linear-gradient(118deg, #27201a 0%, #312820 58%, #1e1814 100%);
+    border-bottom-color: var(--gold);
+    box-shadow: 0 0.35rem 1.2rem rgb(0 0 0 / 45%);
+}
+
+body.dark #nav-bar > li:not(#home_link) > a,
+body.dark #nav-bar > li > span,
+body.dark #nav-bar > li > button,
+body.dark #socials > li > a,
+body.dark #socials > li > button,
+body.dark #socials > li > label {
+    border-color: rgb(242 232 217 / 14%);
+    background: rgb(255 248 235 / 8%);
+}
+
+body.dark #nav-bar > li:not(#home_link) > a:hover,
+body.dark #nav-bar > li > span:hover,
+body.dark #nav-bar > li > button:hover,
+body.dark #socials > li > a:hover,
+body.dark #socials > li > button:hover,
+body.dark #socials > li > label:hover {
+    background: rgb(255 248 235 / 16%);
+    box-shadow: 0 0.25rem 0.7rem rgb(0 0 0 / 35%);
+}
+
+body.dark #nav-bar #home_link > a img,
+body.dark #socials > li > a::before,
+body.dark #socials > li > button::before,
+body.dark #theme-toggle > label::before {
+    filter: brightness(0) invert(0.92) sepia(0.14) saturate(0.75);
+}
+
+body.dark footer {
+    background: #120f0c;
+}
+
+body.dark a:hover {
+    color: var(--gold-deep);
+}
+
 a {
     color: var(--blue-dark);
     text-decoration-thickness: 1px;
@@ -175,7 +232,8 @@ footer ul {
 #socials > li > a,
 #socials > li > button,
 #nav-bar > li.login > a,
-#cart_button > a {
+#cart_button > a, 
+#theme-toggle > label {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
@@ -194,6 +252,12 @@ footer ul {
         box-shadow 140ms ease;
 }
 
+#theme-toggle > input {
+    height: 0;
+    width: 0;
+    visibility: hidden;
+}
+
 #nav-bar > li > span {
     cursor: default;
 }
@@ -204,7 +268,8 @@ footer ul {
 #socials > li > a:hover,
 #socials > li > button:hover,
 #nav-bar > li.login > a:hover,
-#cart_button > a:hover {
+#cart_button > a:hover,
+#theme-toggle > label:hover {
     transform: translateY(-1px);
     color: var(--ink);
     background: var(--paper);
@@ -275,12 +340,24 @@ footer ul {
     color: #8d5100;
 }
 
-#socials > li > a {
+#socials > li > a,
+#socials > li > label {
     min-height: 2.75rem;
     padding: 0.25rem 0.65rem;
     border-color: transparent;
     background: rgb(255 253 248 / 45%);
     font-size: 0.86rem;
+}
+
+#socials > #cart_button > a,
+#socials > #theme-toggle > label {
+    min-width: 2.75rem;
+    padding: 0.45rem;
+}
+
+#socials > #cart_button > a:empty,
+#socials > #theme-toggle > label {
+    width: 2.75rem;
 }
 
 #socials > #patreon > a,
@@ -313,14 +390,15 @@ footer ul {
 #socials > #discord > a::before,
 #socials > .login > button::before,
 #socials > #profile > button::before,
-#cart_button > a::before {
+#cart_button > a::before,
+#theme-toggle > label::before {
     display: block;
     width: 1.75rem;
     height: 1.75rem;
     flex: 0 0 auto;
     background-image: url("/static/images/sprites.png");
     background-repeat: no-repeat;
-    background-size: 1000% 100%;
+    background-size: 1200% 100%;
     content: "";
 }
 
@@ -329,27 +407,27 @@ footer ul {
 }
 
 #socials > #goodreads > a::before {
-    background-position: 11.111111%;
+    background-position: 9.090909%;
 }
 
 #socials > #etsy > a::before {
-    background-position: 22.222222%;
+    background-position: 18.181818%;
 }
 
 #socials > #amazon > a::before {
-    background-position: 33.333333%;
+    background-position: 27.272727%;
 }
 
 #socials > #audible > a::before {
-    background-position: 44.444444%;
+    background-position: 36.363636%;
 }
 
 #socials > #bsky > a::before {
-    background-position: 55.555556%;
+    background-position: 45.454545%;
 }
 
 #socials > #discord > a::before {
-    background-position: 66.666667%;
+    background-position: 54.545455%;
 }
 
 #cart_button > a {
@@ -358,12 +436,20 @@ footer ul {
 }
 
 #cart_button > a::before {
-    background-position: 77.777778%;
+    background-position: 63.636364%;
 }
 
 #socials > .login > button::before,
 #socials > #profile > button::before {
-    background-position: 88.888889%;
+    background-position: 72.727273%;
+}
+
+#socials > #theme-toggle > label::before {
+    background-position: 90.909091%
+}
+
+#socials > #theme-toggle > input:checked + label::before {
+    background-position: 100%;
 }
 
 .social-label {
@@ -372,6 +458,17 @@ footer ul {
     height: 1px;
     overflow: hidden;
     white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+#theme-toggle > input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    overflow: hidden;
     clip-path: inset(50%);
 }
 

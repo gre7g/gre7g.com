@@ -1,6 +1,6 @@
 {
     "compilerOptions": {
-        "types": ["jquery", "vite/config"],
+        "types": ["jquery", "vite/client"],
         "target": "ES2022",
         "module": "ESNext",
         "moduleResolution": "bundler",

@@ -10,6 +10,7 @@ import { Product, Products } from "./products";
 import { PubSub } from "./pubsub";
 import { Status } from "./status";
 import { UI } from "./ui";
+import { Theme } from "./theme";
 
 /**
  * Deployment outputs from the SAM stack, served to the browser as /config.json.
@@ -100,6 +101,7 @@ export class Main {
     navigator = new Navigator();
     status = new Status($("#status"));
     player = new Player();
+    theme = new Theme();
 
     /**
      * Create the global singletons, load configuration and data, wire up event handlers, and route to the URL.
@@ -117,6 +119,8 @@ export class Main {
         G_PRODUCTS = new Products();
         G_PUBSUB = new PubSub<Events>();
         G_UI = new UI();
+
+        this.theme.init();
 
         const response: Response = await fetch(CONFIG_URL);
         G_SAM_OUTPUTS = await response.json();
