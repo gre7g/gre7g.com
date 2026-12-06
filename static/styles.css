@@ -94,6 +94,18 @@ body.dark a:hover {
     color: var(--gold-deep);
 }
 
+body.dark .drop-down li a:hover {
+    color: var(--ink);
+    background: rgb(229 169 34 / 18%);
+}
+
+body.dark #cart input {
+    border-color: #6b5b4d;
+    color: var(--ink);
+    background: #2f2721;
+    color-scheme: dark;
+}
+
 a {
     color: var(--blue-dark);
     text-decoration-thickness: 1px;
@@ -1032,7 +1044,7 @@ main > article img {
     height: 1.75rem;
     background-image: url("/static/images/sprites.png");
     background-repeat: no-repeat;
-    background-size: 1000% 100%;
+    background-size: 1200% 100%;
     content: "";
 }
 
@@ -1042,19 +1054,19 @@ main > article img {
 }
 
 #product-listing .external a.Etsy::before {
-    background-position: 22.222222%;
+    background-position: 18.181818%;
 }
 
 #product-listing .external a.Amazon::before {
-    background-position: 33.333333%;
+    background-position: 27.272727%;
 }
 
 #product-listing .external a.Audible::before {
-    background-position: 44.444444%;
+    background-position: 36.363636%;
 }
 
 #product-listing .external a.Payhip::before {
-    background-position: 100%;
+    background-position: 81.818182%;
 }
 
 #cart ul,
