@@ -9,7 +9,6 @@ High Urgency
 - [ ] would be nice if test_requirements also errored if we provide an unneeded resource to a function
 - [ ] Monthly reporting
 - [ ] Customize cognito e-mails
-- [ ] Validate e-mail if entered on contact page
 
 Moderate Urgency
 ----------------
@@ -53,6 +52,7 @@ Low Urgency
 
 Old and Completed
 -----------------
+- [X] Validate e-mail if entered on contact page
 - [X] Organize products instead of arbitrary
 - [X] Report that created an account and the site said he still needed to create one to check out.
 - [X] Checkout should indicate quantity

@@ -1536,6 +1536,17 @@ textarea {
     width: 100%;
 }
 
+/* Blank is valid (the field is optional), so only a malformed address matches. */
+#contact #email:user-invalid {
+    border-color: #c62828;
+    box-shadow: 0 0 0 2px #c62828;
+}
+
+body.dark #contact #email:user-invalid {
+    border-color: #e07a6e;
+    box-shadow: 0 0 0 1px #e07a6e;
+}
+
 #contact .email-field span {
     text-align: right;
 }
