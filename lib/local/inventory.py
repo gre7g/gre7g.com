@@ -166,7 +166,7 @@ PRODUCTS = [
         "<p>300 pages, Illustrated</p>",
         "/shop/books/small-world/paperback",
         ProductId("kc2-paperback"),
-        3,
+        SMALL_WORLD,
         15.99,
         [
             "/static/images/products/small-world-1.jpg",
