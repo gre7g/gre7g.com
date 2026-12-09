@@ -6,7 +6,6 @@ for tracking tasks, subtasks, and anything else that's more project-oriented.
 
 High Urgency
 ------------
-- [ ] sitemap links to audiobook streams need to show a useful error
 
 Moderate Urgency
 ----------------
@@ -50,6 +49,7 @@ Low Urgency
 
 Old and Completed
 -----------------
+- [X] sitemap links to audiobook streams need to show a useful error
 - [X] don't allow submit on a bad email address
 - [X] Changing a quantity to "" makes it sold out (says barry)
 - [X] Monthly reporting

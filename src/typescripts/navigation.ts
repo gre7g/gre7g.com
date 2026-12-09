@@ -162,10 +162,9 @@ export class Navigator {
                         // URL /user/downloads/{book}
                         G_UI.sections.track_select.path = parts[3];
                         try {
+                            G_UI.sections.track_select.download = null;
                             G_UI.sections.track_select.download = await G_API.get(`/api/v1/download/${parts[3]}/0`);
-                        } catch {
-                            G_PUBSUB.publish("user.login", undefined);
-                        }
+                        } catch {}
                         G_PUBSUB.publish("ui.show_section", { section: "track_select" });
                     } else {
                         G_PUBSUB.publish("ui.show_section", { section: "shop" });

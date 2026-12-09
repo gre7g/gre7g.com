@@ -795,7 +795,8 @@ class TrackSelect extends ListSection {
 
     override async update(): Promise<void> {
         this.unordered_list.empty();
-        const book = this.download?.book ?? "Unknown";
+        const book = this.download?.book ?? "Not Found";
+        this.section.find(".note").toggle(this.download === null);
         this.section.find("h1").text(book);
         if (this.download) {
             for (const [track_num, filename] of this.download.filenames.entries()) {
