@@ -17,13 +17,10 @@ Moderate Urgency
 - [ ] When the user adds an order, do we reload? Is the list resorted?
 - [ ] The JWT signing keys are fetched again on every request.
 - [ ] Add special handling for 504 errors when the backend times out
-- [ ] Retest that customers outside the US can buy digital downloads
 - [ ] Better automation for uploading new managed login file
 
 Basic Features
 --------------
-- [ ] Is everything logged on purchase completion (like fees)?
-- [ ] Test narrow and on phone
 
 Low Urgency
 -----------
@@ -49,6 +46,9 @@ Low Urgency
 
 Old and Completed
 -----------------
+- [X] Retest that customers outside the US can buy digital downloads
+- [X] Is everything logged on purchase completion (like fees)?
+- [X] Test narrow and on phone
 - [X] sitemap links to audiobook streams need to show a useful error
 - [X] don't allow submit on a bad email address
 - [X] Changing a quantity to "" makes it sold out (says barry)
