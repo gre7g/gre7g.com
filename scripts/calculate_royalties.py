@@ -193,6 +193,7 @@ class RoyaltyCalculator:
     audit_bucket: str = AUDIT_BUCKET
     pos_balance_owed: float = 0.0
     live_fire: bool = False  # Not a dry run
+    report_written: bool = False
 
     def __post_init__(self):
         self.financials = Financials(self.month_start, self.month_end)
@@ -308,10 +309,13 @@ class RoyaltyCalculator:
     def check_this_month_entries(self) -> bool:
         """Check this month's audit entries"""
         entries_found = False
+        self.report_written = False
         for key, record in get_sorted_records(self.audit_bucket, MonthSelect.CURRENT_MONTH):
             if record["event"] in [AuditLogEvent.ROYALTY_CALCULATED, AuditLogEvent.ROYALTY_PAID]:
                 self.pos_balance_owed = record["pos_new_balance_owed"]
                 entries_found = True
+            if record["event"] == AuditLogEvent.ROYALTY_CALCULATED:
+                self.report_written = True
         return entries_found
 
     def create_payment_entries(self):
@@ -744,6 +748,14 @@ class RoyaltyCalculator:
 </html>
 """)
 
+    def write_audit(self):
+        """Write the month's royalties report to audit"""
+        assert not self.report_written
+        LOG.info("Writing royalties report to audit %r", self.financials)
+        if self.live_fire:
+            audit_log(AuditLogEvent.ROYALTY_CALCULATED, **self.financials.to_dict())
+            self.report_written = True
+
 
 def main():
     logging.basicConfig(level=logging.INFO)
@@ -761,6 +773,7 @@ def main():
     calculator.find_audiobook_sales()
     calculator.calculate_totals()
     calculator.generate_report(Path(__file__).parents[1] / "notes" / "generated_report.html")
+    calculator.write_audit()
 
 
 if __name__ == "__main__":
