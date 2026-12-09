@@ -153,7 +153,7 @@ export class Breadcrumbs {
      */
     show_sitemap(list: JQuery<HTMLElement>, crumb: Crumb) {
         const name = crumb.name ? crumb.name : "Gre7g&rsquo;s Bookshop";
-        const html = `<li><a href="${crumb.path}">${name}</a></li>`;
+        const html = `<li><a href="${crumb.path}" class="internal">${name}</a></li>`;
         const child = list.append(html).children().last();
         if (crumb.children) {
             const sublist = child.append("<ul></ul>").find("ul");
@@ -161,7 +161,6 @@ export class Breadcrumbs {
                 this.show_sitemap(sublist, this.crumbs[child_path]);
             }
         }
-        list.find("a").on("click", G_PUBSUB.link);
     }
 
     /**
