@@ -36,7 +36,10 @@ export class Contact {
         this.button.on("click", async () => {
             await this.submit();
         });
-        this.name.on("change", async () => {
+        this.name.on("input", async () => {
+            await this.update();
+        });
+        this.email.on("input", async () => {
             await this.update();
         });
         this.message.on("input", async () => {
@@ -52,7 +55,8 @@ export class Contact {
     async update() {
         const placeholder = (await G_API.logged_in()) ? "address on file" : DEFAULT_EMAIL;
         this.email.attr("placeholder", placeholder);
-        this.button.prop("disabled", !(this.name.val() && this.message.val()));
+        const valid = this.name.val() && this.message.val() && this.email.is(":valid");
+        this.button.prop("disabled", !valid);
     }
 
     /**

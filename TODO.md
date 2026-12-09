@@ -6,7 +6,7 @@ for tracking tasks, subtasks, and anything else that's more project-oriented.
 
 High Urgency
 ------------
-- [ ] Monthly reporting
+- [ ] sitemap links to audiobook streams need to show a useful error
 
 Moderate Urgency
 ----------------
@@ -50,6 +50,9 @@ Low Urgency
 
 Old and Completed
 -----------------
+- [X] don't allow submit on a bad email address
+- [X] Changing a quantity to "" makes it sold out (says barry)
+- [X] Monthly reporting
 - [X] Customize cognito e-mails
 - [X] would be nice if test_requirements also errored if we provide an unneeded resource to a function
 - [X] Validate e-mail if entered on contact page
@@ -58,7 +61,6 @@ Old and Completed
 - [X] Checkout should indicate quantity
 - [X] Dark mode PR
 - [X] Clearing the quantity shows $NAN for price
-- [X] Changing a quantity to 0 makes it sold out
 - [X] Putting the first item in your cart shows "no items" for a while before the AJAX completes
 - [X] In the cart, warn the user that I don't ship physical items outside the US
 - [X] Update subtotal in cart when someone changes quantity
