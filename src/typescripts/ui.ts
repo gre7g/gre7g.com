@@ -8,6 +8,7 @@ import { Order, has_physical } from "./orders";
 import { check_password, PasswordStatus } from "./password";
 import { Download } from "./player";
 import { Product } from "./products";
+import {STORIES} from "./story_data";
 
 // Constants:
 const SERIES_PATTERN = /[\d.]+/;
@@ -812,6 +813,18 @@ class TrackSelect extends ListSection {
     }
 }
 
+class PatreonIndex extends ListSection {
+    override async update(): Promise<void> {
+        this.unordered_list.empty();
+        for (const story of STORIES) {
+            const new_item =this.list_item.clone();
+            new_item.find(".icon").addClass(story.icon);
+            new_item.find("p").html(story.title);
+            this.unordered_list.append(new_item);
+        }
+    }
+}
+
 /**
  * All the page sections and the header controls.
  *
@@ -849,6 +862,7 @@ export class UI {
             $("#strength"),
             $("#repeat"),
         ),
+        patreon_index: new PatreonIndex($("#patreon-index")),
         privacy: new InertSection($("#privacy")),
         product: new ProductUI($("#product-listing"), $("#example"), $("#views")),
         products: new ProductsUI($("#products")),

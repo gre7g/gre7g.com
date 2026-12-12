@@ -19,9 +19,6 @@ Moderate Urgency
 - [ ] Add special handling for 504 errors when the backend times out
 - [ ] Better automation for uploading new managed login file
 
-Basic Features
---------------
-
 Low Urgency
 -----------
 - [ ] Bugs found while writing TypeScript tests (each has a `test.fails` test -- drop the `.fails` once fixed):
@@ -43,6 +40,7 @@ Low Urgency
       template instead
 - [ ] When the user finishes streaming a book, pop up a suggestion to buy more
 - [ ] PayPal credentials should be rotated occasionally
+- [ ] On mobile, replacing a cart quantity with 0 changes it to sold out
 
 Old and Completed
 -----------------

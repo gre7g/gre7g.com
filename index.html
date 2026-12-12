@@ -74,16 +74,26 @@
                     <li>
                         <a href="/gre7g/about" class="internal"><span>About</span></a>
                     </li>
+                    <li class="login"><button type="button" aria-label="Log in" title="Log in"></button></li>
+                    <li id="profile" style="display: none">
+                        <button
+                            type="button"
+                            aria-label="User Menu"
+                            aria-expanded="false"
+                            aria-controls="profile-menu"
+                            title="User Menu"
+                        ></button>
+                        <ul id="profile-menu" class="drop-down" style="display: none">
+                            <li><a href="/user/password" class="internal">Change Password</a></li>
+                            <li><a href="/user/orders" class="internal">Order History</a></li>
+                            <li><a href="/user/downloads" class="internal">Digital Purchases</a></li>
+                            <li><a class="logout">Logout</a></li>
+                        </ul>
+                    </li>
                 </ul>
                 <ul id="socials">
-                    <li id="patreon">
-                        <a
-                            href="https://www.patreon.com/c/goataroo"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title="Patreon"
-                            ><span class="social-label">Patreon</span></a
-                        >
+                    <li>
+                        <a href="/patreon" class="internal"><span>Patreon Index</span></a>
                     </li>
                     <li id="goodreads">
                         <a
@@ -134,22 +144,6 @@
                             title="Discord"
                             ><span class="social-label">discord</span></a
                         >
-                    </li>
-                    <li class="login"><button type="button" aria-label="Log in" title="Log in"></button></li>
-                    <li id="profile" style="display: none">
-                        <button
-                            type="button"
-                            aria-label="User Menu"
-                            aria-expanded="false"
-                            aria-controls="profile-menu"
-                            title="User Menu"
-                        ></button>
-                        <ul id="profile-menu" class="drop-down" style="display: none">
-                            <li><a href="/user/password" class="internal">Change Password</a></li>
-                            <li><a href="/user/orders" class="internal">Order History</a></li>
-                            <li><a href="/user/downloads" class="internal">Digital Purchases</a></li>
-                            <li><a class="logout">Logout</a></li>
-                        </ul>
                     </li>
                     <li id="cart_button">
                         <a href="/user/cart" class="internal" aria-label="Shopping cart" title="Shopping Cart"></a>
@@ -630,7 +624,67 @@
                 <button>Back</button>
             </section>
 
-            <section id="extra-space" style="display: none"></section>
+            <section id="patreon-index" style="display: none">
+                <h1>Patreon Stories</h1>
+                <p>
+                    All this content and more, including art and your opportunity to discuss and even suggest what I
+                    should write next can be found on the
+                    <a href="https://www.patreon.com/c/goataroo" target="_blank" rel="noopener noreferrer"
+                        >Goataroo Patreon</a
+                    >!
+                </p>
+                <p class="note" style="display: none">
+                    <a class="login">Log in</a> to access handy features like filtering and tracking the stories
+                    you&rsquo;ve read.
+                </p>
+                <button disabled>Filter</button>
+                <div class="filter" style="display: none">
+                    <p>Show only:</p>
+                    <div>
+                        <span
+                            ><input type="checkbox" id="filter-read" checked /><label for="filter-read"
+                                >Read</label
+                            ></span
+                        >
+                        <span>
+                            <input type="checkbox" id="filter-unread" checked /><label for="filter-unread"
+                                >Unread</label
+                            >
+                        </span>
+                    </div>
+                    <p>and</p>
+                    <div>
+                        <span>
+                            <input type="checkbox" id="filter-liked" checked /><label for="filter-liked">Liked</label>
+                        </span>
+                        <span>
+                            <input type="checkbox" id="filter-loved" checked /><label for="filter-loved">Loved</label>
+                        </span>
+                        <span>
+                            <input type="checkbox" id="filter-no-vote" checked /><label for="filter-no-vote"
+                                >No Vote</label
+                            >
+                        </span>
+                        <span>
+                            <input type="checkbox" id="filter-disliked" checked /><label for="filter-disliked"
+                                >Disliked</label
+                            >
+                        </span>
+                    </div>
+                </div>
+                <ul>
+                    <li>
+                        <img class="icon" /><img class="vote" />
+                        <p></p>
+                        <input type="text" class="notes" disabled />
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sitemap" style="display: none">
+                <h1>Site Map</h1>
+                <ul></ul>
+            </section>
 
             <div id="player" style="display: none">
                 <img />
@@ -643,10 +697,8 @@
                 <audio controls></audio>
             </div>
 
-            <section id="sitemap" style="display: none">
-                <h1>Site Map</h1>
-                <ul></ul>
-            </section>
+            <!-- must be last section -->
+            <section id="extra-space" style="display: none"></section>
         </main>
 
         <footer>

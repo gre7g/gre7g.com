@@ -72,6 +72,7 @@ export class Breadcrumbs {
         "/gre7g/about": { name: "About Gre7g Luterman", path: "/gre7g/about", parent: "/" },
         "/gre7g/appearances": { name: "Upcoming Appearances", path: "/gre7g/appearances", parent: "/gre7g/about" },
         "/gre7g/contact": { name: "Contact Me", path: "/gre7g/contact", parent: "/gre7g/about" },
+        "/patreon": { name: "Patreon Story Index", path: "/patreon", parent: "/" },
         "/shop/products": { name: "Products", path: "/shop/products", parent: "/" },
         "/user/cart": { name: "Shopping Cart", path: "/user/cart", parent: "/user/orders" },
         "/user/downloads": { name: "Digital Purchases", path: "/user/downloads", parent: "/user/orders" },
