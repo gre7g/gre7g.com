@@ -893,7 +893,7 @@ export class UI {
             await this.update_header();
         });
 
-        $("#socials > .login > button").on("click", () => {
+        $("#nav-bar > .login > button").on("click", () => {
             G_PUBSUB.publish("user.login", undefined);
         });
 
@@ -943,6 +943,6 @@ export class UI {
         // Login button or profile menu is visible depending on whether the user is logged in
         const logged_in = await G_API.logged_in();
         this.profile_menu.section.toggle(logged_in);
-        $("#socials > .login").toggle(!logged_in);
+        $("#nav-bar > .login").toggle(!logged_in);
     }
 }

@@ -82,6 +82,8 @@ body.dark #socials > li > label:hover {
 body.dark #nav-bar #home_link > a img,
 body.dark #socials > li > a::before,
 body.dark #socials > li > button::before,
+body.dark #nav-bar > .login > button::before,
+body.dark #nav-bar > #profile > button::before,
 body.dark #theme-toggle > label::before {
     filter: brightness(0) invert(0.92) sepia(0.14) saturate(0.75);
 }
@@ -416,8 +418,8 @@ footer ul {
     padding: 0.45rem;
 }
 
-#socials > .login > button,
-#socials > #profile > button {
+#nav-bar > .login > button,
+#nav-bar > #profile > button {
     width: 2.75rem;
     min-height: 2.75rem;
     padding: 0.45rem;
@@ -431,8 +433,8 @@ footer ul {
 #socials > #audible > a::before,
 #socials > #bsky > a::before,
 #socials > #discord > a::before,
-#socials > .login > button::before,
-#socials > #profile > button::before,
+#nav-bar > .login > button::before,
+#nav-bar > #profile > button::before,
 #cart_button > a::before,
 #theme-toggle > label::before {
     display: block;
@@ -482,8 +484,8 @@ footer ul {
     background-position: 63.636364%;
 }
 
-#socials > .login > button::before,
-#socials > #profile > button::before {
+#nav-bar > .login > button::before,
+#nav-bar > #profile > button::before {
     background-position: 72.727273%;
 }
 
