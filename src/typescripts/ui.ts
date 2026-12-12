@@ -814,7 +814,20 @@ class TrackSelect extends ListSection {
 }
 
 class PatreonIndex extends ListSection {
+    override init(): void {
+        this.section.find("button").on("click", () => {
+            this.section.find(".filter").toggle();
+        });
+        G_PUBSUB.subscribe("user.logout", async () => {
+            await this.update();
+        });
+    }
+
     override async update(): Promise<void> {
+        const logged_in = await G_API.logged_in();
+        this.section.find(".note").toggle(!logged_in);
+        this.section.find("button").prop("disabled", !logged_in);
+
         this.unordered_list.empty();
         for (const story of STORIES) {
             const new_item = this.list_item.clone();
