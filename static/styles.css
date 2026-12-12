@@ -832,6 +832,63 @@ p {
     max-width: 75ch;
 }
 
+#patreon-index > p {
+    max-width: none;
+}
+
+#patreon-index > p > a {
+    text-decoration-line: underline;
+}
+
+#patreon-index > .filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0rem 1.5rem;
+    margin-top: 0.5rem;
+}
+
+#patreon-index > .filter > p:first-child {
+    flex-basis: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+#patreon-index > .filter > p {
+    margin: 0;
+}
+
+#patreon-index > .filter > div {
+    display: flex;
+    flex-direction: column;
+}
+
+#patreon-index > .filter input[type="checkbox"] {
+    accent-color: var(--gold-deep);
+}
+
+#patreon-index > ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+#patreon-index > ul > li {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--cream);
+}
+
+@media (max-width: 38rem) {
+    #patreon-index > ul {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 main > article img {
     float: right;
     width: min(38%, 18rem);
