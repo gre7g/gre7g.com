@@ -1,4 +1,4 @@
-interface Story {
+export interface Story {
     title: string;
     icon: string;
     path: string;
@@ -9,14 +9,14 @@ export const STORIES: Story[] = [
     {
         title: "Dasu and Molli make a living of robbing vending machines",
         icon: "s11",
-        path: "patreon/vending-machine",
+        path: "/patreon/vending-machine",
         links: [{ url: "https://www.patreon.com/goataroo/posts/vending-machine-172841813", title: "Vending Machine" }],
     },
 
     {
         title: "Sarsuk doesn't work here anymore",
         icon: "s43",
-        path: "patreon/return-to-reaper",
+        path: "/patreon/return-to-reaper",
         links: [
             {
                 url: "https://www.patreon.com/goataroo/posts/return-to-reaper-171409377",
@@ -28,14 +28,14 @@ export const STORIES: Story[] = [
     {
         title: "Human waking up in space",
         icon: "s11",
-        path: "patreon/just-five-more-days",
+        path: "/patreon/just-five-more-days",
         links: [{ url: "https://www.patreon.com/posts/just-five-more-153615118", title: "Just Five More Days" }],
     },
 
     {
         title: "Giant robots in HC",
         icon: "s53",
-        path: "patreon/mecha-skirmish",
+        path: "/patreon/mecha-skirmish",
         links: [
             { url: "https://www.patreon.com/posts/mecha-skirmish-1-129936776", title: "Mecha Skirmish 1" },
             { url: "https://www.patreon.com/posts/mecha-skirmish-2-131030804", title: "Mecha Skirmish 2" },
@@ -48,14 +48,14 @@ export const STORIES: Story[] = [
     {
         title: "What if krakun were enslaved to geroo somehow?",
         icon: "s11",
-        path: "patreon/civilization",
+        path: "/patreon/civilization",
         links: [{ url: "https://www.patreon.com/posts/civilization-1-123197547", title: "Civilization 1" }],
     },
 
     {
         title: "On Krakuntec, many of the NPCs in your MMORPG are played by real people",
         icon: "s11",
-        path: "patreon/npc",
+        path: "/patreon/npc",
         links: [
             { url: "https://www.patreon.com/posts/npc-1-121829245", title: "NPC 1" },
             { url: "https://www.patreon.com/posts/npc-2-122161340", title: "NPC 2" },
@@ -65,7 +65,7 @@ export const STORIES: Story[] = [
     {
         title: "A reverse isekai about a kobold",
         icon: "s11",
-        path: "patreon/kobold-isekai",
+        path: "/patreon/kobold-isekai",
         links: [
             { url: "https://www.patreon.com/posts/kobold-isekai-1-121007832", title: "Kobold Isekai 1" },
             { url: "https://www.patreon.com/posts/kobold-isekai-2-121311375", title: "Kobold Isekai 2" },
@@ -76,7 +76,7 @@ export const STORIES: Story[] = [
     {
         title: "A short story for the second anthology about an accidental adoption",
         icon: "s23",
-        path: "patreon/accidental-adoption",
+        path: "/patreon/accidental-adoption",
         links: [{ url: "https://www.patreon.com/posts/fayed-1-120349063", title: "Fayed 1" }],
     },
 
@@ -84,7 +84,7 @@ export const STORIES: Story[] = [
         title: `Drafts, experiments, and whole scenes that landed on the cutting room floor for 
 <a href="/shop/books/nobody-left-behind" class="internal"><i>Nobody Left Behind</i></a>`,
         icon: "s43",
-        path: "patreon/nobody-left-behind",
+        path: "/patreon/nobody-left-behind",
         links: [
             { url: "https://www.patreon.com/posts/sarsuk-1-114598922", title: "Sarsuk 1" },
             { url: "https://www.patreon.com/posts/sarsuk-1-1-118329029", title: "Sarsuk 1.1" },
@@ -143,7 +143,7 @@ export const STORIES: Story[] = [
     {
         title: "A gateship operated by clones",
         icon: "s11",
-        path: "patreon/cloned-workforce",
+        path: "/patreon/cloned-workforce",
         links: [
             { url: "https://www.patreon.com/posts/cloned-workforce-113260480", title: "Cloned Workforce 1" },
             { url: "https://www.patreon.com/posts/cloned-workforce-113714027", title: "Cloned Workforce 2" },
@@ -153,13 +153,13 @@ export const STORIES: Story[] = [
     {
         title: "AI on Krakuntec",
         icon: "s11",
-        path: "patreon/krakuntec-ai",
+        path: "/patreon/krakuntec-ai",
         links: [{ url: "https://www.patreon.com/posts/if-this-then-1-108769210", title: "If This Then That 1" }],
     },
 
     {
         icon: "s43",
-        path: "patreon/headshots",
+        path: "/patreon/headshots",
         title: `What kind of job can you get when you have no body? Be a bartender! This scene ended up in
 <a href="/shop/books/nobody-left-behind" class="internal"><i>Nobody Left Behind</i></a>`,
         links: [{ url: "https://www.patreon.com/posts/headshots-1-92192653", title: "Headshots 1" }],
@@ -168,7 +168,7 @@ export const STORIES: Story[] = [
     {
         title: "Under One Sky videogame",
         icon: "s63",
-        path: "patreon/under-one-sky",
+        path: "/patreon/under-one-sky",
         links: [
             {
                 url: "https://www.patreon.com/posts/hayven-celestia-91115542",
@@ -180,21 +180,21 @@ export const STORIES: Story[] = [
     {
         title: "A krakun commissioner who's deathly afraid of geroo",
         icon: "s11",
-        path: "patreon/bribe",
+        path: "/patreon/bribe",
         links: [{ url: "https://www.patreon.com/posts/bribe-1-87299842", title: "Bribe 1" }],
     },
 
     {
         title: "Example start for a buddy's scifi novel",
         icon: "s11",
-        path: "patreon/systems-edge",
+        path: "/patreon/systems-edge",
         links: [{ url: "https://www.patreon.com/posts/systems-edge-86014655", title: "System's Edge" }],
     },
 
     {
         title: "An experimental story about a trans-masc lio with a sexual dysfunction",
         icon: "s11",
-        path: "patreon/abducted",
+        path: "/patreon/abducted",
         links: [
             { url: "https://www.patreon.com/posts/abducted-1-85710884", title: "Abducted 1" },
             { url: "https://www.patreon.com/posts/abducted-2-85849249", title: "Abducted 2" },
@@ -204,7 +204,7 @@ export const STORIES: Story[] = [
     {
         title: "Poor, unfortunate anup is named the captain of a ringel ship",
         icon: "s11",
-        path: "patreon/captain-nakia",
+        path: "/patreon/captain-nakia",
         links: [
             { url: "https://www.patreon.com/posts/captain-nakia-1-83338063", title: "Captain Nakia 1" },
             { url: "https://www.patreon.com/posts/captain-nakia-2-84058387", title: "Captain Nakia 2" },
@@ -214,35 +214,35 @@ export const STORIES: Story[] = [
     {
         title: "What if Tish and the gang lived on medieval Gerootec?",
         icon: "s52",
-        path: "patreon/tish-of-arc",
+        path: "/patreon/tish-of-arc",
         links: [{ url: "https://www.patreon.com/posts/tish-of-arc-82667532", title: "Tish of Arc" }],
     },
 
     {
         title: "What if an accident marooned the WF2 in Earth's orbit?",
         icon: "s12",
-        path: "patreon/diplomatic-au",
+        path: "/patreon/diplomatic-au",
         links: [{ url: "https://www.patreon.com/posts/diplomatic-au-81909350", title: "Diplomatic AU" }],
     },
 
     {
         title: "What if Sarsuk befriended Pokokuro, ever so briefly",
         icon: "s43",
-        path: "patreon/invisibility",
+        path: "/patreon/invisibility",
         links: [{ url: "https://www.patreon.com/posts/invisibility-80041897", title: "Invisibility" }],
     },
 
     {
         title: "What's in Sarsuk's closet?",
         icon: "s13",
-        path: "patreon/little-friend",
+        path: "/patreon/little-friend",
         links: [{ url: "https://www.patreon.com/posts/little-friend-1-79920040", title: "Little Friend 1" }],
     },
 
     {
         title: "Meeting up with a long cold ship",
         icon: "s11",
-        path: "patreon/rendezvous",
+        path: "/patreon/rendezvous",
         links: [
             { url: "https://www.patreon.com/posts/rendezvous-1-77438680", title: "Rendezvous 1" },
             { url: "https://www.patreon.com/posts/rendezvous-2-77592056", title: "The Rendezvous 2" },
@@ -252,7 +252,7 @@ export const STORIES: Story[] = [
     {
         title: "Gert introduces some of his ringel friends to play a D&D game",
         icon: "s22",
-        path: "patreon/d-and-d",
+        path: "/patreon/d-and-d",
         links: [
             { url: "https://www.patreon.com/posts/d-d-game-1-77285394", title: "D&D Game 1" },
             { url: "https://www.patreon.com/posts/d-d-2-77803127", title: "D&D 2" },
@@ -262,7 +262,7 @@ export const STORIES: Story[] = [
     {
         title: "What if Gert was accidentally named as Sarsuk's replacement?",
         icon: "s22",
-        path: "patreon/commissioner-gert",
+        path: "/patreon/commissioner-gert",
         links: [
             { url: "https://www.patreon.com/posts/commissioner-1-74916497", title: "Commissioner Gert 1" },
             { url: "https://www.patreon.com/posts/commissioner-2-79618493", title: "Commissioner Gert 2" },
@@ -272,7 +272,7 @@ export const STORIES: Story[] = [
     {
         title: "Would you sneak away inside a giant creature's mouth?",
         icon: "s11",
-        path: "patreon/vore",
+        path: "/patreon/vore",
         links: [
             { url: "https://www.patreon.com/posts/vore-1-71808812", title: "Vore 1" },
             { url: "https://www.patreon.com/posts/vore-2-76929296", title: "Vore 2" },
@@ -282,7 +282,7 @@ export const STORIES: Story[] = [
     {
         title: "What if the krakun were all the geordian's fault?",
         icon: "s11",
-        path: "patreon/encounter",
+        path: "/patreon/encounter",
         links: [
             { url: "https://www.patreon.com/posts/encounter-1-70949289", title: "Encounter 1" },
             { url: "https://www.patreon.com/posts/encounter-1a-71281739", title: "Encounter 1a" },
@@ -292,28 +292,28 @@ export const STORIES: Story[] = [
     {
         title: "An editorial on why I write what I write",
         icon: "s11",
-        path: "patreon/grimdark",
+        path: "/patreon/grimdark",
         links: [{ url: "https://www.patreon.com/posts/utopia-dystopia-70849646", title: "Utopia/Dystopia/Grimdark" }],
     },
 
     {
         title: "Could mysa perform surgery on a krakun?",
         icon: "s23",
-        path: "patreon/surgery",
+        path: "/patreon/surgery",
         links: [{ url: "https://www.patreon.com/posts/mysa-krakun-1-70721667", title: "Mysa/Krakun 1" }],
     },
 
     {
         title: "Tish asks Suni a monster of a favor",
         icon: "s13",
-        path: "patreon/big-favor",
+        path: "/patreon/big-favor",
         links: [{ url: "https://www.patreon.com/posts/big-favor-1-70527811", title: "A Big Favor 1" }],
     },
 
     {
         title: "Some of the nastiest, most vile pornography ever created on Anuptec",
         icon: "s11",
-        path: "patreon/hand-holding",
+        path: "/patreon/hand-holding",
         links: [{ url: "https://www.patreon.com/posts/sikahn-mor-1-70360111", title: "Sikahn & Mór 1" }],
     },
 
@@ -321,14 +321,14 @@ export const STORIES: Story[] = [
         title: `A scene that made it into, but was ultimately cut from 
 <a href="/shop/books/nobody-left-behind" class="internal"><i>Nobody Left Behind</i></a>`,
         icon: "s43",
-        path: "patreon/nyakkat",
+        path: "/patreon/nyakkat",
         links: [{ url: "https://www.patreon.com/posts/nyakkat-69867056", title: "Nyakkat" }],
     },
 
     {
         title: "What happens when the couple are the last to notice that they like each other?",
         icon: "s11",
-        path: "patreon/hatred",
+        path: "/patreon/hatred",
         links: [
             { url: "https://www.patreon.com/posts/hatred-1-69772626", title: "Hatred 1" },
             { url: "https://www.patreon.com/posts/hatred-2-82256557", title: "Hatred 2" },
@@ -338,14 +338,14 @@ export const STORIES: Story[] = [
     {
         title: "What if Kanti and Gert met when Kanti was training to become an engineer?",
         icon: "s13",
-        path: "patreon/kanti-and-gert",
+        path: "/patreon/kanti-and-gert",
         links: [{ url: "https://www.patreon.com/posts/kanti-gert-1-69678198", title: "Kanti & Gert 1" }],
     },
 
     {
         title: "Jakari, everything you know is a lie!",
         icon: "s12",
-        path: "patreon/creepypasta",
+        path: "/patreon/creepypasta",
         links: [
             { url: "https://www.patreon.com/posts/creepypasta-1-69519122", title: "Creepypasta 1" },
             { url: "https://www.patreon.com/posts/creepypasta-2-69627200", title: "Creepypasta 2" },
@@ -355,7 +355,7 @@ export const STORIES: Story[] = [
     {
         title: "A contrived attempt to bring very different stories together",
         icon: "s72",
-        path: "patreon/anniversary-party",
+        path: "/patreon/anniversary-party",
         links: [
             { url: "https://www.patreon.com/posts/anniversary-1-68715600", title: "Anniversary Party 1" },
             { url: "https://www.patreon.com/posts/anniversary-2-68763655", title: "Anniversary Party 2" },
@@ -365,14 +365,14 @@ export const STORIES: Story[] = [
     {
         title: "Poor Lua is in way over her head",
         icon: "s43",
-        path: "patreon/surprise-inspection",
+        path: "/patreon/surprise-inspection",
         links: [{ url: "https://www.patreon.com/posts/sfi-1-68254217", title: "SFI 1" }],
     },
 
     {
         title: "Trying a different sort of fable",
         icon: "s11",
-        path: "patreon/red-riding-wolf",
+        path: "/patreon/red-riding-wolf",
         links: [
             { url: "https://www.patreon.com/posts/little-red-wolf-67660642", title: "Little Red Riding Wolf 1" },
             { url: "https://www.patreon.com/posts/little-red-wolf-67747636", title: "Little Red Riding Wolf 2" },
@@ -382,7 +382,7 @@ export const STORIES: Story[] = [
     {
         title: "Sarsuk gets a creepy offer before his execution",
         icon: "s43",
-        path: "patreon/transferred",
+        path: "/patreon/transferred",
         links: [
             { url: "https://www.patreon.com/posts/transferred-1-67391603", title: "Transferred 1" },
             { url: "https://www.patreon.com/posts/transferred-2-67652063", title: "Transferred 2" },
@@ -393,14 +393,14 @@ export const STORIES: Story[] = [
     {
         title: "Can you escape from the happiest place in the galaxy?",
         icon: "s11",
-        path: "patreon/happiest-place",
+        path: "/patreon/happiest-place",
         links: [{ url: "https://www.patreon.com/posts/happiest-place-1-67299275", title: "Happiest Place 1" }],
     },
 
     {
         title: "Just a silly one-off",
         icon: "s22",
-        path: "patreon/gert-meets-sarsuks-head",
+        path: "/patreon/gert-meets-sarsuks-head",
         links: [
             { url: "https://www.patreon.com/posts/gert-sarsuks-67168026", title: "Gert/Sarsuk's Head" },
             { url: "https://www.patreon.com/posts/gert-sarsuks-2-67269053", title: "Gert/Sarsuk's Head 2" },
@@ -410,7 +410,7 @@ export const STORIES: Story[] = [
     {
         title: "What happens when a minotaur makes an undead buddy?",
         icon: "s11",
-        path: "patreon/brick-and-mortar",
+        path: "/patreon/brick-and-mortar",
         links: [
             { url: "https://www.patreon.com/posts/brick-mortar-ver-66988917", title: "Brick & Mortar (ver 4.1)" },
             { url: "https://www.patreon.com/posts/brick-mortar-2-68042488", title: "Brick & Mortar 2" },
@@ -423,7 +423,7 @@ export const STORIES: Story[] = [
     {
         title: "A krakun gold rush",
         icon: "s11",
-        path: "patreon/long-haul",
+        path: "/patreon/long-haul",
         links: [
             { url: "https://www.patreon.com/posts/long-haul-1-65933976", title: "Long Haul 1" },
             { url: "https://www.patreon.com/posts/long-haul-2-66226874", title: "Long Haul 2" },
@@ -433,7 +433,7 @@ export const STORIES: Story[] = [
     {
         title: "A mysa infestation aboard a geroo slave ship",
         icon: "s23",
-        path: "patreon/mysa-problem",
+        path: "/patreon/mysa-problem",
         links: [
             { url: "https://www.patreon.com/posts/mysa-problem-1-65113096", title: "Mysa Problem 1" },
             { url: "https://www.patreon.com/posts/mysa-problem-2-65315932", title: "Mysa Problem 2" },
@@ -445,7 +445,7 @@ export const STORIES: Story[] = [
     {
         title: "In an AU, Commissioner Sarsuk escapes the authorities and hides out aboard the WF2",
         icon: "s43",
-        path: "patreon/on-the-lam",
+        path: "/patreon/on-the-lam",
         links: [
             { url: "https://www.patreon.com/posts/on-lam-1-64858203", title: "On the Lam 1" },
             { url: "https://www.patreon.com/posts/on-lam-2-64870533", title: "On the Lam 2" },
@@ -456,7 +456,7 @@ export const STORIES: Story[] = [
     {
         title: "How does a twosome become a threesome on Montrosetec?",
         icon: "s73",
-        path: "patreon/movie-date",
+        path: "/patreon/movie-date",
         links: [
             { url: "https://www.patreon.com/posts/movie-date-1-64682967", title: "Movie Date 1" },
             { url: "https://www.patreon.com/posts/movie-date-2-64776382", title: "Movie Date 2" },
@@ -466,21 +466,21 @@ export const STORIES: Story[] = [
     {
         title: "What would life on a skeleton crew be like?",
         icon: "s11",
-        path: "patreon/actual-skeleton-crew",
+        path: "/patreon/actual-skeleton-crew",
         links: [{ url: "https://www.patreon.com/posts/skeleton-crew-1-64450241", title: "The Skeleton Crew 1" }],
     },
 
     {
         title: "Before <i>Long Way Home,</i>&nbsp;when Irna was created",
         icon: "s11",
-        path: "patreon/irna",
+        path: "/patreon/irna",
         links: [{ url: "https://www.patreon.com/posts/irna-1-63393742", title: "Irna 1" }],
     },
 
     {
         title: "A choose-your-own-adventure... with bears!",
         icon: "s83",
-        path: "patreon/bears-and-bravery",
+        path: "/patreon/bears-and-bravery",
         links: [
             {
                 url: "https://www.patreon.com/posts/bears-bravery-1-63090686",
@@ -505,14 +505,14 @@ export const STORIES: Story[] = [
     {
         title: "Back when Commissioner Sarsuk commanded a fleet of ringel ships",
         icon: "s43",
-        path: "patreon/sarsuks-disease",
+        path: "/patreon/sarsuks-disease",
         links: [{ url: "https://www.patreon.com/posts/sarsuks-disease-62716317", title: "Sarsuk's Disease 1" }],
     },
 
     {
         title: "What if not everyone Jungo knew from New Gerootec was dead?",
         icon: "s33",
-        path: "patreon/jungo",
+        path: "/patreon/jungo",
         links: [
             { url: "https://www.patreon.com/posts/jungo-1-62625411", title: "Jungo 1" },
             { url: "https://www.patreon.com/posts/jungo-2-62669420", title: "Jungo 2" },
@@ -522,7 +522,7 @@ export const STORIES: Story[] = [
     {
         title: "A totally non-canon story about Gert",
         icon: "s22",
-        path: "patreon/gert",
+        path: "/patreon/gert",
         links: [
             { url: "https://www.patreon.com/posts/gert-1-62365261", title: "Gert 1" },
             { url: "https://www.patreon.com/posts/gert-2-62533217", title: "Gert 2" },
@@ -532,14 +532,14 @@ export const STORIES: Story[] = [
     {
         title: "Artwork we commissioned",
         icon: "s82",
-        path: "patreon/rafe",
+        path: "/patreon/rafe",
         links: [{ url: "https://www.patreon.com/posts/rafe-as-badger-62175414", title: "Rafe as a Badger" }],
     },
 
     {
         title: "A derelict in deep space? What will they find aboard it?",
         icon: "s11",
-        path: "patreon/derelict",
+        path: "/patreon/derelict",
         links: [
             { url: "https://www.patreon.com/posts/derelict-1-61833604", title: "Derelict 1" },
             { url: "https://www.patreon.com/posts/derelict-2-63201605", title: "Derelict 2" },
@@ -550,14 +550,14 @@ export const STORIES: Story[] = [
     {
         title: "Some closure for Kanti and Buito",
         icon: "s13",
-        path: "patreon/kanti-and-buito",
+        path: "/patreon/kanti-and-buito",
         links: [{ url: "https://www.patreon.com/posts/buito-61702886", title: "Buito" }],
     },
 
     {
         title: "Fanfic of RoyalGuard by LotusSasha (Twitter)",
         icon: "s11",
-        path: "patreon/lionesses",
+        path: "/patreon/lionesses",
         links: [
             { url: "https://www.patreon.com/posts/lionesses-1-61558242", title: "Lionesses 1" },
             { url: "https://www.patreon.com/posts/lionesses-2-61637142", title: "Lionesses 2" },
@@ -567,14 +567,14 @@ export const STORIES: Story[] = [
     {
         title: "What if Tarzan was a girl and the gorillas were orcs?",
         icon: "s11",
-        path: "patreon/tarzan",
+        path: "/patreon/tarzan",
         links: [{ url: "https://www.patreon.com/posts/orc-1-61394726", title: "Orc 1" }],
     },
 
     {
         title: "Illustrated scene of Tesko and Amara kissing",
         icon: "s42",
-        path: "patreon/tesko-and-amara",
+        path: "/patreon/tesko-and-amara",
         links: [
             {
                 url: "https://www.patreon.com/posts/i-saw-tesko-mar-60642156",
@@ -586,7 +586,7 @@ export const STORIES: Story[] = [
     {
         title: "What happens to Kanti and the crew when Commissioner Sarsuk goes to prison?",
         icon: "s13",
-        path: "patreon/new-tenant",
+        path: "/patreon/new-tenant",
         links: [
             { url: "https://www.patreon.com/posts/new-tenant-1-60447308", title: "New Tenant 1" },
             { url: "https://www.patreon.com/posts/new-tenant-2-60488928", title: "New Tenant 2" },
@@ -598,7 +598,7 @@ export const STORIES: Story[] = [
     {
         title: "After growing up among geroo, Py is returned to ringel society",
         icon: "s11",
-        path: "patreon/py",
+        path: "/patreon/py",
         links: [
             { url: "https://www.patreon.com/posts/return-home-1-60371468", title: "Return Home 1" },
             { url: "https://www.patreon.com/posts/return-home-2-60398514", title: "Return Home 2" },
@@ -610,7 +610,7 @@ export const STORIES: Story[] = [
     {
         title: "A human who falls into an HC world",
         icon: "s62",
-        path: "patreon/through-the-rift",
+        path: "/patreon/through-the-rift",
         links: [
             { url: "https://www.patreon.com/posts/through-rift-1-60278450", title: "Through the Rift 1" },
             { url: "https://www.patreon.com/posts/through-rift-2-60302079", title: "Through the Rift 2" },
@@ -626,14 +626,14 @@ export const STORIES: Story[] = [
     {
         title: "Saina swapped into Kanti's body",
         icon: "s13",
-        path: "patreon/saina-and-kanti",
+        path: "/patreon/saina-and-kanti",
         links: [{ url: "https://www.patreon.com/posts/saina-1-60238364", title: "Saina 1" }],
     },
 
     {
         title: "A transformation bit in first person",
         icon: "s11",
-        path: "patreon/dream",
+        path: "/patreon/dream",
         links: [{ url: "https://www.patreon.com/posts/dream-1-60106096", title: "Dream 1" }],
     },
 
@@ -641,7 +641,7 @@ export const STORIES: Story[] = [
         title: `About the <i>Fair Trade</i> Audiobook which has since been
 <a href="/shop/books/fair-trade/audiobook" class="internal">released</a>`,
         icon: "s13",
-        path: "patreon/fair-trade",
+        path: "/patreon/fair-trade",
         links: [
             { url: "https://www.patreon.com/posts/fair-trade-58228635", title: "Fair Trade Audiobook" },
             { url: "https://www.patreon.com/posts/sourang-names-59234545", title: "Sourang Names" },
@@ -651,7 +651,7 @@ export const STORIES: Story[] = [
     {
         title: `Some goodies for <a href="/shop/books/long-way-home" class="internal"><i>Long Way Home</i></a>`,
         icon: "s33",
-        path: "patreon/long-way-home-misc",
+        path: "/patreon/long-way-home-misc",
         links: [
             { url: "https://www.patreon.com/posts/jungo-drawing-58228476", title: "Jungo (drawing)" },
             {
@@ -664,7 +664,7 @@ export const STORIES: Story[] = [
     {
         title: "Some smutty pairings",
         icon: "s13",
-        path: "patreon/kanti-smut",
+        path: "/patreon/kanti-smut",
         links: [
             { url: "https://www.patreon.com/posts/kanti-suni-1-56926087", title: "Kanti/Suni 1" },
             { url: "https://www.patreon.com/posts/kanti-suni-2-56926300", title: "Kanti/Suni 2" },
@@ -677,14 +677,14 @@ export const STORIES: Story[] = [
     {
         title: "An homage to <i>The Weight</i>&nbsp;from The Band",
         icon: "s11",
-        path: "patreon/the-weight",
+        path: "/patreon/the-weight",
         links: [{ url: "https://www.patreon.com/posts/weight-1-56629119", title: "The Weight 1" }],
     },
 
     {
         title: "Gert, Inzari, and Styx go on a little shopping trip",
         icon: "s22",
-        path: "patreon/shopping-trip",
+        path: "/patreon/shopping-trip",
         links: [
             { url: "https://www.patreon.com/posts/shopping-trip-1-56577044", title: "Shopping Trip 1" },
             { url: "https://www.patreon.com/posts/shopping-trip-1-56655878", title: "Shopping Trip 1 Audio" },
@@ -696,28 +696,28 @@ export const STORIES: Story[] = [
     {
         title: "Just a tree kangaroo plushie that I kit-bashed into a geroo",
         icon: "s11",
-        path: "patreon/ganz",
+        path: "/patreon/ganz",
         links: [{ url: "https://www.patreon.com/posts/meet-ganz-55849872", title: "Meet Ganz" }],
     },
 
     {
         title: "What could be more romantic than a ringel in love?",
         icon: "s11",
-        path: "patreon/cheese-sandwich",
+        path: "/patreon/cheese-sandwich",
         links: [{ url: "https://www.patreon.com/posts/cheese-sandwich-55188334", title: "Cheese Sandwich 1" }],
     },
 
     {
         title: "Girl gets transformed into a jackal story",
         icon: "s11",
-        path: "patreon/yogurt",
+        path: "/patreon/yogurt",
         links: [{ url: "https://www.patreon.com/posts/yogurt-1-54770102", title: "Yogurt 1" }],
     },
 
     {
         title: "Ringeltec's Got Talent!",
         icon: "s11",
-        path: "patreon/talent",
+        path: "/patreon/talent",
         links: [
             { url: "https://www.patreon.com/posts/talent-54158755", title: "Talent" },
             { url: "https://www.patreon.com/posts/talent-2-55265259", title: "Talent 2" },
@@ -727,7 +727,7 @@ export const STORIES: Story[] = [
     {
         title: `Since release audiobook for <a href="/shop/books/small-world/audiobook"><i>Small World</i></a>`,
         icon: "s13",
-        path: "patreon/small-world",
+        path: "/patreon/small-world",
         links: [{ url: "https://www.patreon.com/posts/small-world-54096988", title: "Small World Audiobook Sample" }],
     },
 
@@ -735,7 +735,7 @@ export const STORIES: Story[] = [
         title: `How did Sarsuk lose his virginity? Which has since been rolled into
 <a href="/shop/books/nobody-left-behind" class="internal"><i>Nobody Left Behind</i></a>`,
         icon: "s43",
-        path: "patreon/sarsuks-virginity",
+        path: "/patreon/sarsuks-virginity",
         links: [
             { url: "https://www.patreon.com/posts/sarsuks-pity-1-52903431", title: "Sarsuk's Pity Date 1" },
             { url: "https://www.patreon.com/posts/sarsuks-pity-2-52973538", title: "Sarsuk's Pity Date 2" },
@@ -745,7 +745,7 @@ export const STORIES: Story[] = [
     {
         title: "A questionable business arrangement",
         icon: "s11",
-        path: "patreon/tick-tock",
+        path: "/patreon/tick-tock",
         links: [
             { url: "https://www.patreon.com/posts/tick-tock-1-51658566", title: "Tick Tock 1" },
             { url: "https://www.patreon.com/posts/tick-tock-2-67058627", title: "Tick Tock 2" },
@@ -756,7 +756,7 @@ export const STORIES: Story[] = [
     {
         title: "Can Captain Arge and his crew of junkrats repel boarders?",
         icon: "s11",
-        path: "patreon/home-alone",
+        path: "/patreon/home-alone",
         links: [
             { url: "https://www.patreon.com/posts/home-alone-1-51607458", title: "Home Alone 1" },
             { url: "https://www.patreon.com/posts/home-alone-2-59777469", title: "Home Alone 2" },
@@ -767,7 +767,7 @@ export const STORIES: Story[] = [
         title: `Scenes that eventually became 
 <a href="/shop/books/nobody-left-behind" class="internal"><i>Nobody Left Behind</i></a>`,
         icon: "s43",
-        path: "patreon/sarsuks-head",
+        path: "/patreon/sarsuks-head",
         links: [
             {
                 url: "https://www.patreon.com/posts/all-new-of-head-51426472",
@@ -803,14 +803,14 @@ export const STORIES: Story[] = [
     {
         title: "Introductions for RPG scenes",
         icon: "s11",
-        path: "patreon/rpg-scenes",
+        path: "/patreon/rpg-scenes",
         links: [{ url: "https://www.patreon.com/posts/rpg-scenes-51054618", title: "RPG Scenes" }],
     },
 
     {
         title: "A geroo couple are stuck raising an orphaned anup",
         icon: "s11",
-        path: "patreon/the-orphan",
+        path: "/patreon/the-orphan",
         links: [
             { url: "https://www.patreon.com/posts/orphan-1-50777275", title: "The Orphan 1" },
             { url: "https://www.patreon.com/posts/orphan-2-50874851", title: "The Orphan 2" },
@@ -820,7 +820,7 @@ export const STORIES: Story[] = [
     {
         title: "Some Nick and Judy sizeplay",
         icon: "s93",
-        path: "patreon/the-sloshed-fox",
+        path: "/patreon/the-sloshed-fox",
         links: [
             { url: "https://www.patreon.com/posts/sloshed-fox-1-50480111", title: "The Sloshed Fox 1" },
             { url: "https://www.patreon.com/posts/sloshed-fox-2-52862191", title: "The Sloshed Fox 2" },
@@ -832,14 +832,14 @@ export const STORIES: Story[] = [
     {
         title: "No big drama, no exciting chases, just ringel playing cards after work",
         icon: "s11",
-        path: "patreon/game-night",
+        path: "/patreon/game-night",
         links: [{ url: "https://www.patreon.com/posts/game-night-1-49918963", title: "Game Night 1" }],
     },
 
     {
         title: "Some montrose sex",
         icon: "s73",
-        path: "patreon/mrs-robinson",
+        path: "/patreon/mrs-robinson",
         links: [
             { url: "https://www.patreon.com/posts/mrs-robinson-1-49637446", title: "Mrs. Robinson 1" },
             { url: "https://www.patreon.com/posts/mrs-robinson-2-49684220", title: "Mrs. Robinson 2" },
@@ -850,14 +850,14 @@ export const STORIES: Story[] = [
     {
         title: "How Kanti lost his virginity (and some bonus Tish sex stuff)",
         icon: "s13",
-        path: "patreon/kantis-sex-life",
+        path: "/patreon/kantis-sex-life",
         links: [{ url: "https://www.patreon.com/posts/kantis-sex-life-49073490", title: "Kanti's Sex Life" }],
     },
 
     {
         title: "Reversing a scene about a poor embarrassed geordian",
         icon: "s11",
-        path: "patreon/geordian-sex-toy",
+        path: "/patreon/geordian-sex-toy",
         links: [{ url: "https://www.patreon.com/posts/geordian-sex-toy-49041510", title: "Geordian Sex Toy" }],
     },
 
@@ -865,7 +865,7 @@ export const STORIES: Story[] = [
         title: `What truly happened to Commissioner Sarsuk? Another thread that eventually became
 <a href="/shop/books/nobody-left-behind" class="internal"><i>Nobody Left Behind</i></a>`,
         icon: "s43",
-        path: "patreon/the-end",
+        path: "/patreon/the-end",
         links: [
             { url: "https://www.patreon.com/posts/end-1-48687685", title: "The End 1" },
             { url: "https://www.patreon.com/posts/end-2-48687873", title: "The End 2" },
@@ -876,28 +876,28 @@ export const STORIES: Story[] = [
     {
         title: "A very stupid joke about bulls and cows that I set in Mulgore",
         icon: "s11",
-        path: "patreon/tauren-joke",
+        path: "/patreon/tauren-joke",
         links: [{ url: "https://www.patreon.com/posts/tauren-joke-48504612", title: "Tauren Joke" }],
     },
 
     {
         title: "A stupid quicky about a krakun getting a check-up",
         icon: "s11",
-        path: "patreon/doctors-visit",
+        path: "/patreon/doctors-visit",
         links: [{ url: "https://www.patreon.com/posts/doctor-visit-48432412", title: "Doctor Visit" }],
     },
 
     {
         title: "A fun way to pass the time when pinned down in a firefight.",
         icon: "s14",
-        path: "patreon/battlefield-blow-job",
+        path: "/patreon/battlefield-blow-job",
         links: [{ url: "https://www.patreon.com/posts/battlefield-blow-47224481", title: "Battlefield Blow Job" }],
     },
 
     {
         title: "How did Ateri lose his virginity?",
         icon: "s32",
-        path: "patreon/ateri-virginity",
+        path: "/patreon/ateri-virginity",
         links: [
             { url: "https://www.patreon.com/posts/spin-bottle-1-47185760", title: "Spin the Bottle 1" },
             { url: "https://www.patreon.com/posts/spin-bottle-2-47213599", title: "Spin the Bottle 2" },
@@ -908,14 +908,14 @@ export const STORIES: Story[] = [
     {
         title: "Anthro-kangaroos meet anthro-sharks",
         icon: "s42",
-        path: "patreon/tryonn",
+        path: "/patreon/tryonn",
         links: [{ url: "https://www.patreon.com/posts/tryonn-1-46890856", title: "Tryonn 1" }],
     },
 
     {
         title: "Some near-future human/anthro-fox experimentation",
         icon: "s11",
-        path: "patreon/synth",
+        path: "/patreon/synth",
         links: [
             { url: "https://www.patreon.com/posts/synth-1-46326894", title: "Synth 1" },
             { url: "https://www.patreon.com/posts/synth-2-46386300", title: "Synth 2" },
@@ -927,7 +927,7 @@ export const STORIES: Story[] = [
     {
         title: "An old geroo ducks out on his Going Away",
         icon: "s11",
-        path: "patreon/gas-miner",
+        path: "/patreon/gas-miner",
         links: [
             { url: "https://www.patreon.com/posts/gas-miner-1-45345963", title: "Gas Miner 1" },
             { url: "https://www.patreon.com/posts/gas-miner-2-45442963", title: "Gas Miner 2" },
@@ -939,7 +939,7 @@ export const STORIES: Story[] = [
     {
         title: "Foul-mouthed insurance agent abducted by geroo",
         icon: "s34",
-        path: "patreon/carol",
+        path: "/patreon/carol",
         links: [
             { url: "https://www.patreon.com/posts/carol-1-45200803", title: "Carol 1" },
             { url: "https://www.patreon.com/posts/carol-2-45232383", title: "Carol 2" },
@@ -949,7 +949,7 @@ export const STORIES: Story[] = [
     {
         title: "Gretchen the donkey goes off on a non-HC adventure",
         icon: "s44",
-        path: "patreon/rubberband-world",
+        path: "/patreon/rubberband-world",
         links: [
             { url: "https://www.patreon.com/posts/rubberband-world-44419179", title: "Rubberband World 1" },
             { url: "https://www.patreon.com/posts/rubberband-world-44458485", title: "Rubberband World 2" },
@@ -969,14 +969,14 @@ export const STORIES: Story[] = [
     {
         title: "Some fan-fiction with Nick and Judy as Fox Mulder and Dana Scully",
         icon: "s93",
-        path: "patreon/z-files",
+        path: "/patreon/z-files",
         links: [{ url: "https://www.patreon.com/posts/z-files-1-43912206", title: "The Z-Files 1" }],
     },
 
     {
         title: "An anthropologist's study of the montrose people",
         icon: "s73",
-        path: "patreon/montrosec",
+        path: "/patreon/montrosec",
         links: [
             { url: "https://www.patreon.com/posts/montrosetec-1-43767005", title: "Montrosetec 1" },
             { url: "https://www.patreon.com/posts/montrose-sketch-48755152", title: "Montrose (sketch)" },
@@ -986,7 +986,7 @@ export const STORIES: Story[] = [
     {
         title: "What happens when the researcher accidentally becomes the test subject?",
         icon: "s11",
-        path: "patreon/turek-ray-gun",
+        path: "/patreon/turek-ray-gun",
         links: [
             { url: "https://www.patreon.com/posts/turek-ray-gun-1-43722530", title: "Turek Ray Gun 1" },
             { url: "https://www.patreon.com/posts/turek-ray-gun-2-44786619", title: "Turek Ray Gun 2" },
@@ -1008,7 +1008,7 @@ export const STORIES: Story[] = [
     {
         title: "A nasty, gritty backstory fan-fiction for Adrian from Rick Griffin's A+H Club",
         icon: "s72",
-        path: "patreon/adrian",
+        path: "/patreon/adrian",
         links: [
             { url: "https://www.patreon.com/posts/h-club-1-43518643", title: "A+H Club 1" },
             { url: "https://www.patreon.com/posts/h-club-2-43656899", title: "A+H Club 2" },
@@ -1018,7 +1018,7 @@ export const STORIES: Story[] = [
     {
         title: "A couple of geroo cubs grow up together and fall in love",
         icon: "s11",
-        path: "patreon/geroo-romance",
+        path: "/patreon/geroo-romance",
         links: [{ url: "https://www.patreon.com/posts/geroo-romance-1-43463469", title: "Geroo Romance 1" }],
     },
 
@@ -1026,7 +1026,7 @@ export const STORIES: Story[] = [
         title: `Sample for the now-released <a href="/shop/books/skeleton-crew/audiobook"><i>Skeleton Crew</i>
 audiobook</a>`,
         icon: "s13",
-        path: "patreon/skeleton-crew",
+        path: "/patreon/skeleton-crew",
         links: [
             { url: "https://www.patreon.com/posts/skeleton-crew-42121449", title: "Skeleton Crew Audiobook Ch1" },
             { url: "https://www.patreon.com/posts/skeleton-crew-42177837", title: "Skeleton Crew Audiobook Ch2" },
@@ -1039,21 +1039,21 @@ audiobook</a>`,
     {
         title: "A really crude story to go with our really crude comic",
         icon: "s54",
-        path: "patreon/inzari-crude",
+        path: "/patreon/inzari-crude",
         links: [{ url: "https://www.patreon.com/posts/inzaris-crude-42064163", title: "Inzari's Crude Story" }],
     },
 
     {
         title: "A really crude comic",
         icon: "s54",
-        path: "patreon/crude-comic",
+        path: "/patreon/crude-comic",
         links: [{ url: "https://www.patreon.com/posts/nsfw-pic-42049906", title: "NSFW PIC" }],
     },
 
     {
         title: "My favorite krakun",
         icon: "s11",
-        path: "patreon/tarakoshi",
+        path: "/patreon/tarakoshi",
         links: [{ url: "https://www.patreon.com/posts/tarakoshi-40540236", title: "Tarakoshi" }],
     },
 
@@ -1061,7 +1061,7 @@ audiobook</a>`,
         title: `Story-in-a-story that was folded into 
 <a href="/shop/books/executioners-gambit" class="internal"><i>Executioner's Gambit</i></a>`,
         icon: "s64",
-        path: "patreon/boots",
+        path: "/patreon/boots",
         links: [
             { url: "https://www.patreon.com/posts/boots-1-40319050", title: "Boots 1" },
             { url: "https://www.patreon.com/posts/boots-2-58426443", title: "Boots 2" },
@@ -1089,7 +1089,7 @@ audiobook</a>`,
     {
         title: "Asteroid impact aboard a geroo ship",
         icon: "s81",
-        path: "patreon/catastrophe",
+        path: "/patreon/catastrophe",
         links: [
             { url: "https://www.patreon.com/posts/catastrophe-1-40105815", title: "Catastrophe 1" },
             { url: "https://www.patreon.com/posts/catastrophe-2-40147346", title: "Catastrophe 2" },
@@ -1122,14 +1122,14 @@ audiobook</a>`,
     {
         title: "A sick story that I played with a very long time ago, but only wrote a little for",
         icon: "s11",
-        path: "patreon/sick",
+        path: "/patreon/sick",
         links: [{ url: "https://www.patreon.com/posts/sick-untitled-40018302", title: "Sick, untitled" }],
     },
 
     {
         title: "A parody of <i>The Secret of NIHM</i>&nbsp;where we have kerrati instead of mice and rats",
         icon: "s91",
-        path: "patreon/secret-of-rbii",
+        path: "/patreon/secret-of-rbii",
         links: [{ url: "https://www.patreon.com/posts/secret-of-rbii-39908675", title: "The Secret of RBII" }],
     },
 
@@ -1137,7 +1137,7 @@ audiobook</a>`,
         title: `Drafts, experiments and <em>so many</em> discarded scenes for
 <a href="/shop/books/executioners-gambit" class="internal"><i>Executioner's Gambit</i></a>`,
         icon: "s92",
-        path: "patreon/executioners-gambit",
+        path: "/patreon/executioners-gambit",
         links: [
             { url: "https://www.patreon.com/posts/tori-1-37011595", title: "Tori 1" },
             { url: "https://www.patreon.com/posts/tori-37642953", title: "Tori 2" },
@@ -1315,7 +1315,7 @@ audiobook</a>`,
             },
             {
                 url: "https://www.patreon.com/posts/patreon-changes-110280410",
-                title: "Patreon Changes & E.G. Illustrations",
+                title: "/patreon Changes & E.G. Illustrations",
             },
             {
                 url: "https://www.patreon.com/posts/executioners-111499482",
@@ -1340,7 +1340,7 @@ audiobook</a>`,
     {
         title: "An ultraviolent, sexual-but-not-sexy werewolf story",
         icon: "s74",
-        path: "patreon/werewolf",
+        path: "/patreon/werewolf",
         links: [
             { url: "https://www.patreon.com/posts/werewolf-1-37847490", title: "Werewolf 1" },
             { url: "https://www.patreon.com/posts/werewolf-0-37970084", title: "Werewolf 0" },
@@ -1351,7 +1351,7 @@ audiobook</a>`,
     {
         title: "A romance between an anup and a sourang",
         icon: "s11",
-        path: "patreon/lunsdie-and-ckkkrt",
+        path: "/patreon/lunsdie-and-ckkkrt",
         links: [
             {
                 url: "https://www.patreon.com/posts/scene-suggestion-35651935",
@@ -1404,14 +1404,14 @@ audiobook</a>`,
     {
         title: "An adventure in deep space",
         icon: "s11",
-        path: "patreon/game-night",
+        path: "/patreon/game-night",
         links: [{ url: "https://www.patreon.com/posts/game-night-1-39406482", title: "Game Night 1" }],
     },
 
     {
         title: "A romance between a lio and a sourang",
         icon: "s11",
-        path: "patreon/lio-and-sourang",
+        path: "/patreon/lio-and-sourang",
         links: [
             { url: "https://www.patreon.com/posts/lio-sourang-1-39332153", title: "Lio/Sourang 1" },
             { url: "https://www.patreon.com/posts/lio-sourang-2-40253453", title: "Lio/Sourang 2" },
@@ -1425,7 +1425,7 @@ audiobook</a>`,
     {
         title: "This is romance between Ateri, Jakari, and Sur'an",
         icon: "s84",
-        path: "patreon/trio",
+        path: "/patreon/trio",
         links: [
             { url: "https://www.patreon.com/posts/trio-1-38980259", title: "Trio 1" },
             { url: "https://www.patreon.com/posts/trio-2-39010034", title: "Trio 2" },
@@ -1437,7 +1437,7 @@ audiobook</a>`,
     {
         title: "A religious dream I had",
         icon: "s11",
-        path: "patreon/religious-dream",
+        path: "/patreon/religious-dream",
         links: [
             { url: "https://www.patreon.com/posts/dream-1-39197342", title: "Dream 1" },
             { url: "https://www.patreon.com/posts/dream-2-39228029", title: "Dream 2" },
@@ -1447,7 +1447,7 @@ audiobook</a>`,
     {
         title: "A parody of <i>Freaky Friday</i>&nbsp;with a body swap between a krakun and geroo",
         icon: "s11",
-        path: "patreon/freaky-fiveday",
+        path: "/patreon/freaky-fiveday",
         links: [
             { url: "https://www.patreon.com/posts/freaky-fiveday-1-38720634", title: "Freaky Fiveday 1" },
             { url: "https://www.patreon.com/posts/freaky-fiveday-2-38905405", title: "Freaky Fiveday 2" },
@@ -1464,7 +1464,7 @@ audiobook</a>`,
     {
         title: "A sequel to <i>Fair Trade</i>&nbsp;I'm playing with",
         icon: "s13",
-        path: "patreon/kanti-4",
+        path: "/patreon/kanti-4",
         links: [
             { url: "https://www.patreon.com/posts/kanti-1-37051173", title: "Kanti 1" },
             { url: "https://www.patreon.com/posts/kanti-2-37084518", title: "Kanti 2" },
@@ -1485,7 +1485,7 @@ audiobook</a>`,
     {
         title: "An erotic story about Max the mysa",
         icon: "s23",
-        path: "patreon/max",
+        path: "/patreon/max",
         links: [
             { url: "https://www.patreon.com/posts/max-1-36760487", title: "Max 1" },
             { url: "https://www.patreon.com/posts/max-2-36943057", title: "Max 2" },
@@ -1501,28 +1501,28 @@ audiobook</a>`,
     {
         title: "Experimental alternate Earth fiction",
         icon: "s11",
-        path: "patreon/tijym",
+        path: "/patreon/tijym",
         links: [{ url: "https://www.patreon.com/posts/tijym-38016392", title: "Tijym" }],
     },
 
     {
         title: "Gumshoe noir romance about a ringel",
         icon: "s11",
-        path: "patreon/ringel-bodice-ripper",
+        path: "/patreon/ringel-bodice-ripper",
         links: [{ url: "https://www.patreon.com/posts/ringel-bodice-36713349", title: "Ringel Bodice Ripper" }],
     },
 
     {
         title: "AI from before the krakun banned the technology",
         icon: "s11",
-        path: "patreon/ai-vs-ai",
+        path: "/patreon/ai-vs-ai",
         links: [{ url: "https://www.patreon.com/posts/ai-vs-ai-36699269", title: "AI vs AI" }],
     },
 
     {
         title: "Fanfic for <i>Bugs on a Ring:</i>",
         icon: "s11",
-        path: "patreon/bugs-on-a-ring",
+        path: "/patreon/bugs-on-a-ring",
         links: [
             { url: "https://www.patreon.com/posts/bugs-on-ring-fan-36333683", title: "“Bugs on a Ring” fan-fiction" },
         ],
@@ -1531,7 +1531,7 @@ audiobook</a>`,
     {
         title: "Experimental sequel for my erotic novel",
         icon: "s33",
-        path: "patreon/litue",
+        path: "/patreon/litue",
         links: [
             { url: "https://www.patreon.com/posts/sequel-to-long-33724604", title: "Sequel to <i>Long Way Home</i>" },
             { url: "https://www.patreon.com/posts/litue-1-version-53529526", title: "Litue 1 (version 2)" },
@@ -1547,16 +1547,20 @@ audiobook</a>`,
     {
         title: "An early experiment for <i>Catastrophe</i>",
         icon: "s11",
-        path: "patreon/the-asteroid",
+        path: "/patreon/the-asteroid",
         links: [{ url: "https://www.patreon.com/posts/asteroid-26504682", title: "The Asteroid" }],
     },
 
     {
         title: "Medieval geroo setting",
         icon: "s52",
-        path: "patreon/medieval-gerootec",
+        path: "/patreon/medieval-gerootec",
         links: [
             { url: "https://www.patreon.com/posts/first-krakun-on-26504562", title: "The First Krakun on Gerootec" },
         ],
     },
 ];
+
+export function find_story(path: string): Story | undefined {
+    return STORIES.find(story => story.path == path);
+}

@@ -1,5 +1,6 @@
 import { G_PRODUCTS, G_PUBSUB } from "./main";
 import { Product } from "./products";
+import { STORIES } from "./story_data";
 
 interface Crumb {
     name: string;
@@ -126,7 +127,14 @@ export class Breadcrumbs {
             }
         };
         for (const product of Object.values(G_PRODUCTS.product_list)) add_product(product);
-
+        for (const story of STORIES) {
+            this.crumbs[story.path] = {
+                name: story.title,
+                title: story.title,
+                path: story.path,
+                parent: "/patreon",
+            };
+        }
         // Cross-reference children
         for (const [path, breadcrumb] of Object.entries(this.crumbs)) {
             if (breadcrumb.parent) {

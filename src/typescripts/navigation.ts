@@ -1,4 +1,5 @@
 import { G_API, G_PRODUCTS, G_PUBSUB, G_UI, G_CART } from "./main";
+import { find_story } from "./story_data";
 
 /**
  * Client-side router: turns a URL path into the UI section to show.
@@ -169,6 +170,10 @@ export class Navigator {
                             G_UI.sections.track_select.download = await G_API.get(`/api/v1/download/${parts[3]}/0`);
                         } catch {}
                         G_PUBSUB.publish("ui.show_section", { section: "track_select" });
+                    } else if (parts.length == 3 && parts[1] == "patreon") {
+                        // URL /patreon/{story}
+                        G_UI.sections.story_parts.story = find_story(path);
+                        G_PUBSUB.publish("ui.show_section", { section: "story_parts" });
                     } else {
                         G_PUBSUB.publish("ui.show_section", { section: "shop" });
                     }

@@ -8,7 +8,7 @@ import { Order, has_physical } from "./orders";
 import { check_password, PasswordStatus } from "./password";
 import { Download } from "./player";
 import { Product } from "./products";
-import { STORIES } from "./story_data";
+import { STORIES, Story } from "./story_data";
 
 // Constants:
 const SERIES_PATTERN = /[\d.]+/;
@@ -813,6 +813,9 @@ class TrackSelect extends ListSection {
     }
 }
 
+/**
+ * Shows cards for all the story threads up on Patreon.
+ */
 class PatreonIndex extends ListSection {
     override init(): void {
         this.section.find("button").on("click", () => {
@@ -837,6 +840,23 @@ class PatreonIndex extends ListSection {
                 G_PUBSUB.publish("navigate.go", { path: story.path, save: true });
             });
             this.unordered_list.append(new_item);
+        }
+    }
+}
+
+class StoryParts extends ListSection {
+    story?: Story;
+
+    override async update(): Promise<void> {
+        if (this.story) {
+            this.section.find(".icon").addClass(this.story.icon);
+            this.section.find("p").html(this.story.title);
+            this.unordered_list.empty();
+            for (const link of this.story.links) {
+                const new_item = this.list_item.clone();
+                new_item.find("a").attr("href", link.url).text(link.title);
+                this.unordered_list.append(new_item);
+            }
         }
     }
 }
@@ -884,6 +904,7 @@ export class UI {
         products: new ProductsUI($("#products")),
         shop: new ShopUI($("#shop")),
         sitemap: new Sitemap($("#sitemap"), this.breadcrumbs),
+        story_parts: new StoryParts($("#story-parts")),
         thank_you: new ThankYou($("#thank-you")),
         track_select: new TrackSelect($("#track-select")),
     };
