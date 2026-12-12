@@ -8,7 +8,7 @@ import { Order, has_physical } from "./orders";
 import { check_password, PasswordStatus } from "./password";
 import { Download } from "./player";
 import { Product } from "./products";
-import {STORIES} from "./story_data";
+import { STORIES } from "./story_data";
 
 // Constants:
 const SERIES_PATTERN = /[\d.]+/;
@@ -817,9 +817,12 @@ class PatreonIndex extends ListSection {
     override async update(): Promise<void> {
         this.unordered_list.empty();
         for (const story of STORIES) {
-            const new_item =this.list_item.clone();
+            const new_item = this.list_item.clone();
             new_item.find(".icon").addClass(story.icon);
             new_item.find("p").html(story.title);
+            new_item.find(".icon,p").on("click", () => {
+                G_PUBSUB.publish("navigate.go", { path: story.path, save: true });
+            });
             this.unordered_list.append(new_item);
         }
     }

@@ -443,7 +443,7 @@ export const STORIES: Story[] = [
     },
 
     {
-        title: "In an AU, Commissioner Sarsuk escapes the authorities and hides out aboard the WF2:",
+        title: "In an AU, Commissioner Sarsuk escapes the authorities and hides out aboard the WF2",
         icon: "s43",
         path: "patreon/on-the-lam",
         links: [
@@ -801,7 +801,7 @@ export const STORIES: Story[] = [
     },
 
     {
-        title: "Introductions for RPG scenes:",
+        title: "Introductions for RPG scenes",
         icon: "s11",
         path: "patreon/rpg-scenes",
         links: [{ url: "https://www.patreon.com/posts/rpg-scenes-51054618", title: "RPG Scenes" }],
@@ -906,14 +906,14 @@ export const STORIES: Story[] = [
     },
 
     {
-        title: "Anthro-kangaroos meet anthro-sharks:",
+        title: "Anthro-kangaroos meet anthro-sharks",
         icon: "s42",
         path: "patreon/tryonn",
         links: [{ url: "https://www.patreon.com/posts/tryonn-1-46890856", title: "Tryonn 1" }],
     },
 
     {
-        title: "Some near-future human/anthro-fox experimentation:",
+        title: "Some near-future human/anthro-fox experimentation",
         icon: "s11",
         path: "patreon/synth",
         links: [
@@ -925,7 +925,7 @@ export const STORIES: Story[] = [
     },
 
     {
-        title: "An old geroo ducks out on his Going Away:",
+        title: "An old geroo ducks out on his Going Away",
         icon: "s11",
         path: "patreon/gas-miner",
         links: [
@@ -937,7 +937,7 @@ export const STORIES: Story[] = [
     },
 
     {
-        title: "Foul-mouthed insurance agent abducted by geroo:",
+        title: "Foul-mouthed insurance agent abducted by geroo",
         icon: "s34",
         path: "patreon/carol",
         links: [
@@ -947,7 +947,7 @@ export const STORIES: Story[] = [
     },
 
     {
-        title: "Gretchen the donkey goes off on a non-HC adventure:",
+        title: "Gretchen the donkey goes off on a non-HC adventure",
         icon: "s44",
         path: "patreon/rubberband-world",
         links: [
@@ -967,14 +967,14 @@ export const STORIES: Story[] = [
     },
 
     {
-        title: "Some fan-fiction with Nick and Judy as Fox Mulder and Dana Scully:",
+        title: "Some fan-fiction with Nick and Judy as Fox Mulder and Dana Scully",
         icon: "s93",
         path: "patreon/z-files",
         links: [{ url: "https://www.patreon.com/posts/z-files-1-43912206", title: "The Z-Files 1" }],
     },
 
     {
-        title: "An anthropologist's study of the montrose people:",
+        title: "An anthropologist's study of the montrose people",
         icon: "s73",
         path: "patreon/montrosec",
         links: [
@@ -1051,7 +1051,7 @@ audiobook</a>`,
     },
 
     {
-        title: "My favorite krakun:",
+        title: "My favorite krakun",
         icon: "s11",
         path: "patreon/tarakoshi",
         links: [{ url: "https://www.patreon.com/posts/tarakoshi-40540236", title: "Tarakoshi" }],
@@ -1087,7 +1087,7 @@ audiobook</a>`,
     },
 
     {
-        title: "Asteroid impact aboard a geroo ship:",
+        title: "Asteroid impact aboard a geroo ship",
         icon: "s81",
         path: "patreon/catastrophe",
         links: [
@@ -1120,14 +1120,14 @@ audiobook</a>`,
     },
 
     {
-        title: "A sick story that I played with a very long time ago, but only wrote a little for:",
+        title: "A sick story that I played with a very long time ago, but only wrote a little for",
         icon: "s11",
         path: "patreon/sick",
         links: [{ url: "https://www.patreon.com/posts/sick-untitled-40018302", title: "Sick, untitled" }],
     },
 
     {
-        title: "A parody of <i>The Secret of NIHM</i>&nbsp;where we have kerrati instead of mice and rats:",
+        title: "A parody of <i>The Secret of NIHM</i>&nbsp;where we have kerrati instead of mice and rats",
         icon: "s91",
         path: "patreon/secret-of-rbii",
         links: [{ url: "https://www.patreon.com/posts/secret-of-rbii-39908675", title: "The Secret of RBII" }],
@@ -1338,7 +1338,7 @@ audiobook</a>`,
     },
 
     {
-        title: "An ultraviolent, sexual-but-not-sexy werewolf story:",
+        title: "An ultraviolent, sexual-but-not-sexy werewolf story",
         icon: "s74",
         path: "patreon/werewolf",
         links: [
@@ -1349,7 +1349,7 @@ audiobook</a>`,
     },
 
     {
-        title: "A romance between an anup and a sourang:",
+        title: "A romance between an anup and a sourang",
         icon: "s11",
         path: "patreon/lunsdie-and-ckkkrt",
         links: [
@@ -1402,14 +1402,14 @@ audiobook</a>`,
     },
 
     {
-        title: "An adventure in deep space:",
+        title: "An adventure in deep space",
         icon: "s11",
         path: "patreon/game-night",
         links: [{ url: "https://www.patreon.com/posts/game-night-1-39406482", title: "Game Night 1" }],
     },
 
     {
-        title: "A romance between a lio and a sourang:",
+        title: "A romance between a lio and a sourang",
         icon: "s11",
         path: "patreon/lio-and-sourang",
         links: [
@@ -1423,7 +1423,7 @@ audiobook</a>`,
     },
 
     {
-        title: "This is romance between Ateri, Jakari, and Sur'an:",
+        title: "This is romance between Ateri, Jakari, and Sur'an",
         icon: "s84",
         path: "patreon/trio",
         links: [
@@ -1435,7 +1435,7 @@ audiobook</a>`,
     },
 
     {
-        title: "A religious dream I had:",
+        title: "A religious dream I had",
         icon: "s11",
         path: "patreon/religious-dream",
         links: [
@@ -1445,7 +1445,7 @@ audiobook</a>`,
     },
 
     {
-        title: "A parody of <i>Freaky Friday</i>&nbsp;with a body swap between a krakun and geroo:",
+        title: "A parody of <i>Freaky Friday</i>&nbsp;with a body swap between a krakun and geroo",
         icon: "s11",
         path: "patreon/freaky-fiveday",
         links: [
@@ -1462,7 +1462,7 @@ audiobook</a>`,
     },
 
     {
-        title: "A sequel to <i>Fair Trade</i>&nbsp;I'm playing with:",
+        title: "A sequel to <i>Fair Trade</i>&nbsp;I'm playing with",
         icon: "s13",
         path: "patreon/kanti-4",
         links: [
@@ -1483,7 +1483,7 @@ audiobook</a>`,
     },
 
     {
-        title: "An erotic story about Max the mysa:",
+        title: "An erotic story about Max the mysa",
         icon: "s23",
         path: "patreon/max",
         links: [
@@ -1499,21 +1499,21 @@ audiobook</a>`,
     },
 
     {
-        title: "Experimental alternate Earth fiction:",
+        title: "Experimental alternate Earth fiction",
         icon: "s11",
         path: "patreon/tijym",
         links: [{ url: "https://www.patreon.com/posts/tijym-38016392", title: "Tijym" }],
     },
 
     {
-        title: "Gumshoe noir romance about a ringel:",
+        title: "Gumshoe noir romance about a ringel",
         icon: "s11",
         path: "patreon/ringel-bodice-ripper",
         links: [{ url: "https://www.patreon.com/posts/ringel-bodice-36713349", title: "Ringel Bodice Ripper" }],
     },
 
     {
-        title: "AI from before the krakun banned the technology:",
+        title: "AI from before the krakun banned the technology",
         icon: "s11",
         path: "patreon/ai-vs-ai",
         links: [{ url: "https://www.patreon.com/posts/ai-vs-ai-36699269", title: "AI vs AI" }],
@@ -1529,7 +1529,7 @@ audiobook</a>`,
     },
 
     {
-        title: "Experimental sequel for my erotic novel:",
+        title: "Experimental sequel for my erotic novel",
         icon: "s33",
         path: "patreon/litue",
         links: [
@@ -1552,7 +1552,7 @@ audiobook</a>`,
     },
 
     {
-        title: "Medieval geroo setting:",
+        title: "Medieval geroo setting",
         icon: "s52",
         path: "patreon/medieval-gerootec",
         links: [
