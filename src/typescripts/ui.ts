@@ -847,10 +847,16 @@ class PatreonIndex extends ListSection {
 class StoryParts extends ListSection {
     story?: Story;
 
+    override init(): void {
+        G_PUBSUB.subscribe("user.logout", async () => {
+            await this.update();
+        });
+    }
+
     override async update(): Promise<void> {
         if (this.story) {
-            this.section.find(".icon").addClass(this.story.icon);
-            this.section.find("p").html(this.story.title);
+            this.section.find(".icon").attr("class", `icon ${this.story.icon}`);
+            this.section.find("h1").html(this.story.title);
             this.unordered_list.empty();
             for (const link of this.story.links) {
                 const new_item = this.list_item.clone();

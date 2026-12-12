@@ -900,7 +900,8 @@ p {
     text-align: left;
 }
 
-#patreon-index li > div > img:is(.icon, .vote) {
+#patreon-index li > div > img:is(.icon, .vote),
+#story-parts > div > img:is(.icon, .vote) {
     width: 4rem;
     height: 4rem;
     background-repeat: no-repeat;
@@ -908,41 +909,89 @@ p {
     background-position: var(--sprite-x) var(--sprite-y);
 }
 
-#patreon-index li > div > img.icon {
+#patreon-index li > div > img.icon,
+#story-parts > div > img.icon {
     float: left;
     margin: 0 0.75rem 0.75rem 0;
 }
 
-#patreon-index li > div > img.vote {
+#patreon-index li > div > img.vote,
+#story-parts > div > img.vote {
     float: right;
     width: 1.75rem;
     height: 1.75rem;
     margin: 0 0 0.75rem 0.75rem;
 }
 
-#patreon-index li > div > img:is(.icon, .vote):is([class^="s"], [class*=" s"]) {
+#patreon-index li > div > img:is(.icon, .vote):is([class^="s"], [class*=" s"]),
+#story-parts > div > img:is(.icon, .vote):is([class^="s"], [class*=" s"]) {
     background-image: url("/static/images/sprites2.png");
 }
 
-#patreon-index li img:is(.s11, .s12, .s13, .s14, .s15, .s16, .s17, .s18, .s19) { --sprite-x: 0%; }
-#patreon-index li img:is(.s21, .s22, .s23, .s24, .s25, .s26, .s27, .s28, .s29) { --sprite-x: 12.5%; }
-#patreon-index li img:is(.s31, .s32, .s33, .s34, .s35, .s36, .s37, .s38, .s39) { --sprite-x: 25%; }
-#patreon-index li img:is(.s41, .s42, .s43, .s44, .s45, .s46, .s47, .s48, .s49) { --sprite-x: 37.5%; }
-#patreon-index li img:is(.s51, .s52, .s53, .s54, .s55, .s56, .s57, .s58, .s59) { --sprite-x: 50%; }
-#patreon-index li img:is(.s61, .s62, .s63, .s64, .s65, .s66, .s67, .s68, .s69) { --sprite-x: 62.5%; }
-#patreon-index li img:is(.s71, .s72, .s73, .s74, .s75, .s76, .s77, .s78, .s79) { --sprite-x: 75%; }
-#patreon-index li img:is(.s81, .s82, .s83, .s84, .s85, .s86, .s87, .s88, .s89) { --sprite-x: 87.5%; }
-#patreon-index li img:is(.s91, .s92, .s93, .s94, .s95, .s96, .s97, .s98, .s99) { --sprite-x: 100%; }
+:is(#patreon-index li, #story-parts > div) img:is(.s11, .s12, .s13, .s14, .s15, .s16, .s17, .s18, .s19) { --sprite-x: 0%; }
+:is(#patreon-index li, #story-parts > div) img:is(.s21, .s22, .s23, .s24, .s25, .s26, .s27, .s28, .s29) { --sprite-x: 12.5%; }
+:is(#patreon-index li, #story-parts > div) img:is(.s31, .s32, .s33, .s34, .s35, .s36, .s37, .s38, .s39) { --sprite-x: 25%; }
+:is(#patreon-index li, #story-parts > div) img:is(.s41, .s42, .s43, .s44, .s45, .s46, .s47, .s48, .s49) { --sprite-x: 37.5%; }
+:is(#patreon-index li, #story-parts > div) img:is(.s51, .s52, .s53, .s54, .s55, .s56, .s57, .s58, .s59) { --sprite-x: 50%; }
+:is(#patreon-index li, #story-parts > div) img:is(.s61, .s62, .s63, .s64, .s65, .s66, .s67, .s68, .s69) { --sprite-x: 62.5%; }
+:is(#patreon-index li, #story-parts > div) img:is(.s71, .s72, .s73, .s74, .s75, .s76, .s77, .s78, .s79) { --sprite-x: 75%; }
+:is(#patreon-index li, #story-parts > div) img:is(.s81, .s82, .s83, .s84, .s85, .s86, .s87, .s88, .s89) { --sprite-x: 87.5%; }
+:is(#patreon-index li, #story-parts > div) img:is(.s91, .s92, .s93, .s94, .s95, .s96, .s97, .s98, .s99) { --sprite-x: 100%; }
 
-#patreon-index li img:is(.s11, .s21, .s31, .s41, .s51, .s61, .s71, .s81, .s91) { --sprite-y: 0%; }
-#patreon-index li img:is(.s12, .s22, .s32, .s42, .s52, .s62, .s72, .s82, .s92) { --sprite-y: 12.5%; }
-#patreon-index li img:is(.s13, .s23, .s33, .s43, .s53, .s63, .s73, .s83, .s93) { --sprite-y: 25%; }
-#patreon-index li img:is(.s14, .s24, .s34, .s44, .s54, .s64, .s74, .s84, .s94) { --sprite-y: 37.5%; }
-#patreon-index li img:is(.s15, .s25, .s35, .s45, .s55, .s65, .s75, .s85, .s95) { --sprite-y: 50%; }
-#patreon-index li img:is(.s16, .s26, .s36, .s46, .s56, .s66, .s76, .s86, .s96) { --sprite-y: 62.5%; }
-#patreon-index li img:is(.s17, .s27, .s37, .s47, .s57, .s67, .s77, .s87, .s97) { --sprite-y: 75%; }
-#patreon-index li img:is(.s18, .s28, .s38, .s48, .s58, .s68, .s78, .s88, .s98) { --sprite-y: 87.5%; }
-#patreon-index li img:is(.s19, .s29, .s39, .s49, .s59, .s69, .s79, .s89, .s99) { --sprite-y: 100%; }
+:is(#patreon-index li, #story-parts > div) img:is(.s11, .s21, .s31, .s41, .s51, .s61, .s71, .s81, .s91) { --sprite-y: 0%; }
+:is(#patreon-index li, #story-parts > div) img:is(.s12, .s22, .s32, .s42, .s52, .s62, .s72, .s82, .s92) { --sprite-y: 12.5%; }
+:is(#patreon-index li, #story-parts > div) img:is(.s13, .s23, .s33, .s43, .s53, .s63, .s73, .s83, .s93) { --sprite-y: 25%; }
+:is(#patreon-index li, #story-parts > div) img:is(.s14, .s24, .s34, .s44, .s54, .s64, .s74, .s84, .s94) { --sprite-y: 37.5%; }
+:is(#patreon-index li, #story-parts > div) img:is(.s15, .s25, .s35, .s45, .s55, .s65, .s75, .s85, .s95) { --sprite-y: 50%; }
+:is(#patreon-index li, #story-parts > div) img:is(.s16, .s26, .s36, .s46, .s56, .s66, .s76, .s86, .s96) { --sprite-y: 62.5%; }
+:is(#patreon-index li, #story-parts > div) img:is(.s17, .s27, .s37, .s47, .s57, .s67, .s77, .s87, .s97) { --sprite-y: 75%; }
+:is(#patreon-index li, #story-parts > div) img:is(.s18, .s28, .s38, .s48, .s58, .s68, .s78, .s88, .s98) { --sprite-y: 87.5%; }
+:is(#patreon-index li, #story-parts > div) img:is(.s19, .s29, .s39, .s49, .s59, .s69, .s79, .s89, .s99) { --sprite-y: 100%; }
+
+main > #story-parts {
+    max-width: 42rem;
+    margin-inline: auto;
+}
+
+#story-parts > div {
+    display: flow-root;
+}
+
+#story-parts > div > img.icon {
+    width: 11rem;
+    height: 11rem;
+    margin-bottom: 0;
+}
+
+#story-parts h1 {
+    min-height: calc(11rem + 0.75rem);
+    box-sizing: border-box;
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+#story-parts > ul {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+    text-align: left;
+}
+
+#story-parts > ul > li {
+    margin-block: 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+#story-parts > p a,
+#story-parts > ul a {
+    text-decoration-line: underline;
+}
+
+#story-parts > ul input[type="checkbox"] {
+    accent-color: var(--gold-deep);
+}
 
 @media (max-width: 38rem) {
     #patreon-index > ul {
