@@ -1,5 +1,5 @@
 import { G_THEME } from "./main";
-import { STORIES, Story } from "./story_data";
+import { STORIES, Story, find_story } from "./story_data";
 
 type Vote = "liked" | "loved" | "no_vote" | "disliked";
 
@@ -85,6 +85,28 @@ export class Patreon {
         image.attr("class", `vote ${sprite}`);
     }
 
+    get_saved_story(path: string): StorySave {
+        if (!(path in this.saved.stories)) {
+            this.saved.stories[path] = { vote: "no_vote", notes: "", read: [] };
+        }
+        return this.saved.stories[path];
+    }
+
+    get_generic_icon(path: string): string {
+        const saved_story = this.get_saved_story(path);
+        const story = find_story(path);
+        const is_dark = G_THEME.in_dark();
+        if (story) {
+            switch (this.get_story_state(story.links.length, saved_story.read)) {
+                case "read":
+                    return is_dark ? "s65" : "s21";
+                case "unread":
+                    return is_dark ? "s15" : "s11";
+            }
+        }
+        return is_dark ? "s55" : "s31";
+    }
+
     vote(image: JQuery<HTMLElement>, story: Story) {
         const is_dark = G_THEME.in_dark();
         let sprite = is_dark ? "s25" : "s51";
@@ -103,11 +125,7 @@ export class Patreon {
                 sprite = "s41";
                 break;
         }
-        if (story.path in this.saved.stories) {
-            this.saved.stories[story.path].vote = vote;
-        } else {
-            this.saved.stories[story.path] = { vote, notes: "", read: [] };
-        }
+        this.get_saved_story(story.path).vote = vote;
         image.attr("class", `vote ${sprite}`);
     }
 }

@@ -104,6 +104,7 @@ body.dark .drop-down li a:hover {
 body.dark #cart input,
 body.dark #contact input,
 body.dark #patreon-index > ul > li > input,
+body.dark #story-parts > div > textarea,
 body.dark #contact textarea {
     border-color: #6b5b4d;
     color: var(--ink);
@@ -113,6 +114,7 @@ body.dark #contact textarea {
 
 body.dark #contact input::placeholder,
 body.dark #patreon-index > ul > li > input::placeholder,
+body.dark #story-parts > div > textarea::placeholder,
 body.dark #contact textarea::placeholder {
     color: var(--ink-soft);
 }
@@ -957,6 +959,9 @@ main > #story-parts {
 
 #story-parts > div {
     display: flow-root;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 3px solid var(--gold);
 }
 
 #story-parts > div > img.icon {
@@ -969,9 +974,18 @@ main > #story-parts {
     min-height: calc(11rem + 0.75rem);
     box-sizing: border-box;
     margin-bottom: 0.5rem;
+    border-bottom: 0;
     font-size: clamp(1.25rem, 3vw, 1.65rem);
     overflow-wrap: anywhere;
     text-align: left;
+}
+
+#story-parts > div > textarea {
+    display: block;
+    clear: both;
+    width: 100%;
+    min-height: 5rem;
+    margin: 0;
 }
 
 #story-parts > ul {

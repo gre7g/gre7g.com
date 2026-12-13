@@ -841,7 +841,7 @@ class PatreonIndex extends ListSection {
         this.unordered_list.empty();
         for (const story of this.patreon.get_filtered_stories()) {
             const new_item = this.list_item.clone();
-            new_item.find(".icon").addClass(story.icon);
+            new_item.find(".icon").addClass(story.icon ? story.icon : this.patreon.get_generic_icon(story.path));
             new_item.find("p").html(story.title);
             new_item.find(".icon,p").on("click", () => {
                 G_PUBSUB.publish("navigate.go", { path: story.path, save: true });
@@ -868,15 +868,27 @@ class StoryParts extends ListSection {
         G_PUBSUB.subscribe("ui.update", async () => {
             await this.update();
         });
+        const notes = this.section.find("textarea");
+        notes.on("input", () => {
+            if (this.story) {
+                const saved_story = G_UI.sections.patreon_index.patreon.get_saved_story(this.story.path);
+                saved_story.notes = notes.val() ?? "";
+            }
+        });
     }
 
     override async update(): Promise<void> {
         const logged_in = await G_API.logged_in();
         this.section.find(".note").toggle(!logged_in);
+        const notes = this.section.find("textarea");
+        notes.prop("disabled", !logged_in);
         if (this.story) {
-            this.section.find(".icon").attr("class", `icon ${this.story.icon}`);
-            this.section.find("h1").html(this.story.title);
             const patreon = G_UI.sections.patreon_index.patreon;
+            const saved_story = patreon.get_saved_story(this.story.path);
+            notes.val(saved_story.notes);
+            const sprite = this.story.icon ? this.story.icon : patreon.get_generic_icon(this.story.path);
+            this.section.find(".icon").attr("class", `icon ${sprite}`);
+            this.section.find("h1").html(this.story.title);
             const image = this.section.find(".vote");
             image.off("click");
             if (logged_in) {
