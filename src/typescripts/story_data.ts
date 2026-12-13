@@ -1562,5 +1562,5 @@ audiobook</a>`,
 ];
 
 export function find_story(path: string): Story | undefined {
-    return STORIES.find(story => story.path == path);
+    return STORIES.find((story) => story.path == path);
 }

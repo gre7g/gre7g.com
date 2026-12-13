@@ -6,6 +6,7 @@ import { DropDown } from "./drop_down";
 import { G_API, G_CART, G_PRODUCTS, G_PUBSUB, G_UI } from "./main";
 import { Order, has_physical } from "./orders";
 import { check_password, PasswordStatus } from "./password";
+import { Patreon } from "./patreon";
 import { Download } from "./player";
 import { Product } from "./products";
 import { STORIES, Story } from "./story_data";
@@ -817,11 +818,14 @@ class TrackSelect extends ListSection {
  * Shows cards for all the story threads up on Patreon.
  */
 class PatreonIndex extends ListSection {
+    patreon = new Patreon();
+
     override init(): void {
         this.section.find("button").on("click", () => {
             this.section.find(".filter").toggle();
         });
         G_PUBSUB.subscribe("user.logout", async () => {
+            this.patreon = new Patreon();
             await this.update();
         });
     }
@@ -832,7 +836,7 @@ class PatreonIndex extends ListSection {
         this.section.find("button").prop("disabled", !logged_in);
 
         this.unordered_list.empty();
-        for (const story of STORIES) {
+        for (const story of this.patreon.get_filtered_stories()) {
             const new_item = this.list_item.clone();
             new_item.find(".icon").addClass(story.icon);
             new_item.find("p").html(story.title);
@@ -854,6 +858,8 @@ class StoryParts extends ListSection {
     }
 
     override async update(): Promise<void> {
+        const logged_in = await G_API.logged_in();
+        this.section.find(".note").toggle(!logged_in);
         if (this.story) {
             this.section.find(".icon").attr("class", `icon ${this.story.icon}`);
             this.section.find("h1").html(this.story.title);
