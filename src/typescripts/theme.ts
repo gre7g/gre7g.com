@@ -1,5 +1,7 @@
 import { $ } from "jquery";
 
+import {G_PUBSUB} from "./main";
+
 const THEME_KEY = "theme";
 
 /**
@@ -12,6 +14,7 @@ export class Theme {
     init() {
         this.input.on("change", () => {
             this.toggle();
+            G_PUBSUB.publish("ui.update", undefined);
         });
 
         const saved_theme = localStorage.getItem(THEME_KEY);
@@ -25,8 +28,12 @@ export class Theme {
         }
     }
 
+    in_dark() {
+        return this.body.hasClass("dark");
+    }
+
     toggle() {
-        const is_dark = this.body.hasClass("dark");
+        const is_dark = this.in_dark();
         this.body.toggleClass("dark", !is_dark);
         this.input.prop("checked", !is_dark);
         localStorage.setItem(THEME_KEY, !is_dark ? "dark" : "light");

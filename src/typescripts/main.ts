@@ -91,6 +91,7 @@ export let G_CART: Cart;
 export let G_PRODUCTS: Products;
 export let G_PUBSUB: PubSub<Events>;
 export let G_SAM_OUTPUTS: SamOutputs;
+export let G_THEME: Theme;
 export let G_UI: UI;
 
 /**
@@ -101,7 +102,6 @@ export class Main {
     navigator = new Navigator();
     status = new Status($("#status"));
     player = new Player();
-    theme = new Theme();
 
     /**
      * Create the global singletons, load configuration and data, wire up event handlers, and route to the URL.
@@ -118,6 +118,7 @@ export class Main {
         G_CART = new Cart($("#empty-cart"), $("#checkout-button"));
         G_PRODUCTS = new Products();
         G_PUBSUB = new PubSub<Events>();
+        G_THEME = new Theme();
         G_UI = new UI();
 
         const response: Response = await fetch(CONFIG_URL);
@@ -131,7 +132,7 @@ export class Main {
         this.navigator.init();
         this.status.init();
         this.player.init();
-        this.theme.init();
+        G_THEME.init();
         G_API.init();
         G_UI.init();
 

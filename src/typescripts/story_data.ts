@@ -907,7 +907,7 @@ export const STORIES: Story[] = [
 
     {
         title: "Anthro-kangaroos meet anthro-sharks",
-        icon: "s42",
+        icon: "s24",
         path: "/patreon/tryonn",
         links: [{ url: "https://www.patreon.com/posts/tryonn-1-46890856", title: "Tryonn 1" }],
     },

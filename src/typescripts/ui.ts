@@ -828,6 +828,9 @@ class PatreonIndex extends ListSection {
             this.patreon = new Patreon();
             await this.update();
         });
+        G_PUBSUB.subscribe("ui.update", async () => {
+            await this.update();
+        });
     }
 
     override async update(): Promise<void> {
@@ -843,6 +846,13 @@ class PatreonIndex extends ListSection {
             new_item.find(".icon,p").on("click", () => {
                 G_PUBSUB.publish("navigate.go", { path: story.path, save: true });
             });
+            if (logged_in) {
+                const image = new_item.find(".vote");
+                image.on("click", () => {
+                    G_UI.sections.patreon_index.patreon.vote(image, story);
+                });
+                this.patreon.show_vote(image, story);
+            }
             this.unordered_list.append(new_item);
         }
     }
@@ -855,6 +865,9 @@ class StoryParts extends ListSection {
         G_PUBSUB.subscribe("user.logout", async () => {
             await this.update();
         });
+        G_PUBSUB.subscribe("ui.update", async () => {
+            await this.update();
+        });
     }
 
     override async update(): Promise<void> {
@@ -863,6 +876,19 @@ class StoryParts extends ListSection {
         if (this.story) {
             this.section.find(".icon").attr("class", `icon ${this.story.icon}`);
             this.section.find("h1").html(this.story.title);
+            const patreon = G_UI.sections.patreon_index.patreon;
+            const image = this.section.find(".vote");
+            image.off("click");
+            if (logged_in) {
+                image.on("click", () => {
+                    if (this.story) {
+                        patreon.vote(image, this.story);
+                    }
+                });
+                patreon.show_vote(image, this.story);
+            } else {
+                image.attr("class", "vote");
+            }
             this.unordered_list.empty();
             for (const link of this.story.links) {
                 const new_item = this.list_item.clone();

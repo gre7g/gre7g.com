@@ -103,6 +103,7 @@ body.dark .drop-down li a:hover {
 
 body.dark #cart input,
 body.dark #contact input,
+body.dark #patreon-index > ul > li > input,
 body.dark #contact textarea {
     border-color: #6b5b4d;
     color: var(--ink);
@@ -111,6 +112,7 @@ body.dark #contact textarea {
 }
 
 body.dark #contact input::placeholder,
+body.dark #patreon-index > ul > li > input::placeholder,
 body.dark #contact textarea::placeholder {
     color: var(--ink-soft);
 }
