@@ -895,7 +895,8 @@ class StoryParts extends ListSection {
             const saved_story = patreon.get_saved_story(this.story.path);
             notes.val(saved_story.notes);
             const sprite = this.story.icon ? this.story.icon : patreon.get_generic_icon(this.story.path);
-            this.section.find(".icon").attr("class", `icon ${sprite}`);
+            const icon = this.section.find(".icon");
+            icon.attr("class", `icon ${sprite}`);
             this.section.find("h1").html(this.story.title);
             const image = this.section.find(".vote");
             image.off("click");
@@ -910,9 +911,19 @@ class StoryParts extends ListSection {
                 image.attr("class", "vote");
             }
             this.unordered_list.empty();
-            for (const link of this.story.links) {
+            for (const [index, link] of this.story.links.entries()) {
                 const new_item = this.list_item.clone();
                 new_item.find("a").attr("href", link.url).text(link.title);
+                const input = new_item.find("input");
+                input.prop({ disabled: !logged_in, checked: !!saved_story.read[index] });
+                input.on("change", () => {
+                    saved_story.read[index] = input.prop("checked");
+                    if (this.story) {
+                        const sprite = this.story.icon ? this.story.icon : patreon.get_generic_icon(this.story.path);
+                        icon.attr("class", `icon ${sprite}`);
+                    }
+                    G_PUBSUB.publish("ui.update", undefined);
+                });
                 this.unordered_list.append(new_item);
             }
         }
