@@ -225,7 +225,21 @@ class BaseTestCase(integration_base.BaseTestCase):
     def blank_user(self):
         assert self.regular_user.user_id
         user = User(UserId(self.regular_user.user_id))
-        user_dict = {"user_id": self.regular_user.user_id, "digital_purchases": []}
+        user_dict = {
+            "user_id": self.regular_user.user_id,
+            "digital_purchases": [],
+            "patreon_save": {
+                "filter": False,
+                "read": True,
+                "unread": True,
+                "incomplete": True,
+                "liked": True,
+                "loved": True,
+                "no_vote": True,
+                "disliked": True,
+                "stories": {},
+            },
+        }
         return user, user_dict
 
     def user_with_digital_purchases(self):
@@ -244,6 +258,17 @@ class BaseTestCase(integration_base.BaseTestCase):
                     ["download2a.zip", "streaming/nobody-left-behind"],
                 ),
             ],
+            {
+                "filter": False,
+                "read": True,
+                "unread": False,
+                "incomplete": True,
+                "liked": True,
+                "loved": True,
+                "no_vote": True,
+                "disliked": True,
+                "stories": {},
+            },
         )
         user_dict = {
             "digital_purchases": [
@@ -266,7 +291,7 @@ class BaseTestCase(integration_base.BaseTestCase):
                         "download2a.zip": "download2a.zip",
                     },
                 },
-            ]
+            ],
         }
         return user, user_dict
 

@@ -432,7 +432,38 @@ class User(Upgradeable):
 
     user_id: UserId
     digital_purchases: list[DigitalPurchase] = field(default_factory=list)
+    # The patreon_save field is only really "used" in the front end, so instead of casting it back and forth between
+    # an object and a dict, we just store the user's dict as-is.
+    patreon_save: dict[str, Any] = field(
+        default_factory=lambda: {
+            "filter": False,
+            "read": True,
+            "unread": True,
+            "incomplete": True,
+            "liked": True,
+            "loved": True,
+            "no_vote": True,
+            "disliked": True,
+            "stories": {},
+        }
+    )
     version: int = CONSTANTS.DATABASE.TABLE_VERSION
+
+    @staticmethod
+    def upgrade_1_to_2(value_dict: dict[str, Any]) -> dict[str, Any]:
+        return value_dict | {
+            "patreon_save": {
+                "filter": False,
+                "read": True,
+                "unread": True,
+                "incomplete": True,
+                "liked": True,
+                "loved": True,
+                "no_vote": True,
+                "disliked": True,
+                "stories": {},
+            }
+        }
 
     @classmethod
     def from_dict(cls, value_dict: dict[str, Any]) -> Self:
@@ -442,16 +473,22 @@ class User(Upgradeable):
             KeyError: If a field is missing.
             AssertionError: If a field has an unexpected type.
         """
+        value_dict = cls.upgrade(value_dict)
         user_id = value_dict["user_id"]
         digital_purchases = value_dict["digital_purchases"]
+        patreon_save = value_dict["patreon_save"]
         assert isinstance(user_id, str)
         assert isinstance(digital_purchases, list)
+        assert isinstance(patreon_save, dict)
         purchases = [DigitalPurchase.from_dict(purchase) for purchase in digital_purchases]
-        return cls(UserId(user_id), purchases)
+        return cls(UserId(user_id), purchases, patreon_save)
 
     def to_client_dict(self) -> dict[str, Any]:
         """Convert the object to a client version's dict ("user_id" is omitted; the client already knows who it is)"""
-        return {"digital_purchases": [purchase.to_client_dict() for purchase in self.digital_purchases]}
+        return {
+            "digital_purchases": [purchase.to_client_dict() for purchase in self.digital_purchases],
+            "patreon_save": self.patreon_save,
+        }
 
     def to_dict(self) -> dict[str, Any]:
         """Convert the object to a dict"""

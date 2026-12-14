@@ -101,6 +101,10 @@ class OutOfStockException(Exception):
     """Low stock error thrown with a comma-delimited list of product IDs"""
 
 
+class ServiceUnavailableException(Exception):
+    """Service unavailable"""
+
+
 # Note: these classes are never instantiated. I just use classes to organize these constants hierarchically.
 
 
@@ -109,7 +113,7 @@ class CONSTANTS:
         # DynamoDB's limit on keys per BatchGetItem request
         MAX_ITEMS_PER_BATCH = 100
         # Schema version written to every row; bump it and add an upgrade_N_to_N+1 method on schema changes
-        TABLE_VERSION = 1
+        TABLE_VERSION = 2
 
     class DIST:
         GRE7G_COM = "gre7g-com"

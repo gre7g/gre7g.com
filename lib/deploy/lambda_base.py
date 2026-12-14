@@ -44,6 +44,7 @@ from constants import (
     AuditLogEvent,
     UserId,
     PresignedDict,
+    ServiceUnavailableException,
 )
 from database import Product
 
@@ -237,6 +238,11 @@ class LambdaBase(ABC):
         except OutOfStockException as error:
             LOG.error("Out of stock", extra={"products": error.args[0]})
             status = HTTPStatus.UNPROCESSABLE_ENTITY
+            body = {"message": error.args[0]}
+
+        except ServiceUnavailableException as error:
+            LOG.error("Service unavailable")
+            status = HTTPStatus.SERVICE_UNAVAILABLE
             body = {"message": error.args[0]}
 
         except Exception as error:  # pragma: no cover

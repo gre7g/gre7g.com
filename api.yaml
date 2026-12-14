@@ -57,6 +57,55 @@ components:
         - timestamp
         - notes
 
+    patreon_save:
+      type: object
+      properties:
+        filter:
+          type: boolean
+        read:
+          type: boolean
+        unread:
+          type: boolean
+        incomplete:
+          type: boolean
+        liked:
+          type: boolean
+        loved:
+          type: boolean
+        no_vote:
+          type: boolean
+        disliked:
+          type: boolean
+        stories:
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              vote:
+                type: string
+              notes:
+                type: string
+              read:
+                type: array
+                items:
+                  type: boolean
+            additionalProperties: false
+            required:
+              - vote
+              - notes
+              - read
+      additionalProperties: false
+      required:
+        - filter
+        - read
+        - unread
+        - incomplete
+        - liked
+        - loved
+        - no_vote
+        - disliked
+        - stories
+
     product:
       type: object
       properties:
@@ -186,6 +235,13 @@ components:
           schema:
             $ref: "#/components/schemas/error-message"
 
+    "503-service-unavailable":
+      description: A needed resource is unreachable or unavailable.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/error-message"
+
 paths:
   /api/v1/cart:
     get:
@@ -200,8 +256,6 @@ paths:
                 $ref: "#/components/schemas/product_list"
         "403":
           $ref: "#/components/responses/403-forbidden"
-        "500":
-          $ref: "#/components/responses/500-internal-server-error"
 
     put:
       summary: Update shopping cart
@@ -221,8 +275,6 @@ paths:
                 $ref: "#/components/schemas/empty"
         "403":
           $ref: "#/components/responses/403-forbidden"
-        "500":
-          $ref: "#/components/responses/500-internal-server-error"
 
     post:
       summary: Assign order_id
@@ -246,8 +298,6 @@ paths:
                 additionalProperties: false
                 required:
                   - order_id
-        "500":
-          $ref: "#/components/responses/500-internal-server-error"
 
   /api/v1/cart/shipping:
     post:
@@ -298,8 +348,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/empty"
-        "500":
-          $ref: "#/components/responses/500-internal-server-error"
 
   /api/v1/contact:
     post:
@@ -329,8 +377,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/empty"
-        "500":
-          $ref: "#/components/responses/500-internal-server-error"
+        "503":
+          $ref: "#/components/responses/503-service-unavailable"
 
   /api/v1/download:
     get:
@@ -373,8 +421,6 @@ paths:
                   - digital_purchases
         "403":
           $ref: "#/components/responses/403-forbidden"
-        "500":
-          $ref: "#/components/responses/500-internal-server-error"
 
   /api/v1/download/{download_id}/{track_num}:
     get:
@@ -417,8 +463,6 @@ paths:
                   - track
         "403":
           $ref: "#/components/responses/403-forbidden"
-        "500":
-          $ref: "#/components/responses/500-internal-server-error"
 
   /api/v1/guest:
     post:
@@ -442,8 +486,6 @@ paths:
                 additionalProperties: false
                 required:
                   - auth_token
-        "500":
-          $ref: "#/components/responses/500-internal-server-error"
 
     put:
       summary: Merge guest authorization
@@ -465,8 +507,6 @@ paths:
           $ref: "#/components/responses/400-bad-request"
         "403":
           $ref: "#/components/responses/403-forbidden"
-        "500":
-          $ref: "#/components/responses/500-internal-server-error"
 
   /api/v1/order:
     get:
@@ -521,8 +561,6 @@ paths:
                   - orders
         "403":
           $ref: "#/components/responses/403-forbidden"
-        "500":
-          $ref: "#/components/responses/500-internal-server-error"
 
     post:
       summary: Submit an order
@@ -570,8 +608,6 @@ paths:
           $ref: "#/components/responses/401-unauthorized"
         "422":
           $ref: "#/components/responses/422-unprocessable-entity"
-        "500":
-          $ref: "#/components/responses/500-internal-server-error"
 
   /api/v1/order/{order_id}:
     get:
@@ -597,8 +633,6 @@ paths:
                   - order
         "403":
           $ref: "#/components/responses/403-forbidden"
-        "500":
-          $ref: "#/components/responses/500-internal-server-error"
 
   /api/v1/order/{transaction_id}:
     put:
@@ -619,8 +653,6 @@ paths:
       responses:
         "200":
           description: Successful confirmation
-        "500":
-          $ref: "#/components/responses/500-internal-server-error"
 
   /api/v1/products:
     get:
@@ -633,5 +665,48 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/product_list"
-        "500":
-          $ref: "#/components/responses/500-internal-server-error"
+
+  /api/v1/user:
+    get:
+      summary: Get user
+      description: Get user-settable data from the User record
+      responses:
+        "200":
+          description: Successful fetch
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  patreon_save:
+                    $ref: "#/components/schemas/patreon_save"
+                additionalProperties: false
+                required:
+                  - patreon_save
+        "403":
+          $ref: "#/components/responses/403-forbidden"
+
+    put:
+      summary: Update user
+      description: Update user-settable data in the User record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                patreon_save:
+                  $ref: "#/components/schemas/patreon_save"
+              additionalProperties: false
+              required:
+                - patreon_save
+      responses:
+        "200":
+          description: Successful confirmation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/empty"
+        "403":
+          $ref: "#/components/responses/403-forbidden"

@@ -40,7 +40,7 @@ class GetDownloads(LambdaBase):
             self.sign_downloads(downloads)
             purchase["downloads"] = downloads
 
-        return user_dict
+        return {"digital_purchases": user_dict["digital_purchases"]}
 
 
 lambda_handler = GetDownloads.lambda_handler()

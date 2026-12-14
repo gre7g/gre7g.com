@@ -714,6 +714,58 @@ Resources:
             Method: get
             ApiId: !Ref Api
 
+  GetUserDataFunction:
+    Type: AWS::Serverless::Function
+    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
+    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-get-user-data
+      CodeUri: src/api
+      Handler: get_user_data.lambda_handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref UsersTable
+      Environment:
+        Variables:
+          JWKS_URI: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}/.well-known/jwks.json"
+          USERS_TABLE: !Ref UsersTable
+          CSRF_SECRET_KEY: !Ref CsrfSecretKey
+      Layers:
+        - !Ref Lib
+      Events:
+        ApiEvent:
+          Type: HttpApi
+          Properties:
+            Path: /api/v1/user
+            Method: get
+            ApiId: !Ref Api
+
+  SetUserDataFunction:
+    Type: AWS::Serverless::Function
+    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
+    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-set-user-data
+      CodeUri: src/api
+      Handler: set_user_data.lambda_handler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref UsersTable
+      Environment:
+        Variables:
+          JWKS_URI: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}/.well-known/jwks.json"
+          USERS_TABLE: !Ref UsersTable
+          CSRF_SECRET_KEY: !Ref CsrfSecretKey
+      Layers:
+        - !Ref Lib
+      Events:
+        ApiEvent:
+          Type: HttpApi
+          Properties:
+            Path: /api/v1/user
+            Method: put
+            ApiId: !Ref Api
+
   WebFileStorage:
     Type: AWS::S3::Bucket
     Properties:

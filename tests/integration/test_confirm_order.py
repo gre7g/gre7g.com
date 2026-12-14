@@ -243,7 +243,7 @@ class TestConfirmOrder(BaseTestCase):
                             "quantity": 1,
                             "short_desc": "--",
                             "status": "available",
-                            "version": 1,
+                            "version": 2,
                         },
                         {
                             "also_available": [],
@@ -263,7 +263,7 @@ class TestConfirmOrder(BaseTestCase):
                             "quantity": 1,
                             "short_desc": "--",
                             "status": "available",
-                            "version": 1,
+                            "version": 2,
                         },
                     ],
                     "shipping_cost": Decimal("5.00"),
@@ -272,7 +272,7 @@ class TestConfirmOrder(BaseTestCase):
                     "total_cost": Decimal("39.48"),
                     "transaction_id": "abc",
                     "user_id": "f65b7878-a973-11f1-874a-64d69adcd141",
-                    "version": 1,
+                    "version": 2,
                 }
 
                 # Verify digital purchase was added to the user entry
@@ -287,6 +287,17 @@ class TestConfirmOrder(BaseTestCase):
                             "timestamp": "2026-11-13T12:47:52.959734+00:00",
                         }
                     ],
+                    "patreon_save": {
+                        "filter": False,
+                        "read": True,
+                        "unread": True,
+                        "incomplete": True,
+                        "liked": True,
+                        "loved": True,
+                        "no_vote": True,
+                        "disliked": True,
+                        "stories": {},
+                    },
                     "user_id": "f65b7878-a973-11f1-874a-64d69adcd141",
                 }
             finally:

@@ -13,7 +13,7 @@ import logging
 import os
 from typing import Any
 
-from constants import CONSTANTS
+from constants import CONSTANTS, ServiceUnavailableException
 from gmail import send_email_home
 from lambda_base import LambdaBase
 
@@ -53,7 +53,7 @@ Message:
 {message}""",
         )
         if not success:
-            raise Exception("Unable to contact site owner")
+            raise ServiceUnavailableException("Unable to contact site owner")
 
         return {}
 

@@ -5,16 +5,20 @@ Covers the cross-cutting behavior in LambdaBase: routing of unsupported methods,
 CSRF tokens have the form "<expiry>-<random hex>-<HMAC-SHA3-256 of the first two parts plus the client IP>".
 """
 
+import boto3
+from freezegun import freeze_time
 from hashlib import sha3_256
 import hmac
 from http import HTTPStatus
+import json
 import logging
 import os
 from secrets import token_hex
 from time import time
 
 from .base_test_classes import BaseTestCase
-from constants import CONSTANTS
+from audit_log import get_sorted_records
+from constants import CONSTANTS, MonthSelect
 from lib.local.integration_base import Validate, SKIP_LOCAL, NO_CLOUD
 
 # Constants:
@@ -146,3 +150,38 @@ class TestMisc(BaseTestCase):
             validate=Validate.CSRF_ONLY,
         )
         assert response.status_code == CONSTANTS.ERROR.PAGE_EXPIRED
+
+    # Test locally. Can't patch functions in the cloud.
+    @NO_CLOUD
+    def test_get_sorted_records(self):
+        """Should return sorted audit records"""
+        s3 = boto3.client("s3")
+        s3.put_object(
+            Bucket="ignored", Key="monthly/2025-05/abc", Body=json.dumps({"a": 3, "timestamp": "3"}).encode("ascii")
+        )
+        s3.put_object(
+            Bucket="ignored", Key="monthly/2025-05/def", Body=json.dumps({"a": 1, "timestamp": "1"}).encode("ascii")
+        )
+        s3.put_object(
+            Bucket="ignored", Key="monthly/2025-05/ghi", Body=json.dumps({"a": 2, "timestamp": "2"}).encode("ascii")
+        )
+        s3.put_object(
+            Bucket="ignored", Key="monthly/2025-06/jkl", Body=json.dumps({"a": 5, "timestamp": "5"}).encode("ascii")
+        )
+        s3.put_object(
+            Bucket="ignored", Key="monthly/2025-06/mno", Body=json.dumps({"a": 4, "timestamp": "4"}).encode("ascii")
+        )
+        s3.put_object(
+            Bucket="ignored", Key="monthly/2025-06/pqr", Body=json.dumps({"a": 6, "timestamp": "6"}).encode("ascii")
+        )
+        with freeze_time("2025-06-20"):
+            assert get_sorted_records("ignored", MonthSelect.LAST_MONTH) == [
+                ("monthly/2025-05/def", {"a": 1, "timestamp": "1"}),
+                ("monthly/2025-05/ghi", {"a": 2, "timestamp": "2"}),
+                ("monthly/2025-05/abc", {"a": 3, "timestamp": "3"}),
+            ]
+            assert get_sorted_records("ignored", MonthSelect.CURRENT_MONTH) == [
+                ("monthly/2025-06/mno", {"a": 4, "timestamp": "4"}),
+                ("monthly/2025-06/jkl", {"a": 5, "timestamp": "5"}),
+                ("monthly/2025-06/pqr", {"a": 6, "timestamp": "6"}),
+            ]

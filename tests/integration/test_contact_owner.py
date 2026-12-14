@@ -71,3 +71,15 @@ Input e-mail: jim@jones.com
 Message:
 Howdy""",
         )
+
+    # Test locally. Can't patch functions in the cloud.
+    @NO_CLOUD
+    @patch("src.api.contact_owner.send_email_home", return_value=False)
+    def test_send_error(self, send_email_home) -> None:
+        """Should fail to send e-mail"""
+        response = self.post(
+            "/api/v1/contact",
+            auth_user=self.regular_user,
+            json={"name": "Jim Jones", "email": "jim@jones.com", "message": "Howdy"},
+        )
+        assert response.status_code == HTTPStatus.SERVICE_UNAVAILABLE
