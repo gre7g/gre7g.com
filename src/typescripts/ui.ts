@@ -831,6 +831,19 @@ class PatreonIndex extends ListSection {
         G_PUBSUB.subscribe("ui.update", async () => {
             await this.update();
         });
+        this.section.find("input").on("change", async () => {
+            this.patreon.saved = {
+                ...this.patreon.saved,
+                read: this.section.find("#filter-read").prop("checked"),
+                incomplete: this.section.find("#filter-incomplete").prop("checked"),
+                unread: this.section.find("#filter-unread").prop("checked"),
+                liked: this.section.find("#filter-liked").prop("checked"),
+                loved: this.section.find("#filter-loved").prop("checked"),
+                no_vote: this.section.find("#filter-no-vote").prop("checked"),
+                disliked: this.section.find("#filter-disliked").prop("checked"),
+            };
+            await this.update();
+        });
     }
 
     override async update(): Promise<void> {
@@ -839,7 +852,9 @@ class PatreonIndex extends ListSection {
         this.section.find("button").prop("disabled", !logged_in);
 
         this.unordered_list.empty();
-        for (const story of this.patreon.get_filtered_stories()) {
+        const story_list = this.patreon.get_filtered_stories();
+        this.section.find(".no-stories").toggle(story_list.length == 0);
+        for (const story of story_list) {
             const new_item = this.list_item.clone();
             new_item.find(".icon").addClass(story.icon ? story.icon : this.patreon.get_generic_icon(story.path));
             new_item.find("p").html(story.title);
