@@ -849,9 +849,16 @@ class PatreonIndex extends ListSection {
             if (logged_in) {
                 const image = new_item.find(".vote");
                 image.on("click", () => {
-                    G_UI.sections.patreon_index.patreon.vote(image, story);
+                    this.patreon.vote(image, story);
                 });
                 this.patreon.show_vote(image, story);
+                const input = new_item.find("input");
+                const saved_story = this.patreon.get_saved_story(story.path);
+                input.prop("disabled", false);
+                input.on("input", () => {
+                    saved_story.notes = input.val() ?? "";
+                });
+                input.val(saved_story.notes);
             }
             this.unordered_list.append(new_item);
         }
@@ -873,6 +880,7 @@ class StoryParts extends ListSection {
             if (this.story) {
                 const saved_story = G_UI.sections.patreon_index.patreon.get_saved_story(this.story.path);
                 saved_story.notes = notes.val() ?? "";
+                G_PUBSUB.publish("ui.update", undefined);
             }
         });
     }
