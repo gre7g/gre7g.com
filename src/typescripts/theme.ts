@@ -1,6 +1,6 @@
 import { $ } from "jquery";
 
-import {G_PUBSUB} from "./main";
+import { G_PUBSUB } from "./main";
 
 const THEME_KEY = "theme";
 

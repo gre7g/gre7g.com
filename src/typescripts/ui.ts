@@ -861,7 +861,7 @@ class PatreonIndex extends ListSection {
         this.section.find(".note").toggle(!logged_in);
         this.section.find("button").prop("disabled", !logged_in);
         if (this.patreon.saved) {
-            this.section.find(".filter").toggle( this.patreon.saved.filter);
+            this.section.find(".filter").toggle(this.patreon.saved.filter);
             $("#filter-read").prop("checked", this.patreon.saved.read);
             $("#filter-incomplete").prop("checked", this.patreon.saved.incomplete);
             $("#filter-unread").prop("checked", this.patreon.saved.unread);
