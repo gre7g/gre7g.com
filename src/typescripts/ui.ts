@@ -890,7 +890,7 @@ class PatreonIndex extends ListSection {
                 const input = new_item.find("input");
                 const saved_story = this.patreon.get_saved_story(story.path);
                 input.prop("disabled", false);
-                input.on("input", () => {
+                input.on("change", () => {
                     saved_story.notes = input.val() ?? "";
                     this.patreon.save();
                 });
@@ -912,7 +912,7 @@ class StoryParts extends ListSection {
             await this.update();
         });
         const notes = this.section.find("textarea");
-        notes.on("input", () => {
+        notes.on("change", () => {
             if (this.story) {
                 const patreon = G_UI.sections.patreon_index.patreon;
                 const saved_story = patreon.get_saved_story(this.story.path);
