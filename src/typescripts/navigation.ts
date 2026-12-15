@@ -121,6 +121,7 @@ export class Navigator {
                 G_CART.contents = response.products;
                 G_PUBSUB.publish("cart.update", undefined);
                 G_PUBSUB.publish("ui.update", undefined);
+                G_PUBSUB.publish("user.logged_in", undefined);
                 break;
             case "/patreon":
                 G_PUBSUB.publish("ui.show_section", { section: "patreon_index" });

@@ -1,4 +1,4 @@
-import { G_THEME } from "./main";
+import { G_API, G_THEME } from "./main";
 import { STORIES, Story, find_story } from "./story_data";
 
 type Vote = "liked" | "loved" | "no_vote" | "disliked";
@@ -127,5 +127,10 @@ export class Patreon {
         }
         this.get_saved_story(story.path).vote = vote;
         image.attr("class", `vote ${sprite}`);
+        this.save();
+    }
+
+    save() {
+        void G_API.put("api/v1/user", { patreon_save: this.saved });
     }
 }

@@ -178,7 +178,7 @@ export class Breadcrumbs {
      * @param path      Current path.
      */
     show_breadcrumbs(path: string) {
-        let crumb = this.crumbs[path];
+        let crumb = this.crumbs[path] ?? this.crumbs["/"];
         document.title = "Gre7g's Bookshop" + (crumb.title ? ` − ${crumb.title}` : "");
         this.section.empty();
         while (path) {

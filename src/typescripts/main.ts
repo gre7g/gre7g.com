@@ -77,6 +77,7 @@ interface Events {
     "ui.update": void;
     // Start/finish a Cognito login or logout
     "user.login": void;
+    "user.logged_in": void;
     "user.logout": void;
 }
 

@@ -822,7 +822,11 @@ class PatreonIndex extends ListSection {
 
     override init(): void {
         this.section.find("button").on("click", () => {
-            this.section.find(".filter").toggle();
+            const filter = this.section.find(".filter");
+            filter.toggle();
+            if (this.patreon.saved) {
+                this.patreon.saved.filter = filter.is(":visible");
+            }
         });
         G_PUBSUB.subscribe("user.logout", async () => {
             this.patreon = new Patreon();
@@ -831,17 +835,23 @@ class PatreonIndex extends ListSection {
         G_PUBSUB.subscribe("ui.update", async () => {
             await this.update();
         });
+        G_PUBSUB.subscribe("user.logged_in", async () => {
+            const response = await G_API.get("api/v1/user");
+            this.patreon.saved = response.patreon_save;
+            await this.update();
+        });
         this.section.find("input").on("change", async () => {
             this.patreon.saved = {
                 ...this.patreon.saved,
                 read: this.section.find("#filter-read").prop("checked"),
-                incomplete: this.section.find("#filter-incomplete").prop("checked"),
-                unread: this.section.find("#filter-unread").prop("checked"),
-                liked: this.section.find("#filter-liked").prop("checked"),
-                loved: this.section.find("#filter-loved").prop("checked"),
-                no_vote: this.section.find("#filter-no-vote").prop("checked"),
-                disliked: this.section.find("#filter-disliked").prop("checked"),
+                incomplete: $("#filter-incomplete").prop("checked"),
+                unread: $("#filter-unread").prop("checked"),
+                liked: $("#filter-liked").prop("checked"),
+                loved: $("#filter-loved").prop("checked"),
+                no_vote: $("#filter-no-vote").prop("checked"),
+                disliked: $("#filter-disliked").prop("checked"),
             };
+            this.patreon.save();
             await this.update();
         });
     }
@@ -850,6 +860,16 @@ class PatreonIndex extends ListSection {
         const logged_in = await G_API.logged_in();
         this.section.find(".note").toggle(!logged_in);
         this.section.find("button").prop("disabled", !logged_in);
+        if (this.patreon.saved) {
+            this.section.find(".filter").toggle( this.patreon.saved.filter);
+            $("#filter-read").prop("checked", this.patreon.saved.read);
+            $("#filter-incomplete").prop("checked", this.patreon.saved.incomplete);
+            $("#filter-unread").prop("checked", this.patreon.saved.unread);
+            $("#filter-liked").prop("checked", this.patreon.saved.liked);
+            $("#filter-loved").prop("checked", this.patreon.saved.loved);
+            $("#filter-no-vote").prop("checked", this.patreon.saved.no_vote);
+            $("#filter-disliked").prop("checked", this.patreon.saved.disliked);
+        }
 
         this.unordered_list.empty();
         const story_list = this.patreon.get_filtered_stories();
@@ -872,6 +892,7 @@ class PatreonIndex extends ListSection {
                 input.prop("disabled", false);
                 input.on("input", () => {
                     saved_story.notes = input.val() ?? "";
+                    this.patreon.save();
                 });
                 input.val(saved_story.notes);
             }
@@ -893,8 +914,10 @@ class StoryParts extends ListSection {
         const notes = this.section.find("textarea");
         notes.on("input", () => {
             if (this.story) {
-                const saved_story = G_UI.sections.patreon_index.patreon.get_saved_story(this.story.path);
+                const patreon = G_UI.sections.patreon_index.patreon;
+                const saved_story = patreon.get_saved_story(this.story.path);
                 saved_story.notes = notes.val() ?? "";
+                patreon.save();
                 G_PUBSUB.publish("ui.update", undefined);
             }
         });
@@ -936,6 +959,7 @@ class StoryParts extends ListSection {
                     if (this.story) {
                         const sprite = this.story.icon ? this.story.icon : patreon.get_generic_icon(this.story.path);
                         icon.attr("class", `icon ${sprite}`);
+                        patreon.save();
                     }
                     G_PUBSUB.publish("ui.update", undefined);
                 });
