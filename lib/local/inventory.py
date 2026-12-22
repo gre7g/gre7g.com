@@ -788,6 +788,7 @@ PRODUCTS = [
         also_available=[
             "https://www.etsy.com/listing/1485185144/paperback-long-way-home",
             "https://payhip.com/b/PpVZv",
+            "https://shop.bookvault.app/product/long-way-home/",
         ],
     ),
     Product(
