@@ -145,6 +145,8 @@ class CONSTANTS:
         USER_POOL = "USER_POOL"
         USERS_TABLE = "USERS_TABLE"
         VACATION = "VACATION"
+        WEB_DISTRIBUTION_ID = "WEB_DISTRIBUTION_ID"
+        WEB_FILE_STORAGE = "WEB_FILE_STORAGE"
 
     class ERROR:
         # Non-standard "Page Expired" status (popularized by Laravel); not in HTTPStatus

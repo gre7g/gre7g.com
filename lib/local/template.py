@@ -85,14 +85,14 @@ class Template:
                         policies.append((PolicyName(policy), ResourceName(item[policy]["BucketName"])))
 
                 # Find environment variables
-                api_props = properties["Events"]["ApiEvent"]["Properties"]
+                api_props = properties["Events"].get("ApiEvent", {}).get("Properties", {})
                 env_vars = properties.get("Environment", {}).get("Variables", {})
                 function = Function(
                     key,
                     properties["CodeUri"],
                     properties["Handler"],
-                    self.compile_path(api_props["Path"]),
-                    api_props["Method"],
+                    self.compile_path(api_props.get("Path", "no-path-listed")),
+                    api_props.get("Method"),
                     properties.get("Timeout"),
                     policies,
                     env_vars,

@@ -72,6 +72,19 @@ TESTS = {
         (CheckType.ENV_VAR, "USERS_TABLE"),
         (CheckType.POLICY, (CONSTANTS.POLICIES.TABLE_RW, "UsersTable")),
     ],
+    "WebRW": [
+        (CheckType.TIMEOUT, CONSTANTS.TESTING.S3_TIMEOUT),
+        (CheckType.ENV_VAR, CONSTANTS.ENV_VAR_NAMES.WEB_DISTRIBUTION_ID),
+        (CheckType.ENV_VAR, CONSTANTS.ENV_VAR_NAMES.WEB_FILE_STORAGE),
+        (CheckType.POLICY, (CONSTANTS.POLICIES.S3_RW, "WebFileStorage")),
+        (
+            CheckType.POLICY,
+            (
+                "cloudfront:CreateInvalidation",
+                "arn:aws:cloudfront::${AWS::AccountId}:distribution/${WebDistribution}",
+            ),
+        ),
+    ],
 }
 
 

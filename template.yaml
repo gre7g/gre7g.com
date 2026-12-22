@@ -225,6 +225,10 @@ Resources:
         - AttributeName: product_id
           KeyType: HASH
       BillingMode: PAY_PER_REQUEST
+      StreamSpecification:
+        # In addition to storing data, also stream any table changes to ProductsTable.StreamArn. See
+        # SnapshotProductsFunction, below.
+        StreamViewType: KEYS_ONLY
 
   CartsTable:
     Type: AWS::DynamoDB::Table
@@ -688,31 +692,45 @@ Resources:
             Method: put
             ApiId: !Ref Api
 
-  GetProductsFunction:
+  SnapshotProductsFunction:
     Type: AWS::Serverless::Function
     DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
-      FunctionName: !Sub ${AWS::StackName}-get-products
+      FunctionName: !Sub ${AWS::StackName}-snapshot-products
       CodeUri: src/api
-      Handler: get_products.lambda_handler
+      Handler: snapshot_products.lambda_handler
+      Timeout: 30  # Writing to s3 can take more than 3s
       Policies:
         - DynamoDBReadPolicy:
             TableName: !Ref ProductsTable
+        - S3CrudPolicy:
+            BucketName: !Ref WebFileStorage
+        - Statement:
+            - Effect: Allow
+              Action:
+                - cloudfront:CreateInvalidation
+              Resource: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${WebDistribution}"
       Environment:
         Variables:
           JWKS_URI: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}/.well-known/jwks.json"
           PRODUCTS_TABLE: !Ref ProductsTable
           CSRF_SECRET_KEY: !Ref CsrfSecretKey
+          WEB_FILE_STORAGE: !Ref WebFileStorage
+          WEB_DISTRIBUTION_ID: !Ref WebDistribution
       Layers:
         - !Ref Lib
       Events:
-        ApiEvent:
-          Type: HttpApi
+        # This function is not triggered by a REST call.
+        DynamoDBEvent:
+          # If the database changes, wait 10 seconds (in case multiple items are written), then launch the snapshot
+          # products function to copy the database contents to a cache file in S3.
+          Type: DynamoDB
           Properties:
-            Path: /api/v1/products
-            Method: get
-            ApiId: !Ref Api
+            Stream: !GetAtt ProductsTable.StreamArn
+            StartingPosition: LATEST
+            BatchSize: 100
+            MaximumBatchingWindowInSeconds: 10
 
   GetUserDataFunction:
     Type: AWS::Serverless::Function
@@ -829,7 +847,7 @@ Resources:
         DefaultCacheBehavior:
           TargetOriginId: S3Origin
           ViewerProtocolPolicy: redirect-to-https
-          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6  # CachingOptimized
         CacheBehaviors:
           - PathPattern: /api/*
             TargetOriginId: ApiOrigin

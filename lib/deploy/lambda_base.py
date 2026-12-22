@@ -165,8 +165,8 @@ class LambdaBase(ABC):
             including errors, carries a fresh token so the client can always make its next request.
         """
         # Read outside the try block: these are needed to build the response, even for failed requests.
-        http_dict = event["requestContext"]["http"]
-        source_ip = http_dict["sourceIp"]
+        http_dict = event.get("requestContext", {}).get("http", {})
+        source_ip = http_dict.get("sourceIp")
         try:
             self.path_parameters = event.get("pathParameters") or {}
             self.extract_user_id(event)
@@ -177,7 +177,7 @@ class LambdaBase(ABC):
             self.body = json.loads(event["body"]) if event.get("body") else {}
             # GET requests are assumed side effect free, so only state-changing methods need a CSRF token. This also
             # lets the client fetch its first token with a GET.
-            if http_dict["method"] != "GET":
+            if http_dict.get("method", "GET") != "GET":
                 self.validate_csrf(headers.get(CONSTANTS.SECURITY.CSRF_HEADER, ""), source_ip)
 
             match self.AUTH_REQUIRED:
@@ -199,7 +199,7 @@ class LambdaBase(ABC):
                 case _:  # pragma: no cover
                     raise Exception("unknown authentication requirement")
 
-            status = HTTPStatus.CREATED if http_dict["method"] == "POST" else HTTPStatus.OK
+            status = HTTPStatus.CREATED if http_dict.get("method") == "POST" else HTTPStatus.OK
             body = self.handler(event=event, context=context)
 
         # Map exceptions to HTTP responses (the catch-all Exception handler must stay last).

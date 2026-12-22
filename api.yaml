@@ -654,18 +654,6 @@ paths:
         "200":
           description: Successful confirmation
 
-  /api/v1/products:
-    get:
-      summary: View wares
-      description: Get a list of all items available for purchase
-      responses:
-        "200":
-          description: Successful fetch
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/product_list"
-
   /api/v1/user:
     get:
       summary: Get user
