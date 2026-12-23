@@ -825,8 +825,10 @@ Resources:
           - IsProduction
           - AcmCertificateArn: !Ref SiteCertificate
             SslSupportMethod: sni-only
+            MinimumProtocolVersion: TLSv1.2_2021
           - CloudFrontDefaultCertificate: true
         Enabled: true
+        HttpVersion: http2and3
         DefaultRootObject: index.html
         Origins:
           - Id: S3Origin
@@ -836,7 +838,11 @@ Resources:
           - Id: ApiOrigin
             DomainName: !Sub ${Api}.execute-api.${AWS::Region}.amazonaws.com
             CustomOriginConfig:
+              HTTPPort: 80
+              HTTPSPort: 443
               OriginProtocolPolicy: https-only
+              OriginSSLProtocols:
+                - TLSv1.2
         CustomErrorResponses:
           - ErrorCode: 403
             ResponseCode: 200
