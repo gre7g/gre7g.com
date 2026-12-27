@@ -193,8 +193,6 @@ Resources:
 
   LoginBranding:
     Type: AWS::Cognito::ManagedLoginBranding
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       UserPoolId: !Ref UserPool
       ClientId: !Ref UserPoolClient
@@ -301,8 +299,6 @@ Resources:
 
   CartFetchFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-cart-fetch
       CodeUri: src/api
@@ -328,8 +324,6 @@ Resources:
   CartUpdateFunction:
     Type: AWS::Serverless::Function
 #    DependsOn: CsrfSecretKey
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-cart-update
       CodeUri: src/api
@@ -357,8 +351,6 @@ Resources:
 
   ContactOwnerFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-contact-owner
       CodeUri: src/api
@@ -389,8 +381,6 @@ Resources:
 
   DownloadsFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-get-downloads
       CodeUri: src/api
@@ -417,8 +407,6 @@ Resources:
 
   DownloadFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-download
       CodeUri: src/api
@@ -445,8 +433,6 @@ Resources:
 
   AssignOrderIdFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-assign-order-id
       CodeUri: src/api
@@ -467,8 +453,6 @@ Resources:
 
   CalculateShippingFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-calculate-shipping
       CodeUri: src/api
@@ -493,8 +477,6 @@ Resources:
 
   LogAuditEventFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-log-audit-event
       CodeUri: src/api
@@ -520,8 +502,6 @@ Resources:
 
   CreateGuestFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-create-guest
       CodeUri: src/api
@@ -542,8 +522,6 @@ Resources:
 
   MergeGuestFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-merge-guest
       CodeUri: src/api
@@ -572,8 +550,6 @@ Resources:
 
   GetOrderFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-get-order
       CodeUri: src/api
@@ -600,8 +576,6 @@ Resources:
 
   GetOrdersFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-get-orders
       CodeUri: src/api
@@ -626,8 +600,6 @@ Resources:
 
   PlaceOrderFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-place-order
       CodeUri: src/api
@@ -662,8 +634,6 @@ Resources:
 
   ConfirmOrderFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-confirm-order
       CodeUri: src/api
@@ -708,8 +678,6 @@ Resources:
 
   SnapshotProductsFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-snapshot-products
       CodeUri: src/api
@@ -748,8 +716,6 @@ Resources:
 
   GetUserDataFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-get-user-data
       CodeUri: src/api
@@ -774,8 +740,6 @@ Resources:
 
   SetUserDataFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-set-user-data
       CodeUri: src/api
@@ -827,6 +791,18 @@ Resources:
         SigningBehavior: always
         SigningProtocol: sigv4
 
+  # If a user arrives at http://gre7g.com, they will be forwarded to https://gre7g.com, and this record tells browsers
+  # that on future visits, they should only use HTTPS.
+  SiteSecurityHeaders:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub ${AWS::StackName}-security-headers
+        SecurityHeadersConfig:
+          StrictTransportSecurity:
+            AccessControlMaxAgeSec: 300  # five minutes is a very short time, and it should be increased after testing
+            Override: true
+
   WebDistribution:
     Type: AWS::CloudFront::Distribution
     Properties:
@@ -868,11 +844,13 @@ Resources:
           TargetOriginId: S3Origin
           ViewerProtocolPolicy: redirect-to-https
           CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6  # CachingOptimized
+          ResponseHeadersPolicyId: !Ref SiteSecurityHeaders
         CacheBehaviors:
           - PathPattern: /api/*
             TargetOriginId: ApiOrigin
             ViewerProtocolPolicy: https-only
             CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad  # CachingDisabled
+            ResponseHeadersPolicyId: !Ref SiteSecurityHeaders
             OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac  # AllViewerExceptHostHeader
             AllowedMethods: [DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT]
 
