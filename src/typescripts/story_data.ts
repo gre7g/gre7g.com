@@ -7,6 +7,13 @@ export interface Story {
 
 export const STORIES: Story[] = [
     {
+        title: "My thoughts on AI",
+        icon: "",
+        path: "/patreon/ai-thoughts",
+        links: [{ url: "https://www.patreon.com/goataroo/posts/ai-thoughts-179557817", title: "AI Thoughts" }],
+    },
+
+    {
         title: "Dasu and Molli make a living of robbing vending machines",
         icon: "",
         path: "/patreon/vending-machine",

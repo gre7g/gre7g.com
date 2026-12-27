@@ -800,7 +800,7 @@ Resources:
         Name: !Sub ${AWS::StackName}-security-headers
         SecurityHeadersConfig:
           StrictTransportSecurity:
-            AccessControlMaxAgeSec: 300  # five minutes is a very short time, and it should be increased after testing
+            AccessControlMaxAgeSec: 31536000  # one year
             Override: true
 
   WebDistribution:
