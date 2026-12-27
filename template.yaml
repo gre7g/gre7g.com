@@ -113,6 +113,20 @@ Resources:
         DNSName: d1pbcdoby24keq.cloudfront.net
         HostedZoneId: Z2FDTNDATAQYW2   # CloudFront's fixed zone ID
 
+  # The CAA record prevents other CAs from issuing certificates for gre7g.com
+  SiteCaaRecord:
+    Type: AWS::Route53::RecordSet
+    Condition: IsProduction
+    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
+    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
+    Properties:
+      HostedZoneId: Z0878977ZEPB6RUBC23O  # Found on Route 53
+      Name: gre7g.com.
+      Type: CAA
+      TTL: "3600"
+      ResourceRecords:
+        - '0 issue "amazon.com"'
+
   UserPool:
     Type: AWS::Cognito::UserPool
     DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
