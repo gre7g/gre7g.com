@@ -71,11 +71,13 @@ Resources:
   # watch for much smaller spikes.
   CostAnomalyTopic:
     Type: AWS::SNS::Topic
+    Condition: IsProduction
     Properties:
       TopicName: cost-anomaly-alerts
 
   CostAnomalyTopicEmail:
     Type: AWS::SNS::Subscription
+    Condition: IsProduction
     Properties:
       TopicArn: !Ref CostAnomalyTopic
       Protocol: email
@@ -83,6 +85,7 @@ Resources:
 
   CostAnomalyTopicPolicy:
     Type: AWS::SNS::TopicPolicy
+    Condition: IsProduction
     Properties:
       Topics:
         - !Ref CostAnomalyTopic
@@ -101,6 +104,7 @@ Resources:
 
   CostAnomalySubscription:
     Type: AWS::CE::AnomalySubscription
+    Condition: IsProduction
     DependsOn: CostAnomalyTopicPolicy
     Properties:
       SubscriptionName: cost-spike-alerts
