@@ -67,6 +67,59 @@ Resources:
 #      Name: !Sub ${AWS::StackName}-secret-key
 #      Description: Secret key for CSRF HMAC
 
+  # The default anomaly detector looks for unexpected spikes of "$100 and 40%", but this is a very small site, so I'll
+  # watch for much smaller spikes.
+  CostAnomalyTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: cost-anomaly-alerts
+
+  CostAnomalyTopicEmail:
+    Type: AWS::SNS::Subscription
+    Properties:
+      TopicArn: !Ref CostAnomalyTopic
+      Protocol: email
+      Endpoint: "gre7g.luterman@gmail.com"
+
+  CostAnomalyTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics:
+        - !Ref CostAnomalyTopic
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowCostAnomalyDetectionPublish
+            Effect: Allow
+            Principal:
+              Service: costalerts.amazonaws.com
+            Action: sns:Publish
+            Resource: !Ref CostAnomalyTopic
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+
+  CostAnomalySubscription:
+    Type: AWS::CE::AnomalySubscription
+    DependsOn: CostAnomalyTopicPolicy
+    Properties:
+      SubscriptionName: cost-spike-alerts
+      Frequency: IMMEDIATE
+      MonitorArnList:
+        - arn:aws:ce::446677925350:anomalymonitor/791a2a24-d5be-4115-9faf-7564d8c3389c  # AWS Default-Services-Monitor
+      Subscribers:
+        - Type: SNS
+          Address: !Ref CostAnomalyTopic
+      # Alert when a detected anomaly's total impact reaches $1; this is not a total-spend threshold.
+      ThresholdExpression: |
+        {
+          "Dimensions": {
+            "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE",
+            "MatchOptions": ["GREATER_THAN_OR_EQUAL"],
+            "Values": ["1"]
+          }
+        }
+
   # Certificate for https
   SiteCertificate:
     Type: AWS::CertificateManager::Certificate
