@@ -1,80 +1,85 @@
-import json
+from dataclasses import dataclass, field
 import logging
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright, Page
 import re
+from time import sleep
+from urllib.parse import urlsplit
 
 from constants import CONSTANTS
 
 # Constants:
 LOG = logging.getLogger(__name__)
 DEBUG_PATH = CONSTANTS.PATHS.ROOT / "notes" / "spider_debug"
-COOKIE_STORAGE = DEBUG_PATH / "storage.json"
 STORY_DATA = CONSTANTS.PATHS.SOURCE / "typescripts" / "story_data.ts"
 LOGIN_EMAIL = os.environ.get("PATREON_EMAIL")
 LOGIN_PASSWORD = os.environ.get("PATREON_PASSWORD")
 SEARCH_URL = re.compile(r'url: "([^"]+)"')
+MIN_FILE_SIZE = 8192
+SLEEP_TIME = 10  # 10s
 
 
-def save_page_html(page: Page, path: Path):
-    LOG.info("Saving page HTML to %s", path)
-    with path.open("wt", encoding="utf-8") as file_obj:
-        file_obj.write(page.locator("body").inner_html())
+class LoggedOutError(Exception):
+    pass
 
 
-logging.basicConfig(level=logging.INFO)
+@dataclass
+class Spider:
+    urls: dict[str, Path] = field(default_factory=dict)
 
-# Extract URLs from story_data.ts
-with STORY_DATA.open("rt", encoding="utf-8") as file_obj:
-    urls = SEARCH_URL.findall(file_obj.read())
+    def get_urls(self):
+        with STORY_DATA.open("rt", encoding="utf-8") as file_obj:
+            for url in SEARCH_URL.findall(file_obj.read()):
+                path: str = urlsplit(url).path
+                file_path = CONSTANTS.PATHS.PATREON / path.split("/")[-1]
+                if file_path.exists():
+                    self.urls[url] = file_path
 
-url = urls[0]
+    @staticmethod
+    def save_page_html(page: Page, path: Path):
+        LOG.info("Saving page HTML to %s", path)
+        with path.open("wt", encoding="utf-8") as file_obj:
+            body = page.locator("body").inner_html()
+            if len(body) < MIN_FILE_SIZE:
+                raise LoggedOutError("Page HTML is too small")
+            file_obj.write(page.locator("body").inner_html())
 
-with sync_playwright() as playwright:
-    # Launch a browser
-    browser = playwright.chromium.launch()
-    context = browser.new_context(storage_state=COOKIE_STORAGE if COOKIE_STORAGE.exists() else None)
-    page = context.new_page()
-    page.goto(url)
-    save_page_html(page, DEBUG_PATH / "initial-page.html")
+    @property
+    def storage(self) -> Path :
+        return CONSTANTS.PATHS.STORAGE_JSON
 
-    # Check page for a button with text "I am 18+ and want to continue"
-    button = page.locator("text=I am 18+ and want to continue")
-    if button.count() > 0:
-        LOG.info("Found 18+ button")
-        button.click()
-        save_page_html(page, DEBUG_PATH / "18-button.html")
+    @property
+    def storage_if_exists(self) -> Path | None:
+        return CONSTANTS.PATHS.STORAGE_JSON if CONSTANTS.PATHS.STORAGE_JSON.exists() else None
 
-    # Check page for a button with text "Log in"
-    button = page.locator("text=Log in")
-    if button.count() > 0:
-        LOG.info("Found login button")
-        button.click()
-        save_page_html(page, DEBUG_PATH / "login-button.html")
+    def playwright(self, headless: bool):
+        initial = True
+        with sync_playwright() as playwright:
+            # Launch a browser
+            browser = playwright.chromium.launch(headless=headless)
+            context = browser.new_context(storage_state=self.storage_if_exists)
+            page = context.new_page()
 
-    # Check page for an input field with name "email"
-    input_field = page.locator("input[name=email]")
-    if input_field.count() > 0:
-        LOG.info("Found email input field")
-        input_field.fill(LOGIN_EMAIL)
-        page.locator("text=Continue").click()
-        save_page_html(page, DEBUG_PATH / "email-filled.html")
+            for url, file_path in self.urls.items():
+                LOG.info("Visiting %s", url)
+                page.goto(url)
+                if initial and not headless:
+                    input("Log in now, and hit enter when done")
+                initial = False
+                self.save_page_html(page, file_path)
+                sleep(SLEEP_TIME)
 
-    # Check page for an input field with the name "current-password"
-    input_field = page.locator("input[name=current-password]")
-    if input_field.count() > 0:
-        LOG.info("Found password input field")
-        input_field.fill(LOGIN_PASSWORD)
+            # Save cookies and close browser
+            context.storage_state(path=self.storage)
+            browser.close()
 
-        # Find the checkbox input associated with the label text "Remember me" and set it
-        page.locator("label:has-text('Remember me') + input").set_checked(True)
 
-        page.locator("text=Continue").click()
-        save_page_html(page, DEBUG_PATH / "password-filled.html")
-
-    save_page_html(page, DEBUG_PATH / "end.html")
-
-    # Save cookies and close browser
-    context.storage_state(path=COOKIE_STORAGE)
-    browser.close()
+def main():
+    logging.basicConfig(level=logging.INFO)
+    spider = Spider()
+    spider.get_urls()
+    try:
+        spider.playwright(True)
+    except LoggedOutError:
+        spider.playwright(False)
