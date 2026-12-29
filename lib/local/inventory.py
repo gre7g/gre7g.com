@@ -411,7 +411,7 @@ PRODUCTS = [
         "/shop/books/nobody-left-behind",
         13,
         ProductId("kc3.5"),
-        images=["/static/images/products/nobody-left-behind-4.jpg"],
+        images=["/static/images/products/nobody-left-behind-7.jpg"],
         media="paperback, ebook, audiobook",
         child_ids=[ProductId("kc3.5-paperback"), ProductId("kc3.5-ebook"), ProductId("kc3.5-audiobook")],
         in_this_series=[ProductId("kc1"), ProductId("kc2"), ProductId("kc3"), ProductId("kc3.5")],
@@ -427,6 +427,7 @@ PRODUCTS = [
         NOBODY_LEFT_BEHIND,
         19.99,
         [
+            "/static/images/products/nobody-left-behind-7.jpg",
             "/static/images/products/nobody-left-behind-1.jpg",
             "/static/images/products/nobody-left-behind-2.jpg",
             "/static/images/products/nobody-left-behind-3.jpg",
@@ -463,6 +464,7 @@ PRODUCTS = [
         -1,
         9.99,
         [
+            "/static/images/products/nobody-left-behind-7.jpg",
             "/static/images/products/nobody-left-behind-4.jpg",
             "/static/images/products/nobody-left-behind-5.jpg",
             "/static/images/products/nobody-left-behind-6.jpg",
@@ -499,7 +501,7 @@ PRODUCTS = [
         ProductId("kc3.5-audiobook"),
         -1,
         16.11,
-        ["/static/images/products/nobody-left-behind-4.jpg"],
+        ["/static/images/products/nobody-left-behind-7.jpg"],
         {
             Filename("KC3.5NobodyLeftBehind.zip"): None,
             Filename(f"{CONSTANTS.PATHS.STREAMING}/nobody-left-behind"): None,
