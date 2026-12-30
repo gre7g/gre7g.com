@@ -6,5 +6,6 @@ coverage==7.18.0
 cryptography==51.0.1
 freezegun==1.5.5
 paypal-server-sdk==2.4.0
+playwright==1.66.1
 PyJWT==2.15.1
 types-boto3-dynamodb==1.44.0
