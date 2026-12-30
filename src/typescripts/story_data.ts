@@ -7,6 +7,13 @@ export interface Story {
 
 export const STORIES: Story[] = [
     {
+        title: "My thoughts on AI",
+        icon: "",
+        path: "/patreon/ai-thoughts",
+        links: [{ url: "https://www.patreon.com/goataroo/posts/ai-thoughts-179557817", title: "AI Thoughts" }],
+    },
+
+    {
         title: "Dasu and Molli make a living of robbing vending machines",
         icon: "",
         path: "/patreon/vending-machine",
@@ -608,7 +615,7 @@ export const STORIES: Story[] = [
     },
 
     {
-        title: "A human who falls into an HC world",
+        title: "Through the Rift: A human who falls into an HC world",
         icon: "s62",
         path: "/patreon/through-the-rift",
         links: [
@@ -662,7 +669,7 @@ export const STORIES: Story[] = [
     },
 
     {
-        title: "Some smutty pairings",
+        title: "Kanti: Some smutty pairings",
         icon: "s13",
         path: "/patreon/kanti-smut",
         links: [
@@ -743,7 +750,7 @@ export const STORIES: Story[] = [
     },
 
     {
-        title: "A questionable business arrangement",
+        title: "Tick Tock: A questionable business arrangement",
         icon: "",
         path: "/patreon/tick-tock",
         links: [
@@ -818,7 +825,7 @@ export const STORIES: Story[] = [
     },
 
     {
-        title: "Some Nick and Judy sizeplay",
+        title: "Sloshed Fox: Some Nick and Judy sizeplay",
         icon: "s93",
         path: "/patreon/the-sloshed-fox",
         links: [
@@ -837,7 +844,7 @@ export const STORIES: Story[] = [
     },
 
     {
-        title: "Some montrose sex",
+        title: "Mrs. Robinson: Some montrose sex",
         icon: "s73",
         path: "/patreon/mrs-robinson",
         links: [
@@ -895,7 +902,7 @@ export const STORIES: Story[] = [
     },
 
     {
-        title: "How did Ateri lose his virginity?",
+        title: "Spin the Bottle: How did Ateri lose his virginity?",
         icon: "s32",
         path: "/patreon/ateri-virginity",
         links: [
@@ -913,7 +920,7 @@ export const STORIES: Story[] = [
     },
 
     {
-        title: "Some near-future human/anthro-fox experimentation",
+        title: "Synth: Some near-future human/anthro-fox experimentation",
         icon: "",
         path: "/patreon/synth",
         links: [
@@ -925,7 +932,7 @@ export const STORIES: Story[] = [
     },
 
     {
-        title: "An old geroo ducks out on his Going Away",
+        title: "Gas Miner: An old geroo ducks out on his Going Away",
         icon: "",
         path: "/patreon/gas-miner",
         links: [
@@ -947,7 +954,7 @@ export const STORIES: Story[] = [
     },
 
     {
-        title: "Gretchen the donkey goes off on a non-HC adventure",
+        title: "Rubberband World: Gretchen the donkey goes off on a non-HC adventure",
         icon: "s44",
         path: "/patreon/rubberband-world",
         links: [
@@ -984,7 +991,7 @@ export const STORIES: Story[] = [
     },
 
     {
-        title: "What happens when the researcher accidentally becomes the test subject?",
+        title: "Turek Ray Gun: What happens when the researcher accidentally becomes the test subject?",
         icon: "",
         path: "/patreon/turek-ray-gun",
         links: [
@@ -1037,7 +1044,7 @@ audiobook</a>`,
     },
 
     {
-        title: "A really crude story to go with our really crude comic",
+        title: "Inzari: A really crude story to go with our really crude comic",
         icon: "s54",
         path: "/patreon/inzari-crude",
         links: [{ url: "https://www.patreon.com/posts/inzaris-crude-42064163", title: "Inzari's Crude Story" }],
@@ -1051,7 +1058,7 @@ audiobook</a>`,
     },
 
     {
-        title: "My favorite krakun",
+        title: "Tarakoshi: My favorite krakun",
         icon: "",
         path: "/patreon/tarakoshi",
         links: [{ url: "https://www.patreon.com/posts/tarakoshi-40540236", title: "Tarakoshi" }],
@@ -1087,7 +1094,7 @@ audiobook</a>`,
     },
 
     {
-        title: "Asteroid impact aboard a geroo ship",
+        title: "Catastrophe: Asteroid impact aboard a geroo ship",
         icon: "s81",
         path: "/patreon/catastrophe",
         links: [
@@ -1116,6 +1123,7 @@ audiobook</a>`,
             { url: "https://www.patreon.com/goataroo/posts/catastrophe-1-164894456", title: "Catastrophe 1 (new)" },
             { url: "https://www.patreon.com/goataroo/posts/catastrophe-2-2-170392359", title: "Catastrophe 2 (ver 2)" },
             { url: "https://www.patreon.com/goataroo/posts/catastrophe-2-1-171038124", title: "Catastrophe 2.1" },
+            { url: "https://www.patreon.com/goataroo/posts/catastrophe-1-179772269", title: "Catastrophe 1" },
         ],
     },
 
@@ -1349,7 +1357,7 @@ audiobook</a>`,
     },
 
     {
-        title: "A romance between an anup and a sourang",
+        title: "Lunsdie/Ckkkrt: A romance between an anup and a sourang",
         icon: "",
         path: "/patreon/lunsdie-and-ckkkrt",
         links: [
@@ -1402,7 +1410,7 @@ audiobook</a>`,
     },
 
     {
-        title: "An adventure in deep space",
+        title: "Game Night: An adventure in deep space",
         icon: "",
         path: "/patreon/game-night",
         links: [{ url: "https://www.patreon.com/posts/game-night-1-39406482", title: "Game Night 1" }],
@@ -1423,7 +1431,7 @@ audiobook</a>`,
     },
 
     {
-        title: "This is romance between Ateri, Jakari, and Sur'an",
+        title: "Trio: This is romance between Ateri, Jakari, and Sur'an",
         icon: "s84",
         path: "/patreon/trio",
         links: [
@@ -1445,7 +1453,7 @@ audiobook</a>`,
     },
 
     {
-        title: "A parody of <i>Freaky Friday</i>&nbsp;with a body swap between a krakun and geroo",
+        title: "Freaky Fiveday: A parody of <i>Freaky Friday</i>&nbsp;with a body swap between a krakun and geroo",
         icon: "",
         path: "/patreon/freaky-fiveday",
         links: [
@@ -1462,7 +1470,7 @@ audiobook</a>`,
     },
 
     {
-        title: "A sequel to <i>Fair Trade</i>&nbsp;I'm playing with",
+        title: "Kanti 4: A sequel to <i>Fair Trade</i>&nbsp;I'm playing with",
         icon: "s13",
         path: "/patreon/kanti-4",
         links: [
@@ -1529,7 +1537,7 @@ audiobook</a>`,
     },
 
     {
-        title: "Experimental sequel for my erotic novel",
+        title: "Litue: Experimental sequel for my erotic novel",
         icon: "s33",
         path: "/patreon/litue",
         links: [

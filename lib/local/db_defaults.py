@@ -79,7 +79,7 @@ def write_default_data_to_db(
             [
                 DigitalPurchase(
                     "Nobody Left Behind - audiobook",
-                    "/static/images/products/nobody-left-behind-1.jpg",
+                    "/static/images/products/nobody-left-behind-7.jpg",
                     "2026-12-02T11:38:00Z",
                     OrderId("order1_id"),
                     ["nobody.zip", "streaming/nobody-left-behind"],

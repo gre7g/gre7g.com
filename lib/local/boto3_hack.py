@@ -120,6 +120,7 @@ class HackBoto(Template):
     users: dict[UserId, list[GroupId]] = field(default_factory=dict)
     tables: dict[ResourceName, Table] = field(default_factory=dict)
     s3_objects: dict[str, str] = field(default_factory=dict)
+    invalidations: list[Any] = field(default_factory=list)
 
     def apply_hack(self):
         """Apply the hack so boto3 runs locally instead of contacting the cloud"""
@@ -148,18 +149,22 @@ class HackBoto(Template):
         jwt.PyJWKClient = Mock()
 
     def __call__(self, resource: str):
-        """DynamoDB, s3, and cognito-idp are the only supported resources"""
-        assert resource in ["dynamodb", "s3", "cognito-idp"]
+        """DynamoDB, s3, cognito-idp, and cloudfront are the only supported resources"""
+        assert resource in ["dynamodb", "s3", "cognito-idp", "cloudfront"]
         return self
 
     def Table(self, name: ResourceName) -> Table:
         """Fetch a DynamoDB table by name"""
         return self.tables[name]
 
-    def put_object(self, Bucket: str, Key: str, Body: str) -> None:
+    def put_object(self, Bucket: str, Key: str, Body: str, ContentType="", CacheControl="") -> None:
         """Save an object in s3"""
         LOG.info("s3.put_object(%s=%r)", Key, Body)
         self.s3_objects[Key] = Body
+
+    def create_invalidation(self, **kwargs) -> None:
+        """Invalidate the cache on a S3 file"""
+        self.invalidations.append(kwargs)
 
     def list_objects_v2(self, Bucket: str, Prefix: str) -> dict[str, Any]:
         """List all objects under the prefix"""

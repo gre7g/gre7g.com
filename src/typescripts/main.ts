@@ -149,15 +149,15 @@ export class Main {
         $(".logout").on("click", () => {
             G_PUBSUB.publish("user.logout", undefined);
         });
-        // Loaded asynchronously; the buttons render into the checkout section when ready
-        load_paypal();
         if (await G_API.logged_in()) {
             G_PUBSUB.publish("user.logged_in", undefined);
         }
         if (G_SAM_OUTPUTS.vacation) {
             G_PUBSUB.publish("ui.show_warning", { message: G_SAM_OUTPUTS.vacation });
         }
-        G_PUBSUB.publish("navigate.go", { path: window.location.pathname });
+        await G_PUBSUB.publish_async("navigate.go", { path: window.location.pathname });
         await G_CART.load();
+        // Loaded asynchronously; the buttons render into the checkout section when ready
+        load_paypal();
     }
 }

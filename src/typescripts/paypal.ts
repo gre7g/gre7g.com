@@ -6,6 +6,7 @@ import { StatusMessage } from "./api";
 
 // Constants:
 const UNPROCESSABLE_ENTITY = 422;
+const RELOAD_DELAY = 30000; // 30s
 
 // createOrder() can't return an error through PayPal, so it saves the message here for onError() to show instead of
 // PayPal's generic one
@@ -66,7 +67,9 @@ export function load_paypal() {
 
                     // Update our list of orders and reload the inventory
                     G_PUBSUB.publish("orders.fetch", undefined);
-                    void G_PRODUCTS.load();
+                    setTimeout(() => {
+                        void G_PRODUCTS.load();
+                    }, RELOAD_DELAY);
                 },
 
                 /**

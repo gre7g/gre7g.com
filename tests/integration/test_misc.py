@@ -40,7 +40,6 @@ class TestMisc(BaseTestCase):
                 ("/api/v1/guest", ["GET", "DELETE"]),
                 ("/api/v1/order", ["PUT", "DELETE"]),
                 ("/api/v1/order/order1_id", ["POST", "DELETE"]),
-                ("/api/v1/products", ["POST", "PUT", "DELETE"]),
             ]:
                 # Skip validation since the OpenAPI spec doesn't define these method/path combinations
                 for method in methods:

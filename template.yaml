@@ -67,6 +67,63 @@ Resources:
 #      Name: !Sub ${AWS::StackName}-secret-key
 #      Description: Secret key for CSRF HMAC
 
+  # The default anomaly detector looks for unexpected spikes of "$100 and 40%", but this is a very small site, so I'll
+  # watch for much smaller spikes.
+  CostAnomalyTopic:
+    Type: AWS::SNS::Topic
+    Condition: IsProduction
+    Properties:
+      TopicName: cost-anomaly-alerts
+
+  CostAnomalyTopicEmail:
+    Type: AWS::SNS::Subscription
+    Condition: IsProduction
+    Properties:
+      TopicArn: !Ref CostAnomalyTopic
+      Protocol: email
+      Endpoint: "gre7g.luterman@gmail.com"
+
+  CostAnomalyTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Condition: IsProduction
+    Properties:
+      Topics:
+        - !Ref CostAnomalyTopic
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowCostAnomalyDetectionPublish
+            Effect: Allow
+            Principal:
+              Service: costalerts.amazonaws.com
+            Action: sns:Publish
+            Resource: !Ref CostAnomalyTopic
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+
+  CostAnomalySubscription:
+    Type: AWS::CE::AnomalySubscription
+    Condition: IsProduction
+    DependsOn: CostAnomalyTopicPolicy
+    Properties:
+      SubscriptionName: cost-spike-alerts
+      Frequency: IMMEDIATE
+      MonitorArnList:
+        - arn:aws:ce::446677925350:anomalymonitor/791a2a24-d5be-4115-9faf-7564d8c3389c  # AWS Default-Services-Monitor
+      Subscribers:
+        - Type: SNS
+          Address: !Ref CostAnomalyTopic
+      # Alert when a detected anomaly's total impact reaches $1; this is not a total-spend threshold.
+      ThresholdExpression: |
+        {
+          "Dimensions": {
+            "Key": "ANOMALY_TOTAL_IMPACT_ABSOLUTE",
+            "MatchOptions": ["GREATER_THAN_OR_EQUAL"],
+            "Values": ["1"]
+          }
+        }
+
   # Certificate for https
   SiteCertificate:
     Type: AWS::CertificateManager::Certificate
@@ -112,6 +169,20 @@ Resources:
       AliasTarget:
         DNSName: d1pbcdoby24keq.cloudfront.net
         HostedZoneId: Z2FDTNDATAQYW2   # CloudFront's fixed zone ID
+
+  # The CAA record prevents other CAs from issuing certificates for gre7g.com
+  SiteCaaRecord:
+    Type: AWS::Route53::RecordSet
+    Condition: IsProduction
+    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
+    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
+    Properties:
+      HostedZoneId: Z0878977ZEPB6RUBC23O  # Found on Route 53
+      Name: gre7g.com.
+      Type: CAA
+      TTL: "3600"
+      ResourceRecords:
+        - '0 issue "amazon.com"'
 
   UserPool:
     Type: AWS::Cognito::UserPool
@@ -179,8 +250,6 @@ Resources:
 
   LoginBranding:
     Type: AWS::Cognito::ManagedLoginBranding
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       UserPoolId: !Ref UserPool
       ClientId: !Ref UserPoolClient
@@ -225,6 +294,10 @@ Resources:
         - AttributeName: product_id
           KeyType: HASH
       BillingMode: PAY_PER_REQUEST
+      StreamSpecification:
+        # In addition to storing data, also stream any table changes to ProductsTable.StreamArn. See
+        # SnapshotProductsFunction, below.
+        StreamViewType: KEYS_ONLY
 
   CartsTable:
     Type: AWS::DynamoDB::Table
@@ -283,8 +356,6 @@ Resources:
 
   CartFetchFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-cart-fetch
       CodeUri: src/api
@@ -310,8 +381,6 @@ Resources:
   CartUpdateFunction:
     Type: AWS::Serverless::Function
 #    DependsOn: CsrfSecretKey
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-cart-update
       CodeUri: src/api
@@ -339,8 +408,6 @@ Resources:
 
   ContactOwnerFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-contact-owner
       CodeUri: src/api
@@ -371,8 +438,6 @@ Resources:
 
   DownloadsFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-get-downloads
       CodeUri: src/api
@@ -399,8 +464,6 @@ Resources:
 
   DownloadFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-download
       CodeUri: src/api
@@ -427,8 +490,6 @@ Resources:
 
   AssignOrderIdFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-assign-order-id
       CodeUri: src/api
@@ -449,8 +510,6 @@ Resources:
 
   CalculateShippingFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-calculate-shipping
       CodeUri: src/api
@@ -475,8 +534,6 @@ Resources:
 
   LogAuditEventFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-log-audit-event
       CodeUri: src/api
@@ -502,8 +559,6 @@ Resources:
 
   CreateGuestFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-create-guest
       CodeUri: src/api
@@ -524,8 +579,6 @@ Resources:
 
   MergeGuestFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-merge-guest
       CodeUri: src/api
@@ -554,8 +607,6 @@ Resources:
 
   GetOrderFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-get-order
       CodeUri: src/api
@@ -582,8 +633,6 @@ Resources:
 
   GetOrdersFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-get-orders
       CodeUri: src/api
@@ -608,8 +657,6 @@ Resources:
 
   PlaceOrderFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-place-order
       CodeUri: src/api
@@ -644,8 +691,6 @@ Resources:
 
   ConfirmOrderFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-confirm-order
       CodeUri: src/api
@@ -688,36 +733,46 @@ Resources:
             Method: put
             ApiId: !Ref Api
 
-  GetProductsFunction:
+  SnapshotProductsFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
-      FunctionName: !Sub ${AWS::StackName}-get-products
+      FunctionName: !Sub ${AWS::StackName}-snapshot-products
       CodeUri: src/api
-      Handler: get_products.lambda_handler
+      Handler: snapshot_products.lambda_handler
+      Timeout: 30  # Writing to s3 can take more than 3s
       Policies:
         - DynamoDBReadPolicy:
             TableName: !Ref ProductsTable
+        - S3CrudPolicy:
+            BucketName: !Ref WebFileStorage
+        - Statement:
+            - Effect: Allow
+              Action:
+                - cloudfront:CreateInvalidation
+              Resource: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${WebDistribution}"
       Environment:
         Variables:
           JWKS_URI: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}/.well-known/jwks.json"
           PRODUCTS_TABLE: !Ref ProductsTable
           CSRF_SECRET_KEY: !Ref CsrfSecretKey
+          WEB_FILE_STORAGE: !Ref WebFileStorage
+          WEB_DISTRIBUTION_ID: !Ref WebDistribution
       Layers:
         - !Ref Lib
       Events:
-        ApiEvent:
-          Type: HttpApi
+        # This function is not triggered by a REST call.
+        DynamoDBEvent:
+          # If the database changes, wait 10 seconds (in case multiple items are written), then launch the snapshot
+          # products function to copy the database contents to a cache file in S3.
+          Type: DynamoDB
           Properties:
-            Path: /api/v1/products
-            Method: get
-            ApiId: !Ref Api
+            Stream: !GetAtt ProductsTable.StreamArn
+            StartingPosition: LATEST
+            BatchSize: 100
+            MaximumBatchingWindowInSeconds: 10
 
   GetUserDataFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-get-user-data
       CodeUri: src/api
@@ -742,8 +797,6 @@ Resources:
 
   SetUserDataFunction:
     Type: AWS::Serverless::Function
-    DeletionPolicy: !If [DeletionProtectionEnabled, Retain, Delete]
-    UpdateReplacePolicy: !If [DeletionProtectionEnabled, Retain, Delete]
     Properties:
       FunctionName: !Sub ${AWS::StackName}-set-user-data
       CodeUri: src/api
@@ -795,6 +848,18 @@ Resources:
         SigningBehavior: always
         SigningProtocol: sigv4
 
+  # If a user arrives at http://gre7g.com, they will be forwarded to https://gre7g.com, and this record tells browsers
+  # that on future visits, they should only use HTTPS.
+  SiteSecurityHeaders:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub ${AWS::StackName}-security-headers
+        SecurityHeadersConfig:
+          StrictTransportSecurity:
+            AccessControlMaxAgeSec: 31536000  # one year
+            Override: true
+
   WebDistribution:
     Type: AWS::CloudFront::Distribution
     Properties:
@@ -807,8 +872,10 @@ Resources:
           - IsProduction
           - AcmCertificateArn: !Ref SiteCertificate
             SslSupportMethod: sni-only
+            MinimumProtocolVersion: TLSv1.2_2021
           - CloudFrontDefaultCertificate: true
         Enabled: true
+        HttpVersion: http2and3
         DefaultRootObject: index.html
         Origins:
           - Id: S3Origin
@@ -818,7 +885,11 @@ Resources:
           - Id: ApiOrigin
             DomainName: !Sub ${Api}.execute-api.${AWS::Region}.amazonaws.com
             CustomOriginConfig:
+              HTTPPort: 80
+              HTTPSPort: 443
               OriginProtocolPolicy: https-only
+              OriginSSLProtocols:
+                - TLSv1.2
         CustomErrorResponses:
           - ErrorCode: 403
             ResponseCode: 200
@@ -829,12 +900,14 @@ Resources:
         DefaultCacheBehavior:
           TargetOriginId: S3Origin
           ViewerProtocolPolicy: redirect-to-https
-          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6  # CachingOptimized
+          ResponseHeadersPolicyId: !Ref SiteSecurityHeaders
         CacheBehaviors:
           - PathPattern: /api/*
             TargetOriginId: ApiOrigin
             ViewerProtocolPolicy: https-only
             CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad  # CachingDisabled
+            ResponseHeadersPolicyId: !Ref SiteSecurityHeaders
             OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac  # AllViewerExceptHostHeader
             AllowedMethods: [DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT]
 

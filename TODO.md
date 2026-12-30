@@ -6,6 +6,8 @@ for tracking tasks, subtasks, and anything else that's more project-oriented.
 
 High Urgency
 ------------
+- [ ] Update dependencies
+- [ ] Add bookvault shop to also available links
 
 Moderate Urgency
 ----------------

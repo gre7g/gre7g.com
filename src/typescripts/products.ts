@@ -1,5 +1,8 @@
 import { G_API, G_PRODUCTS, G_PUBSUB, G_UI } from "./main";
 
+// Constants:
+const PRODUCT_CACHE = "/product_cache.json";
+
 /**
  * A product as returned by the API.
  *
@@ -45,7 +48,7 @@ export class Products {
      * Fetch all products from the API.
      */
     async load() {
-        const response = await G_API.get("/api/v1/products", true);
+        const response = await G_API.get(PRODUCT_CACHE, true);
         G_PRODUCTS.product_list = Object.fromEntries(
             response.products.map((product: Product) => [product.listing_path, product]),
         );
