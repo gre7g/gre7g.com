@@ -13,6 +13,7 @@ from time import sleep
 from urllib.parse import urlsplit
 
 from constants import CONSTANTS
+from lib.local.inventory import PRODUCTS
 
 # Constants:
 LOG = logging.getLogger(__name__)
@@ -80,7 +81,14 @@ class HttpRequestHandler(SimpleHTTPRequestHandler):
                 self.send_response(HTTPStatus.NOT_FOUND, "Not found")
         elif self.path.startswith("/static/") or self.path.startswith("/api/") or self.path.startswith("/downloads/"):
             self.call_func("get")
+        elif self.path == "/product_cache.json":
+            self.send_response(HTTPStatus.OK, "Success")
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            products = [product.to_client_dict() for product in PRODUCTS]
+            self.wfile.write(json.dumps({"products": products}).encode())
         else:
+            LOG.warning("Path not found: %r, falling back to index.html", self.path)
             self.send_response(HTTPStatus.OK, "Success")
             self.send_header("Content-Type", "text/html")
             self.end_headers()

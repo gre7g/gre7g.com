@@ -22,7 +22,6 @@ WEBSITE_INDEX = TYPESCRIPTS / "breadcrumbs.ts"
 SEARCH_PATREON_INDEX = re.compile(r'url: "([^"]+)"')
 SEARCH_WEBSITE_INDEX = re.compile(r'path: "([^"]+)"')
 SEARCH_HIDDEN = re.compile(r"display\s*:\s*none", re.I)
-SHORT_SLEEP_TIME = 200  # 250ms
 LONG_SLEEP_TIME = 10  # 10s
 
 
@@ -80,13 +79,12 @@ class Spider:
                 if not logged_in:
                     input("Log in now, and hit enter when done")
 
-                sleep_time = SHORT_SLEEP_TIME if go_fast else LONG_SLEEP_TIME
-                LOG.info("Waiting %d seconds", sleep_time)
-                sleep(sleep_time)
+                if not go_fast:
+                    LOG.info("Waiting %d seconds", LONG_SLEEP_TIME)
+                    sleep(LONG_SLEEP_TIME)
 
                 self.save_page_html(page, file_path)
                 logged_in = True
-                1 / 0
 
             # Save cookies and close browser
             context.storage_state(path=self.storage)
