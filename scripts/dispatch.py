@@ -47,7 +47,6 @@ TEMPLATE_YAML = ROOT_PATH / "template.yaml"
 CONFIG_FILENAME = "config.json"
 UNIT_TESTER = ["unittest", "discover"]
 DELETE_OLDER = timedelta(days=30)
-WEB_PORT = 8080
 SEARCH_PRETTIER_EXT = re.compile(r"\.(ts|html|json)$", re.M)
 SEARCH_PRETTIER_NOT = re.compile(r" (notes/|managed-login.json|\..*/)")
 COVERAGE_JSON_PATH = ROOT_PATH / "coverage.json"
@@ -660,7 +659,7 @@ def main():
 
         write_inventory(stack)
         setup_sample_data(stack)
-        WebBrowser(WEB_PORT).run_main_thread(user_id)
+        WebBrowser(CONSTANTS.TESTING.SERVER_PORT).run_main_thread(user_id)
     else:
         # No, build/deploy/test
         dispatch = Dispatch(args, level_name, get_vacation(args.vacation))
