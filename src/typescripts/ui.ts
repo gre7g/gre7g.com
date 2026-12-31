@@ -978,7 +978,7 @@ class StoryParts extends ListSection {
 export class UI {
     // Key into sections of the section being shown
     current_section = "products";
-    books_menu: DropDown = new DropDown($("#books"));
+    author_menu: DropDown = new DropDown($("#author"));
     breadcrumbs = new Breadcrumbs($("#breadcrumbs"));
     profile_menu: DropDown = new DropDown($("#profile"));
 
@@ -1021,7 +1021,7 @@ export class UI {
      * Set up the menus and every section, and subscribe to the UI events.
      */
     init() {
-        this.books_menu.init();
+        this.author_menu.init();
         this.breadcrumbs.init();
         this.profile_menu.init();
 
