@@ -62,9 +62,7 @@ body.dark header {
 body.dark #nav-bar > li:not(#home_link) > a,
 body.dark #nav-bar > li > span,
 body.dark #nav-bar > li > button,
-body.dark #socials > li > a,
-body.dark #socials > li > button,
-body.dark #socials > li > label {
+body.dark #theme-toggle > label {
     border-color: rgb(242 232 217 / 14%);
     background: rgb(255 248 235 / 8%);
 }
@@ -72,16 +70,13 @@ body.dark #socials > li > label {
 body.dark #nav-bar > li:not(#home_link) > a:hover,
 body.dark #nav-bar > li > span:hover,
 body.dark #nav-bar > li > button:hover,
-body.dark #socials > li > a:hover,
-body.dark #socials > li > button:hover,
-body.dark #socials > li > label:hover {
+body.dark #theme-toggle > label:hover {
     background: rgb(255 248 235 / 16%);
     box-shadow: 0 0.25rem 0.7rem rgb(0 0 0 / 35%);
 }
 
 body.dark #nav-bar #home_link > a img,
-body.dark #socials > li > a::before,
-body.dark #socials > li > button::before,
+body.dark #cart_button > a::before,
 body.dark #nav-bar > .login > button::before,
 body.dark #nav-bar > #profile > button::before,
 body.dark #theme-toggle > label::before {
@@ -262,26 +257,22 @@ footer ul {
     list-style: none;
 }
 
-#nav-bar,
-#socials {
+#nav-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.45rem;
 }
 
-#nav-bar > li,
-#socials > li {
+#nav-bar > li {
     position: relative;
 }
 
 #nav-bar > li > a,
 #nav-bar > li > span,
 #nav-bar > li > button,
-#socials > li > a,
-#socials > li > button,
 #nav-bar > li.login > a,
-#cart_button > a, 
+#cart_button > a,
 #theme-toggle > label {
     display: inline-flex;
     min-height: 2.75rem;
@@ -314,8 +305,6 @@ footer ul {
 #nav-bar > li > a:hover,
 #nav-bar > li > span:hover,
 #nav-bar > li > button:hover,
-#socials > li > a:hover,
-#socials > li > button:hover,
 #nav-bar > li.login > a:hover,
 #cart_button > a:hover,
 #theme-toggle > label:hover {
@@ -345,10 +334,6 @@ footer ul {
     box-shadow: none;
 }
 
-#socials {
-    justify-content: flex-end;
-    margin-top: 0.8rem;
-}
 
 #breadcrumbs {
     display: flex;
@@ -389,37 +374,15 @@ footer ul {
     color: #8d5100;
 }
 
-#socials > li > a,
-#socials > li > label {
-    min-height: 2.75rem;
-    padding: 0.25rem 0.65rem;
-    border-color: transparent;
-    background: rgb(255 253 248 / 45%);
-    font-size: 0.86rem;
-}
-
-#socials > #cart_button > a,
-#socials > #theme-toggle > label {
+#cart_button > a,
+#theme-toggle > label {
     min-width: 2.75rem;
     padding: 0.45rem;
 }
 
-#socials > #cart_button > a:empty,
-#socials > #theme-toggle > label {
+#cart_button > a:empty,
+#theme-toggle > label {
     width: 2.75rem;
-}
-
-#socials > #patreon > a,
-#socials > #goodreads > a,
-#socials > #etsy > a,
-#socials > #amazon > a,
-#socials > #audible > a,
-#socials > #bsky > a,
-#socials > #discord > a {
-    width: 2.75rem;
-    min-height: 2.75rem;
-    justify-content: center;
-    padding: 0.45rem;
 }
 
 #nav-bar > .login > button,
@@ -430,13 +393,6 @@ footer ul {
     cursor: pointer;
 }
 
-#socials > #patreon > a::before,
-#socials > #goodreads > a::before,
-#socials > #etsy > a::before,
-#socials > #amazon > a::before,
-#socials > #audible > a::before,
-#socials > #bsky > a::before,
-#socials > #discord > a::before,
 #nav-bar > .login > button::before,
 #nav-bar > #profile > button::before,
 #cart_button > a::before,
@@ -451,33 +407,6 @@ footer ul {
     content: "";
 }
 
-#socials > #patreon > a::before {
-    background-position: 0%;
-}
-
-#socials > #goodreads > a::before {
-    background-position: 9.090909%;
-}
-
-#socials > #etsy > a::before {
-    background-position: 18.181818%;
-}
-
-#socials > #amazon > a::before {
-    background-position: 27.272727%;
-}
-
-#socials > #audible > a::before {
-    background-position: 36.363636%;
-}
-
-#socials > #bsky > a::before {
-    background-position: 45.454545%;
-}
-
-#socials > #discord > a::before {
-    background-position: 54.545455%;
-}
 
 #cart_button > a {
     gap: 0.35rem;
@@ -493,21 +422,12 @@ footer ul {
     background-position: 72.727273%;
 }
 
-#socials > #theme-toggle > label::before {
-    background-position: 90.909091%
+#theme-toggle > label::before {
+    background-position: 90.909091%;
 }
 
-#socials > #theme-toggle > input:checked + label::before {
+#theme-toggle > input:checked + label::before {
     background-position: 100%;
-}
-
-.social-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    white-space: nowrap;
-    clip-path: inset(50%);
 }
 
 #theme-toggle > input {
@@ -1905,9 +1825,6 @@ main > #extra-space {
         margin-right: 0;
     }
 
-    #socials {
-        justify-content: flex-start;
-    }
 
     #carousel {
         max-width: 50%;
@@ -1949,8 +1866,7 @@ main > #extra-space {
         grid-row: 3;
     }
 
-    #nav-bar,
-    #socials {
+    #nav-bar {
         justify-content: center;
     }
 
