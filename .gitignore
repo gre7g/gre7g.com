@@ -11,6 +11,7 @@ htmlcov/
 node_modules/
 scratch/
 package-lock.json
+pagefind/storage.json
 *.kra-autosave.kra
 *.*~
 
