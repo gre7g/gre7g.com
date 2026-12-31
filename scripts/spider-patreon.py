@@ -17,7 +17,6 @@ from lib.local.web_server import WebBrowser
 
 # Constants:
 LOG = logging.getLogger(__name__)
-DEBUG_PATH = CONSTANTS.PATHS.ROOT / "notes" / "spider_debug"
 TYPESCRIPTS = CONSTANTS.PATHS.SOURCE / "typescripts"
 PATREON_INDEX = TYPESCRIPTS / "story_data.ts"
 WEBSITE_INDEX = TYPESCRIPTS / "breadcrumbs.ts"
@@ -75,11 +74,12 @@ class Spider:
     async def save_page_html(page: Page, path: Path):
         LOG.info("Saving page HTML to %s", path)
         with path.open("wt", encoding="utf-8") as file_obj:
-            html = await page.content()
+            title = await page.title()
+            html = await page.locator("main").inner_html()
             soup = BeautifulSoup(html, "html.parser")
             for tag in soup.find_all(style=SEARCH_HIDDEN):
                 tag.decompose()
-            file_obj.write(str(soup))
+            file_obj.write(f"<html><head><title>{title}</title></head><body>{soup}</body></html>")
 
     @property
     def storage(self) -> Path:
@@ -91,29 +91,31 @@ class Spider:
 
     async def playwright(self, go_fast: bool = True, logged_in: bool = False):
         async with async_playwright() as playwright:
-            # Launch a browser
-            browser = await playwright.chromium.launch(headless=False)
-            context = await browser.new_context(storage_state=self.storage_if_exists)
-            page = await context.new_page()
+            try:
+                # Launch a browser
+                browser = await playwright.chromium.launch(headless=False)
+                context = await browser.new_context(storage_state=self.storage_if_exists)
+                page = await context.new_page()
 
-            for url, file_path in self.urls.items():
-                if url.startswith("/"):
-                    url = f"http://localhost:{CONSTANTS.TESTING.SERVER_PORT}{url}"
-                LOG.info("Visiting %s", url)
-                await page.goto(url)
-                if not logged_in:
-                    input("Log in now, and hit enter when done")
+                for url, file_path in self.urls.items():
+                    if url.startswith("/"):
+                        url = f"http://localhost:{CONSTANTS.TESTING.SERVER_PORT}{url}"
+                    LOG.info("Visiting %s", url)
+                    await page.goto(url)
+                    if not logged_in:
+                        input("Log in now, and hit enter when done")
 
-                if not go_fast:
-                    LOG.info("Waiting %d seconds", LONG_SLEEP_TIME)
-                    sleep(LONG_SLEEP_TIME)
+                    await self.save_page_html(page, file_path)
 
-                await self.save_page_html(page, file_path)
-                logged_in = True
+                    if not go_fast:
+                        LOG.info("Waiting %d seconds", LONG_SLEEP_TIME)
+                        sleep(LONG_SLEEP_TIME)
 
-            # Save cookies and close browser
-            await context.storage_state(path=self.storage)
-            await browser.close()
+                    logged_in = True
+            finally:
+                # Save cookies and close browser
+                await context.storage_state(path=self.storage)
+                await browser.close()
 
     def add_custom_records(self, index: PagefindIndex, encoding: str = "utf-8"):
         promises = []
@@ -121,7 +123,6 @@ class Spider:
             with file_path.open("rt", encoding=encoding) as file_obj:
                 soup = BeautifulSoup(file_obj.read(), "html.parser")
                 url = f"https://gre7g.com{path}" if path.startswith("/") else path
-                print(url,soup.title)
                 title: str = (soup.title.string or path) if soup.title else path
                 promises.append(
                     index.add_custom_record(url=url, content=soup.get_text(), language="en", meta={"title": title})

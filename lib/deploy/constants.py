@@ -182,7 +182,7 @@ class CONSTANTS:
         SPIDER = ROOT / "spider"
         PATREON = SPIDER / "patreon"
         SITE = SPIDER / "site"
-        STORAGE_JSON = PATREON / "storage.json"
+        STORAGE_JSON = SPIDER / "storage.json"
         SRC_API_REQUIREMENTS = SOURCE / "api" / "requirements.txt"
         STREAMING = "streaming"
         TEMPLATE = ROOT / "template.yaml"
