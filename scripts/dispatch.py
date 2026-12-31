@@ -48,7 +48,7 @@ CONFIG_FILENAME = "config.json"
 UNIT_TESTER = ["unittest", "discover"]
 DELETE_OLDER = timedelta(days=30)
 SEARCH_PRETTIER_EXT = re.compile(r"\.(ts|html|json)$", re.M)
-SEARCH_PRETTIER_NOT = re.compile(r" (notes/|managed-login.json|pagefind/|\..*/)")
+SEARCH_PRETTIER_NOT = re.compile(r" (notes/|managed-login.json|pagefind/|spider/|\..*/)")
 COVERAGE_JSON_PATH = ROOT_PATH / "coverage.json"
 KEEP_LAST_RUNS = 20
 VACATION_STRINGS = ROOT_PATH / "vacation.yaml"

@@ -57,17 +57,16 @@ class Spider:
                         self.urls[path] = file_path
 
     def get_book_urls(self):
-        books = CONSTANTS.PATHS.PAGEFIND / "books"
         self.urls = {
-            "/shop/books/skeleton-crew": books / "skeleton-crew.html",
-            "/shop/books/small-world": books / "small-world.html",
-            "/shop/books/fair-trade": books / "fair-trade.html",
-            "/shop/books/nobody-left-behind": books / "nobody-left-behind.html",
-            "/shop/books/reapers-lottery": books / "reapers-lottery.html",
-            "/shop/books/executioners-gambit": books / "executioners-gambit.html",
-            "/shop/books/long-way-home": books / "long-way-home.html",
-            "/shop/books/tales-of-hayven-celestia-1": books / "tales-of-hayven-celestia-1.html",
-            "/shop/books/tales-of-hayven-celestia-2": books / "tales-of-hayven-celestia-2.html",
+            "/shop/books/skeleton-crew": CONSTANTS.PATHS.BOOKS / "skeleton-crew.html",
+            "/shop/books/small-world": CONSTANTS.PATHS.BOOKS / "small-world.html",
+            "/shop/books/fair-trade": CONSTANTS.PATHS.BOOKS / "fair-trade.html",
+            "/shop/books/nobody-left-behind": CONSTANTS.PATHS.BOOKS / "nobody-left-behind.html",
+            "/shop/books/reapers-lottery": CONSTANTS.PATHS.BOOKS / "reapers-lottery.html",
+            "/shop/books/executioners-gambit": CONSTANTS.PATHS.BOOKS / "executioners-gambit.html",
+            "/shop/books/long-way-home": CONSTANTS.PATHS.BOOKS / "long-way-home.html",
+            "/shop/books/tales-of-hayven-celestia-1": CONSTANTS.PATHS.BOOKS / "tales-of-hayven-celestia-1.html",
+            "/shop/books/tales-of-hayven-celestia-2": CONSTANTS.PATHS.BOOKS / "tales-of-hayven-celestia-2.html",
         }
 
     @staticmethod
