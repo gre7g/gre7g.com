@@ -88,12 +88,27 @@ class HttpRequestHandler(SimpleHTTPRequestHandler):
             products = [product.to_client_dict() for product in PRODUCTS]
             self.wfile.write(json.dumps({"products": products}).encode())
         else:
-            LOG.warning("Path not found: %r, falling back to index.html", self.path)
-            self.send_response(HTTPStatus.OK, "Success")
-            self.send_header("Content-Type", "text/html")
-            self.end_headers()
-            with CONSTANTS.PATHS.INDEX.open("rb") as file_obj:
-                self.wfile.write(file_obj.read())
+            match = CONSTANTS.REG_EX.PAGEFIND.search(self.path)
+            if match:
+                path = CONSTANTS.PATHS.SPIDER / match.group(1)
+                if path.exists():
+                    self.send_response(HTTPStatus.OK, "Success")
+                    content_type, _ = guess_type(path)
+                    if not content_type:
+                        content_type = "application/octet-stream"
+                    self.send_header("Content-Type", content_type)
+                    self.end_headers()
+                    with path.open("rb") as file_obj:
+                        self.wfile.write(file_obj.read())
+                else:
+                    self.send_response(HTTPStatus.NOT_FOUND, "Not found")
+            else:
+                LOG.warning("Path not found: %r, falling back to index.html", self.path)
+                self.send_response(HTTPStatus.OK, "Success")
+                self.send_header("Content-Type", "text/html")
+                self.end_headers()
+                with CONSTANTS.PATHS.INDEX.open("rb") as file_obj:
+                    self.wfile.write(file_obj.read())
 
     def do_POST(self) -> None:
         self.call_func("post")

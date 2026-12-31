@@ -1,9 +1,11 @@
 from argparse import ArgumentParser
+import asyncio
 from bs4 import BeautifulSoup
 from dataclasses import dataclass, field
 import logging
+from pagefind.index import PagefindIndex, IndexConfig
 from pathlib import Path
-from playwright.sync_api import sync_playwright, Page
+from playwright.async_api import Page, async_playwright
 import re
 from time import sleep
 from urllib.parse import urlsplit
@@ -29,31 +31,52 @@ LONG_SLEEP_TIME = 10  # 10s
 class Spider:
     urls: dict[str, Path] = field(default_factory=dict)
 
-    def get_patreon_urls(self):
+    def get_patreon_urls(self, unfiltered: bool = False):
+        self.urls.clear()
         with PATREON_INDEX.open("rt", encoding="utf-8") as file_obj:
             for url in SEARCH_PATREON_INDEX.findall(file_obj.read()):
                 path: str = urlsplit(url).path
                 file_path = CONSTANTS.PATHS.PATREON / path.split("/")[-1]
-                if not file_path.exists():
+                if unfiltered or not file_path.exists():
                     self.urls[url] = file_path
 
-    def get_website_urls(self):
+    def get_website_urls(self, unfiltered: bool = False):
+        self.urls.clear()
         with WEBSITE_INDEX.open("rt", encoding="utf-8") as file_obj:
             for path in SEARCH_WEBSITE_INDEX.findall(file_obj.read()):
-                file_path = CONSTANTS.PATHS.SITE / path.split("/")[-1]
-                if not file_path.exists():
-                    self.urls[f"http://localhost:{CONSTANTS.TESTING.SERVER_PORT}{path}"] = file_path
+                if path == "/":
+                    path = "/index.html"
+                parts = path.split("/")
+                file_path = CONSTANTS.PATHS.SITE / "-".join(parts[1:])
+                if unfiltered or not file_path.exists():
+                    self.urls[path] = file_path
             for product in PRODUCTS:
-                file_path = CONSTANTS.PATHS.SITE / product.listing_path.split("/")[-1]
-                if not file_path.exists():
-                    self.urls[f"http://localhost:{CONSTANTS.TESTING.SERVER_PORT}{product.listing_path}"] = file_path
+                parts = product.listing_path.split("/")
+                if (len(parts) != 4) or (parts[:3] != ["", "shop", "books"]):
+                    file_path = CONSTANTS.PATHS.SITE / "-".join(parts[1:])
+                    if unfiltered or not file_path.exists():
+                        self.urls[path] = file_path
+
+    def get_book_urls(self):
+        books = CONSTANTS.PATHS.SPIDER / "books"
+        self.urls = {
+            "/shop/books/skeleton-crew": books / "skeleton-crew.html",
+            "/shop/books/small-world": books / "small-world.html",
+            "/shop/books/fair-trade": books / "fair-trade.html",
+            "/shop/books/nobody-left-behind": books / "nobody-left-behind.html",
+            "/shop/books/reapers-lottery": books / "reapers-lottery.html",
+            "/shop/books/executioners-gambit": books / "executioners-gambit.html",
+            "/shop/books/long-way-home": books / "long-way-home.html",
+            "/shop/books/tales-of-hayven-celestia-1": books / "tales-of-hayven-celestia-1.html",
+            "/shop/books/tales-of-hayven-celestia-2": books / "tales-of-hayven-celestia-2.html",
+        }
 
     @staticmethod
-    def save_page_html(page: Page, path: Path):
+    async def save_page_html(page: Page, path: Path):
         LOG.info("Saving page HTML to %s", path)
         with path.open("wt", encoding="utf-8") as file_obj:
-            body = page.locator("body").inner_html()
-            soup = BeautifulSoup(body, "html.parser")
+            html = await page.content()
+            soup = BeautifulSoup(html, "html.parser")
             for tag in soup.find_all(style=SEARCH_HIDDEN):
                 tag.decompose()
             file_obj.write(str(soup))
@@ -66,16 +89,18 @@ class Spider:
     def storage_if_exists(self) -> Path | None:
         return CONSTANTS.PATHS.STORAGE_JSON if CONSTANTS.PATHS.STORAGE_JSON.exists() else None
 
-    def playwright(self, go_fast: bool = True, logged_in: bool = False):
-        with sync_playwright() as playwright:
+    async def playwright(self, go_fast: bool = True, logged_in: bool = False):
+        async with async_playwright() as playwright:
             # Launch a browser
-            browser = playwright.chromium.launch(headless=False)
-            context = browser.new_context(storage_state=self.storage_if_exists)
-            page = context.new_page()
+            browser = await playwright.chromium.launch(headless=False)
+            context = await browser.new_context(storage_state=self.storage_if_exists)
+            page = await context.new_page()
 
             for url, file_path in self.urls.items():
+                if url.startswith("/"):
+                    url = f"http://localhost:{CONSTANTS.TESTING.SERVER_PORT}{url}"
                 LOG.info("Visiting %s", url)
-                page.goto(url)
+                await page.goto(url)
                 if not logged_in:
                     input("Log in now, and hit enter when done")
 
@@ -83,32 +108,57 @@ class Spider:
                     LOG.info("Waiting %d seconds", LONG_SLEEP_TIME)
                     sleep(LONG_SLEEP_TIME)
 
-                self.save_page_html(page, file_path)
+                await self.save_page_html(page, file_path)
                 logged_in = True
 
             # Save cookies and close browser
-            context.storage_state(path=self.storage)
-            browser.close()
+            await context.storage_state(path=self.storage)
+            await browser.close()
+
+    def add_custom_records(self, index: PagefindIndex, encoding: str = "utf-8"):
+        promises = []
+        for path, file_path in self.urls.items():
+            with file_path.open("rt", encoding=encoding) as file_obj:
+                soup = BeautifulSoup(file_obj.read(), "html.parser")
+                url = f"https://gre7g.com{path}" if path.startswith("/") else path
+                print(url,soup.title)
+                title: str = (soup.title.string or path) if soup.title else path
+                promises.append(
+                    index.add_custom_record(url=url, content=soup.get_text(), language="en", meta={"title": title})
+                )
+        return promises
 
 
-def main():
+async def main():
     logging.basicConfig(level=logging.INFO)
     HackBoto(CONSTANTS.PATHS.TEMPLATE).apply_hack()
     parser = ArgumentParser()
     parser.add_argument("-p", "--patreon", action="store_true", help="Spider Patreon entries")
     parser.add_argument("-w", "--website", action="store_true", help="Spider gre7g.com entries")
+    parser.add_argument("-i", "--index", action="store_true", help="Create search index")
     args = parser.parse_args()
     spider = Spider()
     if args.patreon:
         spider.get_patreon_urls()
         if spider.urls:
-            spider.playwright(False)
+            await spider.playwright(False)
     if args.website:
         WebBrowser(CONSTANTS.TESTING.SERVER_PORT).launch_daemon()
         spider.get_website_urls()
         if spider.urls:
-            spider.playwright(logged_in=True)
+            await spider.playwright(logged_in=True)
+    if args.index:
+        config = IndexConfig(output_path=str(CONSTANTS.PATHS.SPIDER))
+        async with PagefindIndex(config=config) as index:
+            promises = []
+            spider.get_patreon_urls(True)
+            promises.extend(spider.add_custom_records(index))
+            spider.get_website_urls(True)
+            promises.extend(spider.add_custom_records(index))
+            spider.get_book_urls()
+            promises.extend(spider.add_custom_records(index, "windows-1252"))
+            await asyncio.gather(*promises)
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())

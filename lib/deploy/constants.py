@@ -215,6 +215,7 @@ class CONSTANTS:
         # Note: the requirements list could span multiple lines, so for the simplicity of parsing, keep REQUIRES at the
         # end of the docstring.
         REQUIREMENTS = re.compile(r"^REQUIRES:\s+([\w\s,]+)", re.M)
+        PAGEFIND = re.compile("^/pagefind/([^?]+)")
 
     class SECURITY:
         # Only asymmetric algorithms are accepted. Allowing HS* would let an attacker sign tokens using the public key
