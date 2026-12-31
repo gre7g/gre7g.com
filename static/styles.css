@@ -261,11 +261,70 @@ footer ul {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: flex-end;
     gap: 0.45rem;
 }
 
 #nav-bar > li {
     position: relative;
+}
+
+pagefind-modal-trigger,
+pagefind-modal {
+    --pf-text: var(--ink);
+    --pf-text-secondary: var(--ink-soft);
+    --pf-text-muted: var(--ink-soft);
+    --pf-background: var(--paper);
+    --pf-border: var(--line);
+    --pf-border-focus: var(--gold-deep);
+    --pf-hover: var(--cream);
+    --pf-mark: var(--ink);
+    --pf-outline-focus: var(--blue-dark);
+    --pf-shadow-lg: var(--shadow);
+}
+
+pagefind-modal {
+    --pf-background: #f7f1e5;
+    --pf-modal-max-width: 48rem;
+}
+
+body.dark pagefind-modal {
+    --pf-background: var(--paper);
+}
+
+pagefind-modal:is(*, #\#):is(*, #\#):is(*, #\#) dialog.pf-modal {
+    border-radius: 1.25rem;
+}
+
+#nav-bar #search#search#search .pf-trigger-btn {
+    width: min(27.53rem, calc(100vw - 2rem));
+    height: 2.75rem;
+    border: 1px solid rgb(56 45 37 / 15%);
+    border-radius: 999px;
+    color: var(--ink);
+    background: rgb(255 253 248 / 45%);
+    font-weight: 700;
+}
+
+#nav-bar #search#search#search .pf-trigger-btn:hover {
+    background: var(--paper);
+    box-shadow: 0 0.25rem 0.7rem rgb(56 45 37 / 12%);
+}
+
+#nav-bar #search#search#search .pf-trigger-key {
+    color: #66564a;
+    background: #f9e0b2;
+    border-color: #6b5b4d;
+}
+
+body.dark #nav-bar #search#search#search .pf-trigger-btn {
+    border-color: rgb(242 232 217 / 14%);
+    background: rgb(255 248 235 / 8%);
+}
+
+body.dark #nav-bar #search#search#search .pf-trigger-btn:hover {
+    background: rgb(255 248 235 / 16%);
+    box-shadow: 0 0.25rem 0.7rem rgb(0 0 0 / 35%);
 }
 
 #nav-bar > li > a,

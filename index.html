@@ -5,8 +5,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" type="image/png" href="/static/images/favicon.png" />
         <link rel="stylesheet" href="/static/styles.css" />
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <link href="/pagefind/pagefind-component-ui.css" rel="stylesheet">
         <script type="module" src="/src/typescripts/entry_point.ts"></script>
+        <script src="/pagefind/pagefind-component-ui.js" type="module"></script>        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
         <title>Gre7g&rsquo;s Bookshop</title>
     </head>
     <body>
@@ -121,7 +122,9 @@
                         <input type="checkbox" id="theme-toggle-checkbox" aria-label="Toggle theme" />
                         <label for="theme-toggle-checkbox" aria-label="Toggle theme" title="Toggle theme"></label>
                     </li>
+                    <li id="search"><pagefind-modal-trigger></pagefind-modal-trigger></li>
                 </ul>
+                <pagefind-modal></pagefind-modal>
             </nav>
             <nav aria-label="Breadcrumb"><ul id="breadcrumbs"></ul></nav>
         </header>
