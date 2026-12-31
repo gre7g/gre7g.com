@@ -48,7 +48,7 @@ CONFIG_FILENAME = "config.json"
 UNIT_TESTER = ["unittest", "discover"]
 DELETE_OLDER = timedelta(days=30)
 SEARCH_PRETTIER_EXT = re.compile(r"\.(ts|html|json)$", re.M)
-SEARCH_PRETTIER_NOT = re.compile(r" (notes/|managed-login.json|\..*/)")
+SEARCH_PRETTIER_NOT = re.compile(r" (notes/|managed-login.json|pagefind/|\..*/)")
 COVERAGE_JSON_PATH = ROOT_PATH / "coverage.json"
 KEEP_LAST_RUNS = 20
 VACATION_STRINGS = ROOT_PATH / "vacation.yaml"
@@ -395,6 +395,9 @@ class Dispatch:
         self.check_call([self.aws_path, "s3", "cp", str(INDEX_PATH), f"s3://{web_file_storage}/index.html"])
         self.check_call([self.aws_path, "s3", "sync", str(STATIC_PATH), f"s3://{web_file_storage}/static/"])
         self.check_call([self.aws_path, "s3", "sync", str(ASSETS_PATH), f"s3://{web_file_storage}/assets/"])
+        self.check_call(
+            [self.aws_path, "s3", "sync", str(CONSTANTS.PATHS.PAGEFIND), f"s3://{web_file_storage}/pagefind/"]
+        )
 
     def copy_config(self, dest_dict: dict) -> None:
         """Copy the sam outputs to a configuration file and upload"""
