@@ -57,7 +57,7 @@ class Spider:
                         self.urls[path] = file_path
 
     def get_book_urls(self):
-        books = CONSTANTS.PATHS.SPIDER / "books"
+        books = CONSTANTS.PATHS.PAGEFIND / "books"
         self.urls = {
             "/shop/books/skeleton-crew": books / "skeleton-crew.html",
             "/shop/books/small-world": books / "small-world.html",
@@ -149,7 +149,7 @@ async def main():
         if spider.urls:
             await spider.playwright(logged_in=True)
     if args.index:
-        config = IndexConfig(output_path=str(CONSTANTS.PATHS.SPIDER))
+        config = IndexConfig(output_path=str(CONSTANTS.PATHS.PAGEFIND))
         async with PagefindIndex(config=config) as index:
             promises = []
             spider.get_patreon_urls(True)

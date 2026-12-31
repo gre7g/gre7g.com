@@ -90,7 +90,7 @@ class HttpRequestHandler(SimpleHTTPRequestHandler):
         else:
             match = CONSTANTS.REG_EX.PAGEFIND.search(self.path)
             if match:
-                path = CONSTANTS.PATHS.SPIDER / match.group(1)
+                path = CONSTANTS.PATHS.PAGEFIND / match.group(1)
                 if path.exists():
                     self.send_response(HTTPStatus.OK, "Success")
                     content_type, _ = guess_type(path)
