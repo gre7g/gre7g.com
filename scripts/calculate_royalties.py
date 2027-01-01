@@ -1,3 +1,4 @@
+from argparse import ArgumentParser
 import boto3
 from copy import deepcopy
 from dataclasses import dataclass, field
@@ -8,10 +9,13 @@ from pathlib import Path
 from paypalserversdk.configuration import Environment
 from paypalserversdk.http.auth.o_auth_2 import ClientCredentialsAuthCredentials
 from paypalserversdk.paypal_serversdk_client import PaypalServersdkClient
+import sys
 from typing import Self, Any
 
+sys.path.append(str(Path(__file__).parents[1] / "lib" / "deploy"))
+
 from audit_log import get_sorted_records, audit_log
-from constants import AuditLogEvent, MonthSelect, AuditPair, AuditPath, AuditObj
+from constants import AuditLogEvent, MonthSelect, AuditPair, AuditPath, AuditObj, CONSTANTS
 
 # Constants:
 LOG = logging.getLogger(__name__)
@@ -135,7 +139,6 @@ class Financials:
     period_start: datetime
     period_end: datetime
     timestamp: datetime = field(default_factory=lambda: datetime.now(UTC))
-    neg_aws_fees: float = 0.0
     pos_prev_balance_owed: float = 0.0
     pos_new_balance_owed: float = 0.0
     sales: list[Sale] = field(default_factory=list)
@@ -149,7 +152,6 @@ class Financials:
             "period_start": self.period_start.isoformat(),
             "period_end": self.period_end.isoformat(),
             "timestamp": self.timestamp.isoformat(),
-            "neg_aws_fees": self.neg_aws_fees,
             "pos_prev_balance_owed": self.pos_prev_balance_owed,
             "pos_new_balance_owed": self.pos_new_balance_owed,
             "sales": [sale.to_dict() for sale in self.sales],
@@ -164,7 +166,6 @@ class Financials:
             datetime.fromisoformat(record["period_start"]),
             datetime.fromisoformat(record["period_end"]),
             datetime.fromisoformat(record["timestamp"]),
-            record["neg_aws_fees"],
             record["pos_prev_balance_owed"],
             record["pos_new_balance_owed"],
             sales,
@@ -188,11 +189,11 @@ class RoyaltyCalculator:
     #   * Payment to the client
     month_start: datetime
     month_end: datetime
+    live_fire: bool = False  # Not a dry run
     financials: Financials = field(init=False)
     last_royalty_entry: Financials | None = None
     audit_bucket: str = AUDIT_BUCKET
     pos_balance_owed: float = 0.0
-    live_fire: bool = False  # Not a dry run
     report_written: bool = False
 
     def __post_init__(self):
@@ -294,7 +295,7 @@ class RoyaltyCalculator:
                         pos_item_sale_frac = pos_ext_cost / pos_total
                         self.financials.sales.append(
                             Sale(
-                                record["timestamp"],
+                                datetime.fromisoformat(record["timestamp"]),
                                 key,
                                 purchase_unit["reference_id"],
                                 item["sku"],
@@ -354,6 +355,7 @@ class RoyaltyCalculator:
             # when the event occurred. Furthermore, if we are logging multiple payments, we have to ensure they have
             # unique timestamps so that future sorting will be deterministic.
             now = datetime.now(UTC)
+            self.financials.timestamp = now
             for payment in self.financials.unlogged_payments:
                 # Update balance
                 payment.pos_prev_balance_owed = self.pos_balance_owed
@@ -364,6 +366,7 @@ class RoyaltyCalculator:
                 copy = deepcopy(payment)
                 copy.timestamp = now
                 now += timedelta(microseconds=1)
+                self.financials.timestamp = now
 
                 # Log payment
                 LOG.info("Logging payment: %r", copy)
@@ -379,13 +382,12 @@ class RoyaltyCalculator:
             else:
                 LOG.warning("No previous entries found. Starting with a balance of 0.00.")
                 self.pos_balance_owed = 0.0
+        self.financials.pos_prev_balance_owed = self.pos_balance_owed
+        self.financials.pos_new_balance_owed = self.pos_balance_owed
 
     def find_audiobook_sales(self):
         """Filter the sales for audiobooks"""
-        self.financials.audiobook_sales = []
-        for sale in self.financials.sales:
-            if sale.product_id.endswith("-audiobook"):
-                self.financials.audiobook_sales.append(sale)
+        self.financials.audiobook_sales = [sale for sale in self.financials.sales if sale.is_audiobook()]
 
     def calculate_totals(self):
         """Scan sales to gather totals"""
@@ -407,7 +409,7 @@ class RoyaltyCalculator:
             0,
             self.financials.totals.pos_audiobook_sales
             + self.financials.totals.neg_aws_fees
-            + self.financials.totals.neg_paypal_fees,
+            + self.financials.totals.neg_audiobook_paypal_fees,
         )
         self.financials.totals.pos_royalty_share = max(
             0, self.financials.totals.pos_net_audiobook_sales * ROYALTY_FRACTION
@@ -420,6 +422,7 @@ class RoyaltyCalculator:
             neg_fee_fraction = -1.0
         else:
             neg_fee_fraction = neg_total_fees / self.financials.totals.pos_audiobook_sales
+        self.financials.pos_new_balance_owed += self.pos_balance_owed
         LOG.info("We paid %.2f%% in total fees", -neg_fee_fraction * 100)
 
     def generate_report(self, path: Path):
@@ -594,8 +597,8 @@ class RoyaltyCalculator:
         <table class="sales-table" width="100%">
             <tr><th>Date</th><th>Item</th><th>Paid</th><th>PayPal Fees</th><th>Income</th></tr>
 """)
-            if self.financials.sales:
-                for sale in self.financials.sales:
+            if self.financials.audiobook_sales:
+                for sale in self.financials.audiobook_sales:
                     file_obj.write(f"""
                 <tr>
                     <td>{sale.timestamp.strftime('%Y-%m-%d')}</td>
@@ -632,7 +635,7 @@ class RoyaltyCalculator:
                 file_obj.write("""<tr><td colspan='3' style="text-align: left">No payments sent.</td></tr>""")
             pos_prev_balance_owed = abs(self.financials.pos_prev_balance_owed)
             pos_new_balance_owed = abs(self.financials.pos_new_balance_owed)
-            pos_total_paypal_fees = abs(self.financials.totals.neg_paypal_fees)
+            pos_audiobook_paypal_fees = abs(self.financials.totals.neg_audiobook_paypal_fees)
             pos_total_payments_sent = abs(self.financials.totals.neg_payments_sent)
             file_obj.write(f"""
         </table>
@@ -648,7 +651,7 @@ class RoyaltyCalculator:
                 <td align="right" width="1%" nowrap 
                     style="border: 0; padding: 2px 13px 2px 0; text-align: right; white-space: nowrap; font-size: 16px; line-height: 1.65;"
                 >
-                    ${self.financials.totals.pos_sales:.2f}
+                    ${self.financials.totals.pos_audiobook_sales:.2f}
                 </td>
             </tr>
             <tr>
@@ -659,7 +662,7 @@ class RoyaltyCalculator:
                 <td align="right" width="1%" nowrap 
                     style="border: 0; padding: 2px 13px 2px 0; text-align: right; white-space: nowrap; font-size: 16px; line-height: 1.65;"
                 >
-                    <span style="color: #c0392b;">(-${pos_total_paypal_fees:.2f})</span>
+                    <span style="color: #c0392b;">(-${pos_audiobook_paypal_fees:.2f})</span>
                 </td>
             </tr>
             <tr>
@@ -753,18 +756,34 @@ class RoyaltyCalculator:
         assert not self.report_written
         LOG.info("Writing royalties report to audit %r", self.financials)
         if self.live_fire:
-            audit_log(AuditLogEvent.ROYALTY_CALCULATED, **self.financials.to_dict())
+            audit_log(AuditLogEvent.ROYALTY_CALCULATED, **self.financials.to_dict()).join()
             self.report_written = True
+
+    def dump_human_legible(self):
+        """Write totals to CLI in a human-legible format"""
+        print(f"Royalty report {self.financials.period_start} to {self.financials.period_end}:")
+        print(f"  Total sales: ${self.financials.totals.pos_sales:.2f}")
+        print(f"    Total audiobook sales: ${self.financials.totals.pos_audiobook_sales:.2f}")
+        print(f"  Total PayPal fees: -${abs(self.financials.totals.neg_paypal_fees):.2f}")
+        print(f"    PayPal fees on audiobook sales: -${abs(self.financials.totals.neg_audiobook_paypal_fees):.2f}")
+        print(f"  Total AWS fees: -${abs(self.financials.totals.neg_aws_fees):.2f}")
+        print(f"  Royalty share: ${self.financials.totals.pos_royalty_share:.2f}")
+        print(f"  Royalty payments send: -${abs(self.financials.totals.neg_payments_sent):.2f}")
 
 
 def main():
     logging.basicConfig(level=logging.INFO)
 
+    os.environ[CONSTANTS.ENV_VAR_NAMES.AUDIT_LOG_STORAGE] = AUDIT_BUCKET
+    parser = ArgumentParser()
+    parser.add_argument("-l", "--live-fire", action="store_true", help="Create audit log entries")
+    args = parser.parse_args()
+
     now = datetime.now()
     start_of_this_month = datetime(now.year, now.month, 1)
     end_of_last_month = start_of_this_month - timedelta(microseconds=1)
     start_of_last_month = datetime(end_of_last_month.year, end_of_last_month.month, 1)
-    calculator = RoyaltyCalculator(start_of_last_month, end_of_last_month)
+    calculator = RoyaltyCalculator(start_of_last_month, end_of_last_month, args.live_fire)
 
     calculator.fetch_aws_fees()
     calculator.find_payments_sent(os.getenv(PAYMENT_EMAIL))  # noqa
@@ -772,8 +791,11 @@ def main():
     calculator.create_payment_entries()
     calculator.find_audiobook_sales()
     calculator.calculate_totals()
+    calculator.calculate_royalties()
     calculator.generate_report(Path(__file__).parents[1] / "notes" / "generated_report.html")
-    calculator.write_audit()
+    if calculator.live_fire:
+        calculator.write_audit()
+    calculator.dump_human_legible()
 
 
 if __name__ == "__main__":

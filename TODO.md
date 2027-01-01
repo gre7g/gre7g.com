@@ -6,16 +6,14 @@ for tracking tasks, subtasks, and anything else that's more project-oriented.
 
 High Urgency
 ------------
-- [ ] Update dependencies
-- [ ] Add bookvault shop to also available links
+- [X] Update dependencies
+- [ ] Add bookvault shop to also available link icon
 
 Moderate Urgency
 ----------------
 - [ ] Need sample data on dev site
-- [ ] Some updates should be done last or async so that the screen updates immediately without waiting for AJAX
 - [ ] Ensure all errors thrown by lambda are legible
 - [ ] Update goodreads profile
-- [ ] What happens if the user pays in another currency? Can that happen?
 - [ ] When the user adds an order, do we reload? Is the list resorted?
 - [ ] The JWT signing keys are fetched again on every request.
 - [ ] Add special handling for 504 errors when the backend times out
@@ -46,6 +44,17 @@ Low Urgency
 
 Old and Completed
 -----------------
+- [X] Calculate royalties
+    - [X] CLI output should print totals human-legible
+    - [X] Rafe's report included ebooks
+    - [X] totals.pos_net_audiobook_sales=0.0
+    - [X] totals.pos_royalty_share=0.0
+    - [X] pos_new_balance_owed=0.0
+    - [X] Dumped results to audit log but not to gre7g-com-prod-audit-log
+    - [X] Extra neg_aws_fees field in the financials object
+    - [X] Dry run
+- [X] Some updates should be done last or async so that the screen updates immediately without waiting for AJAX
+- [X] What happens if the user pays in another currency? Can that happen?
 - [X] back button is broken on the track select page
 - [X] Retest that customers outside the US can buy digital downloads
 - [X] Is everything logged on purchase completion (like fees)?
